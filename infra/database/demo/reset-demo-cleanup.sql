@@ -13,6 +13,9 @@ CREATE TEMP TABLE reset_case ON COMMIT DROP AS
   -- Ca cu khong con dong nao trong loan_agent_run van ghi ho so vay trong payload.request: xoa cung, de dieu kien/co do de xuat cua ca do khong sot lai.
   SELECT case_id FROM agent.case_run
    WHERE payload->'request'->>'loan_application_id' IN (SELECT id::text FROM reset_app);
+-- Ca duoc bao cao DATN trich dan lam bang chung (Bang 4.3, muc 4.3: luot VinaNova 30,9 giay, 42 su kien): KHONG BAO GIO xoa.
+-- Them ca moi can giu vao danh sach nay. Ban sao luu: ~/workspace/do-an/bao-cao/evidence/<case_id>.sql
+DELETE FROM reset_case WHERE case_id IN ('case_abc051d0b712');
 DELETE FROM agent.action_log      WHERE case_id IN (SELECT case_id FROM reset_case);
 DELETE FROM agent.approval_token  WHERE case_id IN (SELECT case_id FROM reset_case);
 DELETE FROM agent.action_proposal WHERE case_id IN (SELECT case_id FROM reset_case);
