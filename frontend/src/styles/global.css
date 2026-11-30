@@ -186,3 +186,9 @@ a {
 /* v5: thẻ AntD dùng cùng công thức với thẻ của trang (viền mờ + bóng nhẹ) */
 .ant-card.ant-card-bordered { border-color: transparent; box-shadow: var(--sh-card); }
 .ant-card .ant-card-head { border-bottom: 0; min-height: 0; padding-top: var(--s4); }
+/* Khung nổi AntD v6 (Popover, Tooltip) đổ bóng bằng filter: drop-shadow() ở thẻ gốc. Khi bên trong vẽ lại (rê chuột qua
+   từng dòng thông báo), Chrome/Edge vẽ bằng GPU trên màn hình phóng to 125–150% để lại vệt chữ nhòe quanh khung.
+   Đổi sang box-shadow ở khung trong: cùng dáng bóng, không tạo lớp filter. */
+.ant-popover, .ant-tooltip { filter: none !important; }
+.ant-popover .ant-popover-container { box-shadow: var(--sh-3); }
+.ant-tooltip .ant-tooltip-container { box-shadow: var(--sh-2); }
