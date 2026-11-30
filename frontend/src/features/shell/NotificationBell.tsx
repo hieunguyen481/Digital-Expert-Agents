@@ -1,6 +1,6 @@
 import { BellOutlined } from '@ant-design/icons';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Popover } from 'antd';
+import { ConfigProvider, Popover } from 'antd';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import apiClient from '@/services/apiClient';
@@ -36,14 +36,17 @@ export function NotificationBell() {
     refetchOnWindowFocus: true,
     refetchInterval: 30_000,
   });
-  const list = useQuery<Notification[]>({
+  const listQuery = {
     queryKey: ['notifications', 'list'],
-    enabled: open,
     queryFn: async () => {
       const { data } = await apiClient.get<NotificationList>('/notifications', { params: { page_size: 20 } });
       return data.items ?? [];
     },
-  });
+    staleTime: 15_000,
+  };
+  const list = useQuery<Notification[]>({ ...listQuery, enabled: open });
+  // Nạp sẵn khi rê chuột/focus vào chuông: khung mở ra đã đủ nội dung, không đổi cỡ giữa lúc đang hiện (xem dưới).
+  const prefetch = () => void qc.prefetchQuery(listQuery);
   const markRead = useMutation({
     mutationFn: async (id: string) => {
       await apiClient.patch(`/notifications/${id}/read`);
@@ -89,11 +92,15 @@ export function NotificationBell() {
     </div>
   );
   return (
-    <Popover trigger="click" placement="bottomRight" open={open} onOpenChange={setOpen} content={content} arrow={false}>
-      <button type="button" className={styles.bell} aria-label="Thông báo" title="Thông báo">
-        <BellOutlined />
-        {unread.data && <i className={styles.bellDot} data-testid="bell-dot" />}
-      </button>
-    </Popover>
+    // Tắt hiệu ứng phóng to của khung: khung vừa phóng to vừa đổi chiều cao khi danh sách nạp xong làm một số trình duyệt
+    // (vẽ bằng GPU) để lại vệt chữ cũ quanh khung. Khung hiện ngay, đúng cỡ.
+    <ConfigProvider theme={{ token: { motion: false } }}>
+      <Popover trigger="click" placement="bottomRight" open={open} onOpenChange={setOpen} content={content} arrow={false}>
+        <button type="button" className={styles.bell} aria-label="Thông báo" title="Thông báo" onMouseEnter={prefetch} onFocus={prefetch}>
+          <BellOutlined />
+          {unread.data && <i className={styles.bellDot} data-testid="bell-dot" />}
+        </button>
+      </Popover>
+    </ConfigProvider>
   );
 }
