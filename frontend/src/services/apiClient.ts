@@ -23,7 +23,8 @@ const apiClient: AxiosInstance = axios.create({
 
 apiClient.interceptors.request.use(
   async (config: InternalAxiosRequestConfig) => {
-    const token = await getValidAccessToken();
+    // Lời gọi tự đặt Authorization (vd. /demo/* dùng token Quản trị khi đang đóng vai) thì giữ nguyên.
+    const token = config.headers.has('Authorization') ? null : await getValidAccessToken();
     if (token) {
       config.headers.set('Authorization', `Bearer ${token}`);
     }

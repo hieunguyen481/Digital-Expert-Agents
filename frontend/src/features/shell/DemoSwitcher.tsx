@@ -64,19 +64,42 @@ function DemoMenu({ accounts, onClose }: { accounts: Array<{ email: string; full
   );
 }
 
+/** Nút mở danh sách tài khoản demo; dùng cả lúc là Quản trị lẫn lúc đang đóng vai (bỏ tài khoản đang đóng). */
+function SwitchButton({ accounts, currentEmail }: { accounts: DemoAccountRow[]; currentEmail?: string }) {
+  const [open, setOpen] = useState(false);
+  const others = currentEmail ? accounts.filter((a) => a.email !== currentEmail) : accounts;
+  return (
+    <>
+      <button
+        type="button"
+        className={styles.demoBtn}
+        data-testid="demo-switcher"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+      >
+        <SwapOutlined aria-hidden /> {currentEmail ? 'Đổi sang vai khác' : 'Đổi tài khoản demo'} <DownOutlined aria-hidden style={{ fontSize: 10 }} />
+      </button>
+      {open && <DemoMenu accounts={others} onClose={() => setOpen(false)} />}
+    </>
+  );
+}
+
+type DemoAccountRow = { email: string; full_name: string; roles: string[] };
+
 /**
  * Dải chế độ demo (mockup 23): hiện khi đang đóng vai tài khoản khác, hoặc khi Quản trị có thể đổi
- * tài khoản. Chế độ demo tắt (backend 404) thì không hiện gì.
+ * tài khoản. Đang đóng vai vẫn đổi thẳng sang vai khác được (danh sách lấy bằng token Quản trị). Chế độ demo tắt
+ * (backend 404) thì không hiện gì.
  */
 export function DemoStrip({ isAdmin }: { isAdmin: boolean }) {
   const demo = getDemoSession();
-  const [open, setOpen] = useState(false);
   const accounts = useQuery({
     queryKey: ['demo-accounts'],
     queryFn: getDemoAccounts,
     retry: false,
     staleTime: 5 * 60 * 1000,
-    enabled: isAdmin && !demo,
+    enabled: isAdmin || !!demo,
   });
   if (demo) {
     return (
@@ -85,6 +108,7 @@ export function DemoStrip({ isAdmin }: { isAdmin: boolean }) {
           Chế độ demo · Đang demo với vai <b data-testid="demo-banner-role">{roleLabel(demo.roles)}</b> — {demo.fullName} ({demo.email})
         </span>
         <span className={styles.demoSw}>
+          {accounts.data && <SwitchButton accounts={accounts.data} currentEmail={demo.email} />}
           <Button size="small" data-testid="demo-exit" onClick={endDemoSession}>
             Quay về Quản trị
           </Button>
@@ -99,18 +123,8 @@ export function DemoStrip({ isAdmin }: { isAdmin: boolean }) {
         <b>Chế độ demo</b> · Bạn đang đăng nhập bằng tài khoản Quản trị
       </span>
       <span className={styles.demoSw}>
-        <button
-          type="button"
-          className={styles.demoBtn}
-          data-testid="demo-switcher"
-          aria-haspopup="menu"
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-        >
-          <SwapOutlined aria-hidden /> Đổi tài khoản demo <DownOutlined aria-hidden style={{ fontSize: 10 }} />
-        </button>
+        <SwitchButton accounts={accounts.data} />
       </span>
-      {open && <DemoMenu accounts={accounts.data} onClose={() => setOpen(false)} />}
     </div>
   );
 }

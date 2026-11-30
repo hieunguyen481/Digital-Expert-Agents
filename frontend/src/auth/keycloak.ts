@@ -103,6 +103,18 @@ export async function getValidAccessToken(force = false): Promise<string | null>
   return client.token ?? null;
 }
 
+/**
+ * Token của chính Quản trị (phiên Keycloak gốc), bỏ qua phiên demo. Chỉ dùng cho /demo/*: đổi thẳng từ vai này sang vai
+ * khác mà không phải quay về Quản trị; backend vẫn chỉ nhận Quản trị (rules.md, Q-J-demo).
+ */
+export async function getAdminAccessToken(): Promise<string | null> {
+  if (useMockApi) return null;
+  const client = getKeycloak();
+  if (!client.authenticated) return null;
+  await client.updateToken(30);
+  return client.token ?? null;
+}
+
 export function getAuthenticatedClaims(): KeycloakTokenParsed | undefined {
   return keycloak?.tokenParsed;
 }
