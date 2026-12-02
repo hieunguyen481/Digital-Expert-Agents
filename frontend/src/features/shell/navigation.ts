@@ -4,7 +4,7 @@ import type { UiRole } from '@/auth/roleFromMe';
 export interface RailItem {
   page: number;
   label: string;
-  icon: 'inbox' | 'plus' | 'building' | 'filecheck' | 'users' | 'book' | 'clock' | 'gear' | 'spark' | 'bell' | 'dash';
+  icon: 'inbox' | 'plus' | 'building' | 'filecheck' | 'users' | 'book' | 'clock' | 'gear' | 'spark' | 'bell' | 'dash' | 'chart';
   /** null: trang chưa có, hiển thị tooltip "sẽ có ở đợt sau" và không điều hướng. */
   path: string | null;
 }
@@ -14,6 +14,7 @@ export const MY_WORK_PATH = '/viec-cua-toi';
 export const AUDIT_PATH = '/nhat-ky-kiem-toan';
 export const CUSTOMERS_PATH = '/khach-hang';
 export const POLICY_PATH = '/tra-cuu-chinh-sach';
+export const ANALYTICS_PATH = '/phan-tich';
 
 const item = (page: number, label: string, icon: RailItem['icon'], path: string | null = null): RailItem => ({
   page,
@@ -77,6 +78,7 @@ export const RAIL_ITEMS: Record<UiRole, RailItem[]> = {
   truongphong: [
     item(2, 'Hồ sơ của phòng', 'inbox', MY_WORK_PATH),
     item(4, 'Khách hàng SME', 'building', CUSTOMERS_PATH),
+    item(14, 'Phân tích', 'chart', ANALYTICS_PATH),
     item(7, 'Tra cứu chính sách', 'book', POLICY_PATH),
     ...KEPT,
     AI,

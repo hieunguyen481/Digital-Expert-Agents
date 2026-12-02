@@ -10,6 +10,7 @@ import {
   TeamOutlined,
   CommentOutlined,
   ApartmentOutlined,
+  BarChartOutlined,
 } from '@ant-design/icons';
 import { message } from 'antd';
 import type { ReactNode } from 'react';
@@ -31,6 +32,7 @@ const ICONS: Record<RailItem['icon'], ReactNode> = {
   spark: <CommentOutlined />,
   bell: <BellOutlined />,
   dash: <ApartmentOutlined />,
+  chart: <BarChartOutlined />,
 };
 
 interface RailProps {

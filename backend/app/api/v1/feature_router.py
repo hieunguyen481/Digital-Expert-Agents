@@ -7,6 +7,7 @@ from app.api.v1 import (
     agent_simulations,
     admin,
     analyses,
+    analytics,
     audit,
     case_actions,
     conversations,
@@ -31,6 +32,7 @@ from app.api.v1 import (
 
 router = APIRouter()
 router.include_router(admin.router)
+router.include_router(analytics.router)
 router.include_router(search.router)
 router.include_router(agent_simulations.router)
 router.include_router(customers.router)

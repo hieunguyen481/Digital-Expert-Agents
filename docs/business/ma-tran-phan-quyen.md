@@ -84,6 +84,7 @@ quyền ở service (ví dụ `loan:analyze` trong chạy đội agent, `documen
 <!-- matrix:route -->
 | Route | Quyền yêu cầu | Căn cứ `rules.md` |
 |---|---|---|
+| GET /analytics/portfolio | loan:read | Q-D2, Q-M (chỉ Trưởng phòng; chỉ số đã gộp trong phạm vi phòng, không tên khách, không mã hồ sơ; Quản trị không xem, Q-J) |
 | GET /demo/accounts | - | Q-J (ngoại lệ demo: chỉ Quản trị, tắt thì 404) |
 | POST /demo/switch | - | Q-J (ngoại lệ demo: chỉ Quản trị, tắt thì 404) |
 | GET /agent-cases | - | Q-H, Q-M, Q-J |

@@ -17,6 +17,7 @@ import { AppLayout } from '@/features/shell/AppLayout';
  * - `/` chuyển `/viec-cua-toi` (Việc của tôi); `/chat`: trò chuyện Trợ lý AI.
  * - Tất cả nằm trong layout route AppLayout (rail, topbar, panel AI).
  * - `/dashboard`    : bảng điều khiển agent.
+ * - `/phan-tich`    : phân tích danh mục, benchmark, vận hành agent (chỉ Trưởng phòng).
  * - `/de-xuat-vay`   : tạo đề xuất vay (04); `/de-xuat-vay/:loanId`: soạn nháp.
  * - `/customer/:id` : hồ sơ chi tiết khách hàng.
  * - `/foundation`   : trang kiểm thử nền tảng (chỉ khi DEV).
@@ -42,6 +43,7 @@ const PolicyPage = lazy(() => import('@/features/policy/PolicyPage'));
 const CustomerListPage = lazy(() => import('@/features/customers/CustomerListPage'));
 const NotificationsPage = lazy(() => import('@/features/notifications/NotificationsPage'));
 const AdminPage = lazy(() => import('@/features/admin/AdminPage'));
+const AnalyticsPage = lazy(() => import('@/features/analytics/AnalyticsPage'));
 const CustomerDetailPage = lazy(() => import('@/features/customers/CustomerDetailPage'));
 
 function HomeRedirect() {
@@ -84,6 +86,7 @@ export const routeObjects: RouteObject[] = [
       { path: '/tra-cuu-chinh-sach', element: inShell(<PolicyPage />) },
       { path: '/chat', element: <ChatPage /> },
       { path: '/dashboard', element: inShell(<AgentDashboardPage />) },
+      { path: '/phan-tich', element: inShell(<AnalyticsPage />) },
       { path: '/thong-bao', element: inShell(<NotificationsPage />) },
       { path: '/khach-hang', element: inShell(<CustomerListPage />) },
       { path: '/customer/:id', element: inShell(<CustomerDetailPage />) },
