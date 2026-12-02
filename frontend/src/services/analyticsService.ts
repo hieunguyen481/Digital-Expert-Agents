@@ -26,6 +26,8 @@ export interface PortfolioAnalytics {
   open_flags: Count[];
   /** Bước đang mở theo mã bước: số đang chạy (không tính tạm dừng) và số đã quá hạn. */
   steps_by_code: { key: string; open: number; overdue: number }[];
+  /** Quyết định theo ngày ra quyết định (giờ Việt Nam) và loại. */
+  daily_decisions: { day: string; key: string; n: number }[];
 }
 
 export async function getPortfolioAnalytics(): Promise<PortfolioAnalytics> {

@@ -48,42 +48,6 @@ export function Kpi({ label, value, note, tone }: { label: string; value: ReactN
   );
 }
 
-export interface PipeStep { key: string; label: string; value: number; parts: { label: string; value: number }[]; open: number; overdue: number }
-export interface PipeEnd { key: string; label: string; value: number; color: string }
-
-/** Thanh quy trình tín dụng: các bước theo đúng thứ tự, mỗi bước có số hồ sơ, trạng thái con và số bước quá hạn; cuối là kết quả. */
-export function Pipeline({ steps, ends }: { steps: PipeStep[]; ends: PipeEnd[] }) {
-  const max = Math.max(1, ...steps.map((s) => s.value), ...ends.map((e) => e.value));
-  const endTotal = ends.reduce((a, e) => a + e.value, 0);
-  return (
-    <ol className={styles.pipe} aria-label="Hồ sơ theo bước của quy trình tín dụng">
-      {steps.map((s, i) => (
-        <li key={s.key} className={styles.pipeStep}>
-          <span className={styles.pipeNo}>{String(i + 1).padStart(2, '0')}</span>
-          <span className={styles.pipeLabel}>{s.label}</span>
-          <b className={styles.pipeValue}>{int(s.value)}</b>
-          <span className={styles.pipeBar} aria-hidden><i style={{ width: `${(s.value / max) * 100}%` }} /></span>
-          <span className={`${styles.pipeSla} ${s.overdue ? styles.pipeLate : ''}`}>
-            {s.open ? (s.overdue ? `${s.overdue}/${s.open} bước đang mở quá hạn` : `${s.open} bước đang mở, đúng hạn`) : 'Không có bước đang mở'}
-          </span>
-        </li>
-      ))}
-      <li className={styles.pipeEnd}>
-        <span className={styles.pipeNo}>Kết thúc</span>
-        <span className={styles.pipeLabel}>{int(endTotal)} hồ sơ đã có kết quả</span>
-        {ends.map((e) => (
-          <span key={e.key} className={styles.pipeEndRow}>
-            <i style={{ background: e.color }} aria-hidden />
-            <span>{e.label}</span>
-            <b>{int(e.value)}</b>
-            <small>{pctOf(e.value, endTotal)}</small>
-          </span>
-        ))}
-      </li>
-    </ol>
-  );
-}
-
 /** Một thanh 100% chia phần, % trong phần đủ rộng, chú thích có số bên dưới. */
 export function StackBar({ data, unit, ariaLabel }: { data: Datum[]; unit: string; ariaLabel: string }) {
   const { bind, node } = useTip();
@@ -174,20 +138,83 @@ export function Gauge({ value, label, sub, color }: { value: number | null; labe
   );
 }
 
-export interface HRow { key: string; label: string; sub?: string; value: number; valueText: string; note?: string; color: string; noteTone?: 'bad' }
+export interface VCol { key: string; label: string; value: number; color: string; valueText?: string; badge?: string; sub?: string; subTone?: 'bad'; detail?: string }
 
-/** Thanh ngang: nhãn bên trái, thanh dài theo giá trị, số bên phải; ghi chú nhỏ dưới số. */
-export function HBars({ rows, ariaLabel }: { rows: HRow[]; ariaLabel: string }) {
-  const max = Math.max(1, ...rows.map((r) => r.value));
+/** Cột đứng: số trên đầu cột, nhãn dưới chân, nhãn nổi bật (badge) trên cột cần chú ý, một dòng phụ dưới nhãn. */
+export function VColumns({ cols, ariaLabel, height = 260, unit }: { cols: VCol[]; ariaLabel: string; height?: number; unit: string }) {
+  const { bind, node } = useTip();
+  const max = Math.max(1, ...cols.map((c) => c.value));
   return (
-    <ul className={styles.hb} aria-label={ariaLabel}>
-      {rows.map((r) => (
-        <li key={r.key} className={styles.hbRow}>
-          <span className={styles.hbLabel}><b title={r.label}>{r.label}</b>{r.sub && <small>{r.sub}</small>}</span>
-          <span className={styles.hbTrack} aria-hidden><i style={{ width: `${(r.value / max) * 100}%`, background: r.color }} /></span>
-          <span className={styles.hbVal}><b>{r.valueText}</b>{r.note && <small className={r.noteTone === 'bad' ? styles.down : undefined}>{r.note}</small>}</span>
-        </li>
-      ))}
-    </ul>
+    <div className={styles.chartBox} data-chart>
+      <ol className={styles.vc} style={{ height }} aria-label={ariaLabel}>
+        {cols.map((c) => (
+          <li key={c.key} className={styles.vcCol} {...bind(<TipBody title={c.label} lines={[`${int(c.value)} ${unit}`, c.detail]} />)}>
+            {c.badge && <span className={styles.vcBadge}>{c.badge}</span>}
+            <span className={styles.vcValue}>{c.valueText ?? int(c.value)}</span>
+            <span className={styles.vcBar} style={{ height: `${(c.value / max) * 100}%`, background: c.color }} aria-hidden />
+          </li>
+        ))}
+      </ol>
+      <ol className={styles.vcLabels} aria-hidden>
+        {cols.map((c) => (
+          <li key={c.key}>
+            <b>{c.label}</b>
+            {c.sub && <small className={c.subTone === 'bad' ? styles.down : undefined}>{c.sub}</small>}
+          </li>
+        ))}
+      </ol>
+      {node}
+    </div>
+  );
+}
+
+export interface LineSeries { key: string; label: string; color: string; values: number[] }
+
+/** Biểu đồ đường SVG: lưới ngang mảnh, chấm tại mỗi điểm, số tại điểm cuối, chú giải theo cột dọc khi rê chuột. */
+export function LineChart({ xLabels, series, ariaLabel, height = 220, unit }: { xLabels: string[]; series: LineSeries[]; ariaLabel: string; height?: number; unit: string }) {
+  const [hover, setHover] = useState<number | null>(null);
+  const W = 640;
+  const H = height;
+  const pad = { l: 34, r: 40, t: 16, b: 28 };
+  const max = Math.max(1, ...series.flatMap((s) => s.values));
+  const top = Math.ceil(max / 10) * 10 || 10;
+  const n = xLabels.length;
+  const x = (i: number) => pad.l + (n <= 1 ? 0 : (i * (W - pad.l - pad.r)) / (n - 1));
+  const y = (v: number) => pad.t + (1 - v / top) * (H - pad.t - pad.b);
+  const ticks = [0, top / 2, top];
+  return (
+    <div className={styles.chartBox}>
+      <svg viewBox={`0 0 ${W} ${H}`} className={styles.line} role="img" aria-label={ariaLabel} onMouseLeave={() => setHover(null)}>
+        {ticks.map((t) => (
+          <g key={t}>
+            <line x1={pad.l} x2={W - pad.r} y1={y(t)} y2={y(t)} className={styles.lineGrid} />
+            <text x={pad.l - 8} y={y(t) + 4} className={styles.lineTick} textAnchor="end">{int(t)}</text>
+          </g>
+        ))}
+        {xLabels.map((l, i) => <text key={l} x={x(i)} y={H - 8} className={styles.lineTick} textAnchor="middle">{l}</text>)}
+        {hover != null && <line x1={x(hover)} x2={x(hover)} y1={pad.t} y2={H - pad.b} className={styles.lineCross} />}
+        {series.map((s) => (
+          <g key={s.key}>
+            <path d={s.values.map((v, i) => `${i ? 'L' : 'M'}${x(i)},${y(v)}`).join(' ')} fill="none" stroke={s.color} strokeWidth={2.5} strokeLinejoin="round" strokeLinecap="round" />
+            {s.values.map((v, i) => <circle key={i} cx={x(i)} cy={y(v)} r={hover === i ? 5 : 3.5} fill={s.color} stroke="#fff" strokeWidth={1.5} />)}
+            <text x={x(n - 1) + 8} y={y(s.values[n - 1] ?? 0) + 4} className={styles.lineEnd} fill={s.color}>{int(s.values[n - 1] ?? 0)}</text>
+          </g>
+        ))}
+        {xLabels.map((l, i) => (
+          <rect key={`h${l}`} x={x(i) - (W - pad.l - pad.r) / Math.max(1, n - 1) / 2} y={pad.t} width={(W - pad.l - pad.r) / Math.max(1, n - 1)} height={H - pad.t - pad.b}
+            fill="transparent" onMouseEnter={() => setHover(i)} tabIndex={0} onFocus={() => setHover(i)} onBlur={() => setHover(null)}
+            aria-label={`${l}: ${series.map((s) => `${s.label} ${s.values[i]}`).join(', ')}`} />
+        ))}
+      </svg>
+      {hover != null && (
+        <div className={styles.tip} style={{ left: `${(x(hover) / W) * 100}%`, top: 0 }} role="status">
+          <b>{xLabels[hover]}</b>
+          {series.map((s) => <span key={s.key} className={styles.tipSub}>{s.label}: {int(s.values[hover] ?? 0)} {unit}</span>)}
+        </div>
+      )}
+      <ul className={styles.legend}>
+        {series.map((s) => <li key={s.key}><i className={styles.swatch} style={{ background: s.color }} aria-hidden /><span className={styles.legendLabel}>{s.label}</span><b>{int(s.values.reduce((a, b) => a + b, 0))}</b></li>)}
+      </ul>
+    </div>
   );
 }

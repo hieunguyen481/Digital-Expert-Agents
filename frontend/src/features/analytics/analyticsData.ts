@@ -191,3 +191,15 @@ export function topShare(rows: { key: string; n: number; amount_vnd: number }[],
   const top = [...rows].sort((a, b) => v(b) - v(a))[0];
   return top && total ? { key: top.key, share: v(top) / total } : null;
 }
+
+/** Quyết định theo ngày: được duyệt (gồm có điều kiện) và từ chối; chỉ các ngày có quyết định, không điền ngày trống. */
+export function decisionsByDay(rows: { day: string; key: string; n: number }[]): { day: string; approved: number; rejected: number }[] {
+  const m = new Map<string, { day: string; approved: number; rejected: number }>();
+  for (const r of rows) {
+    const v = m.get(r.day) ?? { day: r.day, approved: 0, rejected: 0 };
+    if (r.key === 'APPROVED' || r.key === 'APPROVED_WITH_CONDITIONS') v.approved += r.n;
+    else if (r.key === 'REJECTED') v.rejected += r.n;
+    m.set(r.day, v);
+  }
+  return [...m.values()].sort((a, b) => a.day.localeCompare(b.day));
+}

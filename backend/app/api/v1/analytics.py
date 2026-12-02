@@ -44,6 +44,12 @@ class StepLoad(APIModel):
     overdue: int
 
 
+class DayCount(APIModel):
+    day: str
+    key: str
+    n: int
+
+
 class AmountCount(APIModel):
     key: str
     n: int
@@ -63,6 +69,7 @@ class PortfolioAnalytics(APIModel):
     open_steps: OpenSteps
     open_flags: list[Count]
     steps_by_code: list[StepLoad]
+    daily_decisions: list[DayCount]
 
 
 def _counts(rows: list[dict]) -> list[Count]:
@@ -156,6 +163,16 @@ async def portfolio(principal: ReaderDep, session: SessionDep) -> PortfolioAnaly
         GROUP BY 1
         """,
     )
+    daily_decisions = await fetch_all(
+        session,
+        """
+        SELECT to_char((d.decision_at AT TIME ZONE 'Asia/Ho_Chi_Minh')::date, 'YYYY-MM-DD') AS day, d.decision_type AS key,
+               COUNT(*) AS n
+        FROM credit.loan_decision AS d
+        JOIN credit.loan_application AS la ON la.id = d.loan_application_id
+        GROUP BY 1, 2 ORDER BY 1
+        """,
+    )
     head = head or {}
     steps = steps or {}
     return PortfolioAnalytics(
@@ -171,5 +188,6 @@ async def portfolio(principal: ReaderDep, session: SessionDep) -> PortfolioAnaly
         open_steps=OpenSteps(open=int(steps.get("open") or 0), overdue=int(steps.get("overdue") or 0),
                              paused=int(steps.get("paused") or 0)),
         open_flags=_counts(flags),
+        daily_decisions=[DayCount(day=r["day"], key=str(r["key"]), n=int(r["n"])) for r in daily_decisions],
         steps_by_code=[StepLoad(key=str(r["key"]), open=int(r["open"]), overdue=int(r["overdue"])) for r in step_rows],
     )

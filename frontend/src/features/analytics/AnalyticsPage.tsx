@@ -11,8 +11,8 @@ import { getPortfolioAnalytics, type PortfolioAnalytics } from '@/services/analy
 import { getBenchmarkRun } from '@/services/benchmarkService';
 import { fmtDec, fmtInt, fmtPct, fmtSec } from '@/utils/format';
 import type { BenchmarkRun } from '@/types/dashboard';
-import { DECISION_PARTS, VSIC, approvalRate, caseRows, metricPairs, pipeline } from './analyticsData';
-import { DotRows, Gauge, HBars, Kpi, PairLegend, Pipeline, StackBar, type HRow } from './charts';
+import { VSIC, approvalRate, caseRows, decisionsByDay, metricPairs, pipeline } from './analyticsData';
+import { DotRows, Gauge, Kpi, LineChart, PairLegend, StackBar, VColumns, type VCol } from './charts';
 import styles from './analytics.module.css';
 
 /*
@@ -71,35 +71,25 @@ function Question({ n, q, answer, aside, children }: { n: number; q: string; ans
 }
 
 /* 1. Hồ sơ đang tắc ở đâu? */
-const STAGE_BAND: Record<string, string> = {
-  intake: tint(35), appraisal: tint(55), risk: tint(75), approval: BRAND, approved: OK, rejected: BAD, withdrawn: MUTED,
-};
-
 function Bottleneck({ d }: { d: PortfolioAnalytics }) {
   const pipe = pipeline(d.by_status, d.steps_by_code);
   const biggest = [...pipe.steps].sort((a, b) => b.value - a.value)[0];
   const inFlight = pipe.steps.reduce((a, s) => a + s.value, 0);
-  const band = [
-    ...pipe.steps.map((s) => ({ key: s.key, label: s.label, value: s.value, color: STAGE_BAND[s.key], ink: inkFor(STAGE_BAND[s.key]), detail: s.parts.filter((p) => p.value).map((p) => `${p.label} ${fmtInt(p.value)}`).join(' · ') })),
-    ...pipe.ends.map((e) => ({ key: e.key, label: e.label, value: e.value, color: STAGE_BAND[e.key], ink: inkFor(STAGE_BAND[e.key]) })),
-  ];
   return (
     <Question n={1} q="Hồ sơ đang tắc ở đâu?"
-      answer={<><b>{biggest.label}</b> đang giữ nhiều hồ sơ nhất: {fmtInt(biggest.value)} trên {fmtInt(inFlight)} hồ sơ chưa có kết quả. {d.open_steps.overdue ? <><b className={styles.bad}>{d.open_steps.overdue}/{d.open_steps.open}</b> bước đang mở đã quá hạn.</> : 'Không có bước đang mở nào quá hạn.'}</>}>
-      <div className={styles.block}>
-        <h3 className={styles.subTitle}>Vị trí của {fmtInt(d.total)} hồ sơ<span>màu đậm dần theo thứ tự quy trình</span></h3>
-        <StackBar data={band} unit="hồ sơ" ariaLabel="Tỷ trọng hồ sơ theo bước quy trình và kết quả" />
-      </div>
-      <Pipeline steps={pipe.steps} ends={pipe.ends.map((e) => ({ ...e, color: STAGE_BAND[e.key] }))} />
+      answer={<><b>{biggest.label}</b> đang giữ nhiều hồ sơ nhất: {fmtInt(biggest.value)} trên {fmtInt(inFlight)} hồ sơ chưa có kết quả ({fmtPct(biggest.value / Math.max(1, inFlight), 0)}).</>}>
+      <VColumns unit="hồ sơ" ariaLabel="Số hồ sơ đang ở từng bước của quy trình" height={280} cols={pipe.steps.map((s) => ({
+        key: s.key, label: s.label, value: s.value, color: s.key === biggest.key ? BRAND : tint(35),
+        badge: s.key === biggest.key ? 'Tắc nhất' : undefined,
+        sub: s.overdue ? `${s.overdue} bước quá hạn` : s.open ? 'đúng hạn' : 'không có bước đang mở', subTone: s.overdue ? 'bad' as const : undefined,
+        detail: s.parts.filter((p) => p.value).map((p) => `${p.label} ${fmtInt(p.value)}`).join(' · '),
+      }))} />
     </Question>
   );
 }
 
 /* 2. Kết quả và rủi ro của danh mục? */
-const DECISION_ORDER: { key: string; color: string }[] = [
-  { key: 'APPROVED', color: OK }, { key: 'APPROVED_WITH_CONDITIONS', color: '#7DBF97' },
-  { key: 'RETURN_FOR_SUPPLEMENT', color: MUTED }, { key: 'REJECTED', color: BAD },
-];
+const INDUSTRY_SHORT: Record<string, string> = { '1702': 'Bao bì giấy', '2599': 'Sản phẩm kim loại', '5224': 'Bốc xếp hàng hóa', '2592': 'Gia công cơ khí', '4620': 'Bán buôn nông sản' };
 
 function Outcomes({ d }: { d: PortfolioAnalytics }) {
   const ar = approvalRate(d.decisions);
@@ -108,14 +98,15 @@ function Outcomes({ d }: { d: PortfolioAnalytics }) {
   const inds = [...d.by_industry].sort((a, b) => b.n - a.n);
   const rest = inds.slice(3);
   const restN = rest.reduce((a, r) => a + r.n, 0);
-  const top = inds[0];
-  const topShareN = top ? top.n / total : 0;
-  const rows: HRow[] = [
+  const topShareN = inds[0] ? inds[0].n / total : 0;
+  const days = decisionsByDay(d.daily_decisions);
+  const cols: VCol[] = [
     ...inds.slice(0, 3).map((r, i) => ({
-      key: r.key || 'none', label: r.key ? VSIC[r.key] ?? `Mã ${r.key}` : 'Chưa ghi ngành', sub: r.key ? `Mã ${r.key} · ${fmtPct(r.amount_vnd / amountTotal)} số tiền` : undefined,
-      value: r.n, valueText: fmtPct(r.n / total), note: `${fmtInt(r.n)} hồ sơ`, color: i === 0 && topShareN > 0.5 ? WARN : tint(55),
+      key: r.key || 'none', label: r.key ? INDUSTRY_SHORT[r.key] ?? `Mã ${r.key}` : 'Chưa ghi ngành', value: r.n, valueText: fmtPct(r.n / total),
+      color: i === 0 && topShareN > 0.5 ? WARN : tint(45), badge: i === 0 && topShareN > 0.5 ? 'Tập trung cao' : undefined,
+      sub: `${fmtInt(r.n)} hồ sơ`, detail: `${r.key ? VSIC[r.key] ?? '' : ''} · mã ${r.key} · ${fmtPct(r.amount_vnd / amountTotal)} số tiền đề nghị`,
     })),
-    ...(restN ? [{ key: 'rest', label: `${rest.length} ngành khác`, value: restN, valueText: fmtPct(restN / total), note: `${fmtInt(restN)} hồ sơ`, color: MUTED }] : []),
+    ...(restN ? [{ key: 'rest', label: `${rest.length} ngành khác`, value: restN, valueText: fmtPct(restN / total), color: MUTED, sub: `${fmtInt(restN)} hồ sơ` }] : []),
   ];
   return (
     <Question n={2} q="Kết quả và rủi ro của danh mục?"
@@ -123,16 +114,18 @@ function Outcomes({ d }: { d: PortfolioAnalytics }) {
       <div className={styles.split}>
         <Gauge value={ar.rate} label="Tỷ lệ phê duyệt" sub={`${ar.approved}/${ar.final} quyết định cuối; trả lại bổ sung chưa tính`} color={OK} />
         <div className={styles.block}>
-          <h3 className={styles.subTitle}>{fmtInt(d.decisions.reduce((a, x) => a + x.n, 0))} quyết định đã ghi</h3>
-          <StackBar
-            data={DECISION_ORDER.map((o) => ({ key: o.key, label: DECISION_PARTS.find((p) => p.key === o.key)!.label, value: d.decisions.find((x) => x.key === o.key)?.n ?? 0, color: o.color, ink: o.color === MUTED || o.color === '#7DBF97' ? DARK_INK : undefined }))}
-            unit="quyết định" ariaLabel="Tỷ trọng các loại quyết định tín dụng"
-          />
+          <h3 className={styles.subTitle}>Quyết định theo ngày<span>các ngày có quyết định</span></h3>
+          <LineChart unit="hồ sơ" ariaLabel="Số hồ sơ được duyệt và bị từ chối theo ngày ra quyết định"
+            xLabels={days.map((x) => `${x.day.slice(8, 10)}/${x.day.slice(5, 7)}`)}
+            series={[
+              { key: 'approved', label: 'Được duyệt (gồm có điều kiện)', color: OK, values: days.map((x) => x.approved) },
+              { key: 'rejected', label: 'Từ chối', color: BAD, values: days.map((x) => x.rejected) },
+            ]} />
         </div>
       </div>
       <div className={styles.block}>
-        <h3 className={styles.subTitle}>Tập trung ngành<span>theo số hồ sơ, mã VSIC 2018</span></h3>
-        <HBars rows={rows} ariaLabel="Tỷ trọng hồ sơ theo ngành" />
+        <h3 className={styles.subTitle}>Tập trung ngành<span>tỷ trọng số hồ sơ theo ngành của khách hàng (VSIC 2018)</span></h3>
+        <VColumns unit="hồ sơ" ariaLabel="Tỷ trọng hồ sơ theo ngành" height={220} cols={cols} />
         <p className={styles.footnote} style={{ marginTop: 'var(--s4)' }}>CS-TD-SME/2025 §5.2: dư nợ một ngành không vượt hạn mức tỷ trọng do Rủi ro cấu hình. Hệ thống chưa có giá trị hạn mức nên chỉ hiện tỷ trọng, không kết luận vượt hay không.</p>
       </div>
     </Question>
@@ -217,9 +210,9 @@ function Ops({ s }: { s: AgentCaseStats }) {
       </div>
       <div className={styles.block}>
         <h3 className={styles.subTitle}>Khối lượng theo chuyên gia<span>số lần gọi công cụ</span></h3>
-        <HBars ariaLabel="Số lần gọi công cụ theo chuyên gia" rows={agents.map((a) => ({
-          key: a.agent, label: agentName(a.agent), sub: `${fmtInt(a.tasks)} việc đã làm`, value: a.tool_calls, valueText: `${fmtInt(a.tool_calls)} lần`,
-          note: a.errors ? `${a.errors} lỗi` : 'không lỗi', noteTone: a.errors ? 'bad' as const : undefined, color: BRAND,
+        <VColumns unit="lần gọi công cụ" ariaLabel="Số lần gọi công cụ theo chuyên gia" height={200} cols={agents.map((a) => ({
+          key: a.agent, label: agentName(a.agent), value: a.tool_calls, color: BRAND,
+          sub: `${fmtInt(a.tasks)} việc · ${a.errors ? `${a.errors} lỗi` : 'không lỗi'}`, subTone: a.errors ? 'bad' as const : undefined,
         }))} />
       </div>
       <p className={styles.footnote}>Chi tiết từng lượt chạy, từng công cụ và dấu vết: trang Đội agent.</p>
