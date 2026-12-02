@@ -13,3 +13,7 @@
   overflow-y: auto;
   overflow-x: hidden;
 }
+
+/* Hàng lệnh nhanh: cùng bề rộng với composer, nằm ngay trên ô nhập. */
+.quickWrap { padding: 4px 24px 0; background: var(--surface); }
+.quickWrap > * { max-width: 760px; margin: 0 auto; }

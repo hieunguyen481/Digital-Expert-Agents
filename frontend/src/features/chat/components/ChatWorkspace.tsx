@@ -2,6 +2,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { MessageList } from './MessageList';
 import type { HighlightDocument } from './HighlightDocumentViewer';
 import { WelcomeState } from './WelcomeState';
+import { QuickActions } from './QuickActions';
 import { ChatComposer } from './ChatComposer';
 import type { ChatMessage } from '@/types/chat';
 import type { ChatAttachment } from '@/types/attachment';
@@ -118,6 +119,11 @@ export function ChatWorkspace({
         )}
       </AnimatePresence>
 
+      {uploadContext?.loanApplicationId && (
+        <div className={styles.quickWrap}>
+          <QuickActions loanId={uploadContext.loanApplicationId} onCommand={onQuickPrompt} disabled={isStreaming || composerDisabled} />
+        </div>
+      )}
       <ChatComposer
         value={composerValue}
         onChange={onComposerChange}

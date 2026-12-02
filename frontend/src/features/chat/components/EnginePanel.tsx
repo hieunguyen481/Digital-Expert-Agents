@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { Alert, Button, Input, Space } from 'antd';
 import { AiTag, HumanTag, StatusPill, type PillTone } from '@/components/ui';
 import styles from './EnginePanel.module.css';
+import { ActionProposals } from '@/features/agent-actions/ActionProposals';
 import { humanizeCodes } from '../utils/humanizeCodes';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useMe } from '@/auth/session';
@@ -188,6 +189,12 @@ export function EnginePanel({ caseId, loanApplicationId, decisionRelated }: Engi
             <div style={{ marginTop: 8 }}>Bạn không có thẩm quyền phê duyệt; chuyển hồ sơ cho người duyệt.</div>
           ) : null}
           {error && <Alert style={{ marginTop: 8 }} type="error" message={error} />}
+        </div>
+      )}
+      {/* Đề xuất hành động của đội agent ngay trong chat: người đúng vai bấm Xác nhận/Bỏ kèm lý do, AI không tự thực hiện. */}
+      {loanApplicationId && (
+        <div style={{ marginTop: 12 }} data-testid="chat-action-proposals">
+          <ActionProposals caseId={caseId} loanId={loanApplicationId} />
         </div>
       )}
     </section>
