@@ -121,3 +121,35 @@
   .qHead { grid-template-columns: 36px minmax(0, 1fr); }
   .duel { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Vòng tỷ lệ */
+.gauge { margin: 0; display: grid; justify-items: center; gap: var(--s2); text-align: center; }
+.gauge svg { width: 132px; height: 132px; }
+.gauge figcaption { display: grid; gap: 2px; max-width: 200px; }
+.gauge figcaption b { font: 600 var(--fs-13) var(--font-body); color: var(--ink); }
+.gauge figcaption span { font-size: var(--fs-12); color: var(--ink-3); line-height: 1.4; }
+.gaugeTrack { fill: none; stroke: var(--track); stroke-width: 11; }
+.gaugeFill { fill: none; stroke-width: 11; stroke-linecap: round; transition: stroke-dasharray 600ms var(--ease); }
+.gaugeValue { font: 600 24px var(--font-num); fill: var(--ink); text-anchor: middle; letter-spacing: -0.02em; }
+.split { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: var(--s10); align-items: center; }
+.subTitle { margin: 0 0 var(--s4); font: 600 var(--fs-14) var(--font-body); color: var(--ink); }
+.subTitle span { font-weight: 400; color: var(--ink-3); font-size: var(--fs-13); margin-left: var(--s2); }
+.block { min-width: 0; }
+
+/* Thanh ngang */
+.hb { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s4); }
+.hbRow { display: grid; grid-template-columns: minmax(160px, 30%) minmax(0, 1fr) 120px; gap: var(--s5); align-items: center; }
+.hbLabel { display: grid; min-width: 0; }
+.hbLabel b { font: 500 var(--fs-14) var(--font-body); color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hbLabel small { font-size: var(--fs-12); color: var(--ink-3); }
+.hbTrack { display: block; height: 10px; background: var(--track); border-radius: 0 5px 5px 0; overflow: hidden; }
+.hbTrack i { display: block; height: 100%; border-radius: 0 5px 5px 0; min-width: 3px; transition: width 500ms var(--ease); }
+.hbVal { display: grid; justify-items: end; text-align: right; }
+.hbVal b { font: 600 var(--fs-14) var(--font-num); color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hbVal small { font: 500 var(--fs-12) var(--font-num); color: var(--ink-3); white-space: nowrap; }
+@media (max-width: 720px) {
+  .split { grid-template-columns: minmax(0, 1fr); }
+  .hbRow { grid-template-columns: minmax(0, 1fr) 96px; }
+  .hbTrack { grid-column: 1 / -1; grid-row: 2; }
+}
+.hbVal small.down { color: #C2410C; }

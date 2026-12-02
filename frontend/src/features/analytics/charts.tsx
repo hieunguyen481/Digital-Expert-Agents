@@ -6,7 +6,7 @@ import styles from './analytics.module.css';
  * kết quả dùng màu ngữ nghĩa, so sánh benchmark dùng cặp xanh / hổ phách. Số luôn hiện bằng chữ; rê chuột hoặc Tab có chú giải.
  */
 
-export interface Datum { key: string; label: string; value: number; color: string; detail?: string }
+export interface Datum { key: string; label: string; value: number; color: string; detail?: string; /** Màu chữ % trên nền nhạt. */ ink?: string }
 
 interface Tip { x: number; y: number; text: ReactNode }
 
@@ -63,7 +63,6 @@ export function Pipeline({ steps, ends }: { steps: PipeStep[]; ends: PipeEnd[] }
           <span className={styles.pipeLabel}>{s.label}</span>
           <b className={styles.pipeValue}>{int(s.value)}</b>
           <span className={styles.pipeBar} aria-hidden><i style={{ width: `${(s.value / max) * 100}%` }} /></span>
-          <span className={styles.pipeParts}>{s.parts.filter((p) => p.value).map((p) => `${p.label} ${int(p.value)}`).join(' · ') || '—'}</span>
           <span className={`${styles.pipeSla} ${s.overdue ? styles.pipeLate : ''}`}>
             {s.open ? (s.overdue ? `${s.overdue}/${s.open} bước đang mở quá hạn` : `${s.open} bước đang mở, đúng hạn`) : 'Không có bước đang mở'}
           </span>
@@ -93,7 +92,7 @@ export function StackBar({ data, unit, ariaLabel }: { data: Datum[]; unit: strin
     <div className={styles.chartBox} data-chart>
       <div className={styles.stack} role="img" aria-label={ariaLabel}>
         {data.filter((d) => d.value).map((d) => (
-          <span key={d.key} className={styles.stackSeg} style={{ flexGrow: d.value, background: d.color }}
+          <span key={d.key} className={styles.stackSeg} style={{ flexGrow: d.value, background: d.color, ...(d.ink ? { color: d.ink, textShadow: 'none' } : {}) }}
             {...bind(<TipBody title={d.label} lines={[`${int(d.value)} ${unit} · ${pctOf(d.value, total)}`, d.detail]} />)}>
             {d.value / total > 0.08 ? pctOf(d.value, total, 0) : ''}
           </span>
@@ -154,6 +153,41 @@ export function PairLegend() {
     <ul className={styles.pairLegend}>
       <li><i className={`${styles.legendDot} ${styles.fillMulti}`} aria-hidden />Đội agent</li>
       <li><i className={`${styles.legendDot} ${styles.fillSingle}`} aria-hidden />Mô hình đơn lẻ</li>
+    </ul>
+  );
+}
+
+/** Vòng tỷ lệ 0–1, số lớn ở giữa, nhãn dưới. */
+export function Gauge({ value, label, sub, color }: { value: number | null; label: string; sub?: string; color: string }) {
+  const R = 52;
+  const C = 2 * Math.PI * R;
+  const v = Math.max(0, Math.min(1, value ?? 0));
+  return (
+    <figure className={styles.gauge}>
+      <svg viewBox="0 0 128 128" role="img" aria-label={`${label}: ${value == null ? 'chưa có' : pctOf(v, 1)}`}>
+        <circle cx="64" cy="64" r={R} className={styles.gaugeTrack} />
+        <circle cx="64" cy="64" r={R} className={styles.gaugeFill} stroke={color} strokeDasharray={`${v * C} ${C}`} transform="rotate(-90 64 64)" />
+        <text x="64" y="70" className={styles.gaugeValue}>{value == null ? '–' : pctOf(v, 1)}</text>
+      </svg>
+      <figcaption><b>{label}</b>{sub && <span>{sub}</span>}</figcaption>
+    </figure>
+  );
+}
+
+export interface HRow { key: string; label: string; sub?: string; value: number; valueText: string; note?: string; color: string; noteTone?: 'bad' }
+
+/** Thanh ngang: nhãn bên trái, thanh dài theo giá trị, số bên phải; ghi chú nhỏ dưới số. */
+export function HBars({ rows, ariaLabel }: { rows: HRow[]; ariaLabel: string }) {
+  const max = Math.max(1, ...rows.map((r) => r.value));
+  return (
+    <ul className={styles.hb} aria-label={ariaLabel}>
+      {rows.map((r) => (
+        <li key={r.key} className={styles.hbRow}>
+          <span className={styles.hbLabel}><b title={r.label}>{r.label}</b>{r.sub && <small>{r.sub}</small>}</span>
+          <span className={styles.hbTrack} aria-hidden><i style={{ width: `${(r.value / max) * 100}%`, background: r.color }} /></span>
+          <span className={styles.hbVal}><b>{r.valueText}</b>{r.note && <small className={r.noteTone === 'bad' ? styles.down : undefined}>{r.note}</small>}</span>
+        </li>
+      ))}
     </ul>
   );
 }
