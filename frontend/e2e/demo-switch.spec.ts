@@ -36,7 +36,8 @@ test.describe('chế độ demo đổi tài khoản', () => {
         expect(await opts.count()).toBe(total - 1);
         expect((await opts.allTextContents()).some((t) => t.includes(labels[i - 1].split(' · ')[2]))).toBe(false);
       }
-      await opts.filter({ hasText: email }).first().click();
+      // Đổi vai nạp lại cả trang: chờ trang mới tải xong rồi mới kiểm tra, tránh bấm vào trang cũ đang bị thay.
+      await Promise.all([page.waitForEvent('load'), opts.filter({ hasText: email }).first().click()]);
       await expect(page.getByTestId('demo-banner')).toContainText(email, { timeout: 30_000 });
       await expect(page.getByTestId('demo-banner')).toContainText('Đang demo với vai');
     }

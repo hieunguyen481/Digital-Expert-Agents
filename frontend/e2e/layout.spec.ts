@@ -52,6 +52,10 @@ for (const role of ROLES) {
 test('Ctrl+J mở/đóng, Esc đóng và trả focus', async ({ page }) => {
   await loginAs(page, 'tdinh');
   const panel = page.locator('aside[aria-label="Trợ lý AI"]');
+  // Thanh điều hướng đã hiện ngay ở khung tải (trước khi có hồ sơ người dùng); phím tắt chỉ gắn khi khung thật đã dựng,
+  // tức lúc panel AI có trong DOM. Bấm sớm hơn thì phím bị bỏ qua.
+  await expect(panel).toHaveAttribute('data-open', 'false');
+  await expect(page.getByTestId('shell-loading')).toHaveCount(0);
   await page.keyboard.press('Control+j');
   await expect(panel).toHaveAttribute('data-open', 'true');
   await page.keyboard.press('Control+j');

@@ -1,5 +1,7 @@
+/* position: relative để phần tử định vị tuyệt đối bên trong (sr-only, tooltip của tin nhắn) bị cắt theo panel; thiếu nó thì
+   lúc panel đóng chúng nhô ra mép phải và trang cuộn ngang. */
 .panel {
-  display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden;
+  position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden;
   background: var(--surface); border-left: 1px solid var(--rule);
 }
 .panel[data-open='false'] { visibility: hidden; border-left: 0; }
