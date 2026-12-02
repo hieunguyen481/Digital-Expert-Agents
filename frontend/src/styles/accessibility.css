@@ -47,22 +47,35 @@
  * duy nhất, đủ tương phản (≥3:1 trên nền giấy), thắng kiểu mặc định của Antd.
  */
 .ant-btn.ant-btn:focus-visible,
-.ant-input.ant-input:focus-visible,
 .ant-pagination .ant-pagination-item:focus-visible,
 .ant-pagination .ant-pagination-prev:focus-visible,
 .ant-pagination .ant-pagination-next:focus-visible,
 .ant-tabs .ant-tabs-tab-btn:focus-visible,
-.ant-segmented .ant-segmented-item-focused,
-.ant-select-focused,
-.ant-input-number.ant-input-number-focused,
-.ant-input-number-affix-wrapper.ant-input-number-affix-wrapper-focused,
-.ant-picker-focused,
-.ant-select.ant-select:focus-within,
-.ant-picker.ant-picker:focus-within {
+.ant-segmented .ant-segmented-item-focused {
   outline: 3px solid var(--brand-500) !important; /* Antd đặt outline 1px bằng CSS-in-JS, đặc hiệu cao hơn */
   outline-offset: 2px !important;
   transition: none !important; /* vòng hiện ngay, không chạy từ 0px */
 }
+
+/*
+ * Ô nhập (input, textarea, select, chọn ngày): không vẽ vòng đậm lên ô bên trong (với ô chữ, :focus-visible bật cả khi
+ * bấm chuột nên thành khung đậm lồng trong khung). Thay bằng viền màu chủ đạo và quầng mờ trên chính khung ngoài.
+ */
+input:focus-visible, textarea:focus-visible, select:focus-visible, [role='combobox']:focus-visible { outline: none; }
+.ant-input-affix-wrapper > input.ant-input, .ant-input-number-affix-wrapper input, .ant-select input, .ant-picker input { outline: none !important; box-shadow: none !important; }
+.ant-input.ant-input:focus, .ant-input.ant-input-focused,
+.ant-input-affix-wrapper.ant-input-affix-wrapper-focused, .ant-input-affix-wrapper:focus-within,
+.ant-input-number.ant-input-number-focused, .ant-input-number-affix-wrapper.ant-input-number-affix-wrapper-focused,
+.ant-select.ant-select-focused, .ant-select.ant-select-open, .ant-select:focus-within,
+.ant-input-number:focus-within, .ant-input-number-affix-wrapper:focus-within, .ant-input-number-focused,
+.ant-picker.ant-picker-focused, .ant-picker:focus-within {
+  outline: none !important;
+  border-color: var(--brand-500) !important;
+  /* vòng mảnh đặc (đủ tương phản ≥3:1 cho người dùng bàn phím) + quầng mờ nhẹ bên ngoài */
+  box-shadow: 0 0 0 1px var(--brand-500), 0 0 0 4px color-mix(in srgb, var(--brand-500) 18%, transparent) !important;
+  transition: none !important; /* viền hiện ngay, không chạy từ trong suốt */
+}
+.ant-input-affix-wrapper > input.ant-input:focus { border-color: transparent !important; }
 
 /* Đoạn đang chọn của bộ lọc nền brand: vòng trắng trong tách vòng brand khỏi nền đoạn (như thanh bên). */
 .ant-segmented .ant-segmented-item-selected.ant-segmented-item-focused,
@@ -77,9 +90,10 @@
  * Áp dụng cho cả CSS animation và ambient background.
  */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  /* Bỏ qua thành phần antd: antd tự tắt hiệu ứng qua ConfigProvider (AppProviders); ép 0,01 ms làm dropdown hiện/ẩn ngược. */
+  *:not([class*='ant-']),
+  *:not([class*='ant-'])::before,
+  *:not([class*='ant-'])::after {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

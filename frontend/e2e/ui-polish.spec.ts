@@ -212,7 +212,7 @@ test('ngăn kéo trace: mỗi agent trong kế hoạch có heading h3', async ({
   await expect(dlg.getByText('Planner (điều phối)').first()).toBeVisible();
 });
 
-test('Phê duyệt: kết luận AI gập danh sách việc bổ sung; ô số của modal có vòng focus 3px', async ({ page }) => {
+test('Phê duyệt: kết luận AI gập danh sách việc bổ sung; ô số của modal có viền focus rõ', async ({ page }) => {
   await loginAs(page, 'pheduyet');
   await page.goto(DECIDE);
   const cond = page.getByTestId('agent-conditions');
@@ -223,8 +223,9 @@ test('Phê duyệt: kết luận AI gập danh sách việc bổ sung; ô số c
   const amount = page.locator('#decision-amount');
   await expect(amount).toBeVisible();
   await amount.focus();
-  const w = await page.locator('.ant-input-number-focused').first().evaluate((e) => getComputedStyle(e).outlineWidth);
-  expect(w).toBe('3px');
+  // Ô nhập dùng viền mảnh đặc màu chủ đạo + quầng mờ (03/12/2026), không còn vòng outline 3px đè vào ô.
+  const ring = await page.locator('.ant-input-number-focused').first().evaluate((e) => getComputedStyle(e).boxShadow);
+  expect(ring).toMatch(/rgb\(26, 110, 126\) 0px 0px 0px 1px/);
 });
 
 test('đối chiếu: nút mở tài liệu không lặp tên mục và không còn "(minh họa)"', async ({ page }) => {
