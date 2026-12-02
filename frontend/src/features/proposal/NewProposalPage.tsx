@@ -74,7 +74,12 @@ function Content() {
           }
         >
           <Form layout="vertical" className={styles.formNarrow}>
-            <Form.Item label="Khách hàng (bắt buộc)" htmlFor="new-customer">
+            {/* Hệ thống không tạo khách hàng: khách mới mở CIF và định danh trên hệ thống ngân hàng lõi, đồng bộ sang rồi mới lập đề xuất. */}
+            <Form.Item
+              label="Khách hàng (bắt buộc)"
+              htmlFor="new-customer"
+              extra="Khách hàng mới: mở mã khách hàng (CIF) trên hệ thống ngân hàng lõi trước. Sau khi đồng bộ, khách hàng sẽ hiện trong danh sách này."
+            >
               <Select
                 id="new-customer"
                 showSearch
@@ -85,7 +90,7 @@ function Content() {
                 loading={customers.isFetching}
                 placeholder="Tìm theo tên hoặc mã khách hàng"
                 options={(customers.data ?? []).map((c) => ({ value: c.id, label: `${c.display_name} · ${c.customer_number}` }))}
-                notFoundContent="Không có khách hàng trong phạm vi của bạn"
+                notFoundContent="Không có khách hàng phù hợp trong phạm vi của bạn. Khách hàng mới cần mở CIF trên hệ thống ngân hàng lõi trước."
               />
             </Form.Item>
             <Form.Item label="Sản phẩm (bắt buộc)" htmlFor="new-product">
