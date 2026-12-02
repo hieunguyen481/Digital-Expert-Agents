@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { approvalRate, caseRows, industryRows, metricPairs, runPoints, stageRows, tierRows } from './analyticsData';
+import { approvalRate, caseRows, industryRows, metricPairs, pipeline, runPoints, stageRows, tierRows, topShare } from './analyticsData';
 import type { BenchmarkRun } from '@/types/dashboard';
 
 describe('analyticsData', () => {
@@ -52,5 +52,23 @@ describe('analyticsData', () => {
   it('đúng hướng đổi từ tỷ lệ sang số lượt', () => {
     const gate = metricPairs(run('a', 'x', 0.5, 0.7)).find((p) => p.key === 'gate');
     expect(gate).toMatchObject({ single: 18, multi: 30 });
+  });
+
+  it('quy trình: 4 bước đúng thứ tự, gộp tải SLA theo mã bước, 3 kết quả cuối', () => {
+    const p = pipeline(
+      [{ key: 'APPRAISAL', n: 239 }, { key: 'APPRAISAL_PENDING_INFO', n: 21 }, { key: 'CHECKING', n: 62 }, { key: 'APPROVED', n: 60 }, { key: 'WITHDRAWN', n: 47 }],
+      [{ key: 'APPRAISAL', open: 4, overdue: 3 }, { key: 'PENDING_INFO', open: 1, overdue: 1 }, { key: 'CHECKING', open: 5, overdue: 5 }],
+    );
+    expect(p.steps.map((s) => s.key)).toEqual(['intake', 'appraisal', 'risk', 'approval']);
+    expect(p.steps[1]).toMatchObject({ value: 260, open: 5, overdue: 4 });
+    expect(p.steps[2]).toMatchObject({ value: 0, open: 0, overdue: 0 });
+    expect(p.ends.map((e) => [e.key, e.value])).toEqual([['approved', 60], ['rejected', 0], ['withdrawn', 47]]);
+  });
+
+  it('tập trung ngành theo số hồ sơ hoặc số tiền', () => {
+    const rows = [{ key: '1702', n: 549, amount_vnd: 1e12 }, { key: '2599', n: 47, amount_vnd: 3e12 }];
+    expect(topShare(rows, 'n')).toEqual({ key: '1702', share: 549 / 596 });
+    expect(topShare(rows, 'amount')).toEqual({ key: '2599', share: 0.75 });
+    expect(topShare([], 'n')).toBeNull();
   });
 });

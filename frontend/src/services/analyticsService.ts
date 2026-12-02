@@ -1,9 +1,9 @@
 import apiClient from './apiClient';
 
-export interface DayCount {
-  day: string;
+export interface AmountCount {
   key: string;
   n: number;
+  amount_vnd: number;
 }
 
 export interface Count {
@@ -20,14 +20,12 @@ export interface PortfolioAnalytics {
   amount_buckets: Count[];
   by_term: Count[];
   by_tier: Count[];
-  by_industry: Count[];
+  by_industry: AmountCount[];
   decisions: Count[];
   open_steps: { open: number; overdue: number; paused: number };
   open_flags: Count[];
-  /** Hồ sơ theo ngày tạo (giờ Việt Nam) và trạng thái hiện tại. */
-  daily_created: DayCount[];
-  /** Quyết định theo ngày ra quyết định và loại quyết định. */
-  daily_decisions: DayCount[];
+  /** Bước đang mở theo mã bước: số đang chạy (không tính tạm dừng) và số đã quá hạn. */
+  steps_by_code: { key: string; open: number; overdue: number }[];
 }
 
 export async function getPortfolioAnalytics(): Promise<PortfolioAnalytics> {

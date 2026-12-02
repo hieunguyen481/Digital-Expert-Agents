@@ -147,40 +147,47 @@ export function metricPairs(run: BenchmarkRun): MetricPair[] {
   ];
 }
 
-/* ---------- Chuỗi theo ngày ---------- */
+/* ---------- Thanh quy trình ---------- */
 
-export const stageOf = (status: string): string => STAGES.find((s) => s.statuses.includes(status))?.key ?? 'other';
+/** Mã bước (credit.case_step) thuộc giai đoạn nào. */
+export const STEP_STAGE: Record<string, string> = {
+  RM_DRAFT: 'intake', CHECKING: 'intake', RM_REWORK: 'intake',
+  APPRAISAL: 'appraisal', PENDING_INFO: 'appraisal',
+  RISK_REVIEW: 'risk', RISK_PENDING_INFO: 'risk', FRAUD_HOLD: 'risk',
+  APPROVAL: 'approval', COUNCIL_SESSION: 'approval',
+};
+const PROCESS = ['intake', 'appraisal', 'risk', 'approval'];
+const ENDS = ['approved', 'rejected', 'withdrawn'];
 
-export interface DayRow { day: string; values: Record<string, number>; total: number }
-
-/** Ma trận ngày × nhóm, điền đủ các ngày trống ở giữa (cột rỗng) để trục thời gian đúng tỷ lệ. */
-export function dailyMatrix(rows: { day: string; key: string; n: number }[], group: (key: string) => string = (k) => k): DayRow[] {
-  if (!rows.length) return [];
-  const byDay = new Map<string, Record<string, number>>();
-  for (const r of rows) {
-    const v = byDay.get(r.day) ?? {};
-    const g = group(r.key);
-    v[g] = (v[g] ?? 0) + r.n;
-    byDay.set(r.day, v);
-  }
-  const days = [...byDay.keys()].sort();
-  const out: DayRow[] = [];
-  const end = new Date(`${days[days.length - 1]}T00:00:00Z`);
-  for (let d = new Date(`${days[0]}T00:00:00Z`); d <= end; d.setUTCDate(d.getUTCDate() + 1)) {
-    const key = d.toISOString().slice(0, 10);
-    const values = byDay.get(key) ?? {};
-    out.push({ day: key, values, total: Object.values(values).reduce((a, b) => a + b, 0) });
-  }
-  return out;
+export interface PipelineData {
+  steps: { key: string; label: string; value: number; parts: { label: string; value: number }[]; open: number; overdue: number }[];
+  ends: { key: string; label: string; value: number }[];
 }
 
-/** Trạng thái hiện tại gom theo giai đoạn, dùng cho treemap (giai đoạn → trạng thái). */
-export function statusTree(byStatus: Count[]): { key: string; label: string; value: number; children: Row[] }[] {
-  return STAGES.map((st) => {
-    const children = st.statuses
-      .map((s) => ({ key: s, label: statusName(s), value: byStatus.find((c) => c.key === s)?.n ?? 0 }))
-      .filter((c) => c.value > 0)
-      .sort((a, b) => b.value - a.value);
-    return { key: st.key, label: st.label, value: children.reduce((a, c) => a + c.value, 0), children };
-  }).filter((g) => g.value > 0);
+/** Bốn giai đoạn đang xử lý (đúng thứ tự quy trình) kèm tải SLA, và ba kết quả cuối. */
+export function pipeline(byStatus: Count[], steps: { key: string; open: number; overdue: number }[]): PipelineData {
+  const n = (s: string) => byStatus.find((c) => c.key === s)?.n ?? 0;
+  const st = (k: string) => STAGES.find((x) => x.key === k)!;
+  return {
+    steps: PROCESS.map((k) => {
+      const load = steps.filter((x) => STEP_STAGE[x.key] === k);
+      return {
+        key: k,
+        label: st(k).label,
+        value: st(k).statuses.reduce((a, s) => a + n(s), 0),
+        parts: st(k).statuses.map((s) => ({ label: statusName(s), value: n(s) })),
+        open: load.reduce((a, x) => a + x.open, 0),
+        overdue: load.reduce((a, x) => a + x.overdue, 0),
+      };
+    }),
+    ends: ENDS.map((k) => ({ key: k, label: st(k).label, value: st(k).statuses.reduce((a, s) => a + n(s), 0) })),
+  };
+}
+
+/** Tỷ trọng ngành lớn nhất theo số hồ sơ hoặc số tiền đề nghị. */
+export function topShare(rows: { key: string; n: number; amount_vnd: number }[], by: 'n' | 'amount'): { key: string; share: number } | null {
+  const v = (r: { n: number; amount_vnd: number }) => (by === 'n' ? r.n : r.amount_vnd);
+  const total = rows.reduce((a, r) => a + v(r), 0);
+  const top = [...rows].sort((a, b) => v(b) - v(a))[0];
+  return top && total ? { key: top.key, share: v(top) / total } : null;
 }

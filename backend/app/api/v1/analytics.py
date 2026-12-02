@@ -38,10 +38,16 @@ class OpenSteps(APIModel):
     paused: int
 
 
-class DayCount(APIModel):
-    day: str
+class StepLoad(APIModel):
+    key: str
+    open: int
+    overdue: int
+
+
+class AmountCount(APIModel):
     key: str
     n: int
+    amount_vnd: float
 
 
 class PortfolioAnalytics(APIModel):
@@ -52,12 +58,11 @@ class PortfolioAnalytics(APIModel):
     amount_buckets: list[Count]
     by_term: list[Count]
     by_tier: list[Count]
-    by_industry: list[Count]
+    by_industry: list[AmountCount]
     decisions: list[Count]
     open_steps: OpenSteps
     open_flags: list[Count]
-    daily_created: list[DayCount]
-    daily_decisions: list[DayCount]
+    steps_by_code: list[StepLoad]
 
 
 def _counts(rows: list[dict]) -> list[Count]:
@@ -100,7 +105,7 @@ async def portfolio(principal: ReaderDep, session: SessionDep) -> PortfolioAnaly
     by_industry = await fetch_all(
         session,
         """
-        SELECT COALESCE(op.industry_code, '') AS key, COUNT(*) AS n
+        SELECT COALESCE(op.industry_code, '') AS key, COUNT(*) AS n, COALESCE(SUM(la.requested_amount), 0) AS amount
         FROM credit.loan_application AS la
         JOIN customer.customer AS c ON c.id = la.primary_customer_id
         LEFT JOIN customer.organization_profile AS op ON op.party_id = c.party_id
@@ -138,21 +143,17 @@ async def portfolio(principal: ReaderDep, session: SessionDep) -> PortfolioAnaly
         GROUP BY 1
         """,
     )
-    daily_created = await fetch_all(
+    step_rows = await fetch_all(
         session,
         """
-        SELECT to_char((created_at AT TIME ZONE 'Asia/Ho_Chi_Minh')::date, 'YYYY-MM-DD') AS day, status AS key, COUNT(*) AS n
-        FROM credit.loan_application GROUP BY 1, 2 ORDER BY 1
-        """,
-    )
-    daily_decisions = await fetch_all(
-        session,
-        """
-        SELECT to_char((d.decision_at AT TIME ZONE 'Asia/Ho_Chi_Minh')::date, 'YYYY-MM-DD') AS day, d.decision_type AS key,
-               COUNT(*) AS n
-        FROM credit.loan_decision AS d
-        JOIN credit.loan_application AS la ON la.id = d.loan_application_id
-        GROUP BY 1, 2 ORDER BY 1
+        SELECT s.step_code AS key,
+               COUNT(*) FILTER (WHERE s.paused_at IS NULL OR s.resumed_at IS NOT NULL) AS open,
+               COUNT(*) FILTER (WHERE (s.paused_at IS NULL OR s.resumed_at IS NOT NULL)
+                                AND s.due_at < CURRENT_TIMESTAMP) AS overdue
+        FROM credit.case_step AS s
+        JOIN credit.loan_application AS la ON la.id = s.loan_application_id
+        WHERE s.completed_at IS NULL
+        GROUP BY 1
         """,
     )
     head = head or {}
@@ -165,11 +166,10 @@ async def portfolio(principal: ReaderDep, session: SessionDep) -> PortfolioAnaly
         amount_buckets=[Count(key=label, n=got.get(label, 0)) for label, _lo, _hi in AMOUNT_BUCKETS],
         by_term=_counts(by_term),
         by_tier=_counts(by_tier),
-        by_industry=_counts(by_industry),
+        by_industry=[AmountCount(key=str(r["key"]), n=int(r["n"]), amount_vnd=float(r["amount"] or 0)) for r in by_industry],
         decisions=_counts(decisions),
         open_steps=OpenSteps(open=int(steps.get("open") or 0), overdue=int(steps.get("overdue") or 0),
                              paused=int(steps.get("paused") or 0)),
         open_flags=_counts(flags),
-        daily_created=[DayCount(day=r["day"], key=str(r["key"]), n=int(r["n"])) for r in daily_created],
-        daily_decisions=[DayCount(day=r["day"], key=str(r["key"]), n=int(r["n"])) for r in daily_decisions],
+        steps_by_code=[StepLoad(key=str(r["key"]), open=int(r["open"]), overdue=int(r["overdue"])) for r in step_rows],
     )
