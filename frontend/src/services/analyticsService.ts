@@ -1,5 +1,11 @@
 import apiClient from './apiClient';
 
+export interface DayCount {
+  day: string;
+  key: string;
+  n: number;
+}
+
 export interface Count {
   key: string;
   n: number;
@@ -18,6 +24,10 @@ export interface PortfolioAnalytics {
   decisions: Count[];
   open_steps: { open: number; overdue: number; paused: number };
   open_flags: Count[];
+  /** Hồ sơ theo ngày tạo (giờ Việt Nam) và trạng thái hiện tại. */
+  daily_created: DayCount[];
+  /** Quyết định theo ngày ra quyết định và loại quyết định. */
+  daily_decisions: DayCount[];
 }
 
 export async function getPortfolioAnalytics(): Promise<PortfolioAnalytics> {

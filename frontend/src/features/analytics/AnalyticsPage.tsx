@@ -1,269 +1,316 @@
+import { useEffect, useState, type ReactNode } from 'react';
 import { useQueries, useQuery } from '@tanstack/react-query';
 import { Skeleton } from 'antd';
+import {
+  ApartmentOutlined, AppstoreOutlined, BarChartOutlined, CheckCircleOutlined, DashboardOutlined, DollarOutlined,
+  ExperimentOutlined, FieldTimeOutlined, ShopOutlined, ToolOutlined, TrophyOutlined,
+} from '@ant-design/icons';
 import { RequireRole } from '@/auth/RequireRole';
 import { StateBlock } from '@/components/ui';
 import { PageHead } from '@/features/shell/PageHead';
 import { BLIND_RUNS } from '@/features/dashboard/blindRuns';
 import { agentName, stateLabel, toolLabel } from '@/features/dashboard/agentTrace';
-import { getAgentCaseStats } from '@/services/agentCaseService';
-import { getPortfolioAnalytics } from '@/services/analyticsService';
+import { getAgentCaseStats, type AgentCaseStats } from '@/services/agentCaseService';
+import { getPortfolioAnalytics, type PortfolioAnalytics } from '@/services/analyticsService';
 import { getBenchmarkRun } from '@/services/benchmarkService';
 import { fmtDay, fmtDec, fmtInt, fmtPct, fmtSec } from '@/utils/format';
 import type { BenchmarkRun } from '@/types/dashboard';
 import {
-  DECISION_PARTS, approvalRate, caseRows, industryRows, metricPairs, runPoints, stageRows, termRows, tierRows,
-  type MetricPair, type Row,
+  DECISION_PARTS, STAGES, VSIC, approvalRate, caseRows, dailyMatrix, metricPairs, runPoints, stageOf, statusTree, termRows, tierRows,
 } from './analyticsData';
-import { Block, Columns, Donut, Dumbbell, Gauge, GroupedColumns, Kpi, Lollipop, PairLegend, RingPairs, StackBar, Waffle, type Datum } from './charts';
+import {
+  Columns, DotRows, GroupedColumns, Kpi, Leaderboard, PairLegend, RingPairs, Segmented, StackBar, StackedColumns, Treemap,
+  type Datum, type Series,
+} from './charts';
 import styles from './analytics.module.css';
 
-/** Bảng màu phân loại (đã kiểm tra mù màu theo thứ tự kề nhau): xanh mòng két, san hô, chàm, vàng nghệ, hồng, lam, lục. */
-const V = ['var(--v1)', 'var(--v2)', 'var(--v3)', 'var(--v4)', 'var(--v5)', 'var(--v6)', 'var(--v7)'];
-const MUTED = 'var(--v-muted)';
-const paint = (rows: Row[], colors: string[] = V): Datum[] => rows.map((r, i) => ({ ...r, color: colors[i % colors.length] }));
+/*
+ * Phân tích (chỉ Trưởng phòng). Bố cục học từ trang xếp hạng của OpenRouter: menu mục con dính bên trái, mỗi mục một biểu đồ
+ * lớn toàn bề rộng có nút chuyển chế độ ở góc phải, bảng xếp hạng 2 cột bên dưới. Số lấy trực tiếp từ DB khi mở trang.
+ */
 
-/** Gộp phần đuôi thành "Khác" để donut tối đa `n` phần (giữ màu phân biệt được). */
-function topN(rows: Row[], n: number): Row[] {
-  if (rows.length <= n) return rows;
-  const head = rows.slice(0, n - 1);
-  const rest = rows.slice(n - 1);
-  return [...head, { key: 'rest', label: 'Khác', value: rest.reduce((a, r) => a + r.value, 0), detail: rest.map((r) => `${r.label}: ${r.value}`).join(' · ') }];
+/* Màu theo giai đoạn và loại quyết định: thứ tự kề nhau đã qua bộ kiểm mù màu (dataviz validate_palette.js). */
+const STAGE_COLOR: Record<string, string> = {
+  intake: '#D99A1E', appraisal: '#5B5BD6', risk: '#D6588C', approval: '#3F7FD9',
+  approved: '#2E9B5E', rejected: '#E0663A', withdrawn: '#B9C3C8', other: '#B9C3C8',
+};
+const STAGE_SERIES: Series[] = STAGES.map((s) => ({ key: s.key, label: s.label, color: STAGE_COLOR[s.key] }));
+const DECISION_COLOR: Record<string, string> = {
+  APPROVED: '#2E9B5E', APPROVED_WITH_CONDITIONS: '#3F7FD9', REJECTED: '#E0663A', RETURN_FOR_SUPPLEMENT: '#5B5BD6',
+};
+const DECISION_SERIES: Series[] = ['APPROVED', 'APPROVED_WITH_CONDITIONS', 'REJECTED', 'RETURN_FOR_SUPPLEMENT'].map((k) => ({
+  key: k, label: DECISION_PARTS.find((p) => p.key === k)!.label, color: DECISION_COLOR[k],
+}));
+const V = ['#00869C', '#E0663A', '#5B5BD6', '#D99A1E', '#D6588C', '#3F7FD9', '#2E9B5E'];
+const MUTED = '#B9C3C8';
+
+const NAV: { group: string; items: { id: string; label: string; icon: ReactNode }[] }[] = [
+  { group: 'Danh mục hồ sơ', items: [
+    { id: 'tong-quan', label: 'Tổng quan', icon: <DashboardOutlined /> },
+    { id: 'ho-so-moi', label: 'Hồ sơ mới theo ngày', icon: <BarChartOutlined /> },
+    { id: 'trang-thai', label: 'Trạng thái hồ sơ', icon: <AppstoreOutlined /> },
+    { id: 'quyet-dinh', label: 'Quyết định', icon: <CheckCircleOutlined /> },
+    { id: 'so-tien', label: 'Số tiền đề nghị', icon: <DollarOutlined /> },
+    { id: 'nganh', label: 'Ngành, cấp, kỳ hạn', icon: <ShopOutlined /> },
+  ] },
+  { group: 'Benchmark', items: [
+    { id: 'bm-luot', label: 'Bốn lượt đo', icon: <TrophyOutlined /> },
+    { id: 'bm-ca', label: 'Từng hồ sơ mẫu', icon: <ExperimentOutlined /> },
+    { id: 'bm-chi-phi', label: 'Chi phí và tốc độ', icon: <FieldTimeOutlined /> },
+  ] },
+  { group: 'Vận hành đội agent', items: [
+    { id: 'vh-tong-quan', label: 'Lượt chạy', icon: <ApartmentOutlined /> },
+    { id: 'vh-cong-cu', label: 'Chuyên gia và công cụ', icon: <ToolOutlined /> },
+  ] },
+];
+const ALL_IDS = NAV.flatMap((g) => g.items.map((i) => i.id));
+
+function useActiveSection(ids: string[], ready: boolean): string {
+  const [active, setActive] = useState(ids[0]);
+  useEffect(() => {
+    if (!ready) return undefined;
+    const obs = new IntersectionObserver(
+      (entries) => {
+        const vis = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (vis[0]) setActive(vis[0].target.id);
+      },
+      { rootMargin: '-80px 0px -60% 0px' },
+    );
+    ids.forEach((id) => { const el = document.getElementById(id); if (el) obs.observe(el); });
+    return () => obs.disconnect();
+  }, [ids, ready]);
+  return active;
 }
 
-/**
- * Phân tích (chỉ Trưởng phòng): EDA danh mục hồ sơ của phòng, benchmark đội agent so với mô hình đơn lẻ,
- * vận hành đội agent. Mọi số lấy trực tiếp từ DB qua API khi mở trang; chỉ số gộp, không tên khách.
- */
 export default function AnalyticsPage() {
+  const portfolio = useQuery({ queryKey: ['analytics', 'portfolio'], queryFn: getPortfolioAnalytics, staleTime: 60_000 });
+  const stats = useQuery({ queryKey: ['agent-case-stats'], queryFn: getAgentCaseStats, staleTime: 60_000 });
+  const active = useActiveSection(ALL_IDS, !portfolio.isLoading && !stats.isLoading);
   return (
     <RequireRole allow={['truongphong']} pageName="Phân tích">
       <div className={styles.page}>
         <PageHead title="Phân tích" facts={['Danh mục hồ sơ của phòng, benchmark và vận hành đội agent', 'Số đã gộp, lấy trực tiếp từ cơ sở dữ liệu khi mở trang']} />
-        <nav className={styles.jump} aria-label="Các mục của trang">
-          <a href="#danh-muc">01 Danh mục hồ sơ</a>
-          <a href="#benchmark">02 Benchmark</a>
-          <a href="#van-hanh">03 Vận hành đội agent</a>
-        </nav>
-        <div className={styles.body}>
-          <PortfolioSection />
-          <BenchmarkSection />
-          <OpsSection />
+        <div className={styles.layout}>
+          <nav className={styles.subnav} aria-label="Các mục phân tích">
+            {NAV.map((g) => (
+              <div key={g.group} className={styles.subnavGroup}>
+                <span className={styles.subnavTitle}>{g.group}</span>
+                {g.items.map((it) => (
+                  <a key={it.id} href={`#${it.id}`} className={active === it.id ? styles.subnavOn : undefined} aria-current={active === it.id ? 'true' : undefined}>
+                    <span aria-hidden>{it.icon}</span>{it.label}
+                  </a>
+                ))}
+              </div>
+            ))}
+          </nav>
+          <div className={styles.content}>
+            {portfolio.isLoading ? <Loading /> : portfolio.isError || !portfolio.data
+              ? <StateBlock kind="error" title="Không tải được số liệu danh mục" description="Thử tải lại trang." />
+              : <Portfolio d={portfolio.data} />}
+            <Benchmark />
+            {stats.isLoading ? <Loading /> : stats.isError || !stats.data
+              ? <StateBlock kind="error" title="Không tải được số liệu đội agent" description="Dịch vụ đội agent có thể đang khởi động; thử tải lại sau." />
+              : <Ops s={stats.data} />}
+          </div>
         </div>
       </div>
     </RequireRole>
   );
 }
 
-function SectionHead({ id, n, title, lead }: { id: string; n: string; title: string; lead: string }) {
-  return (
-    <header className={styles.sectionHead}>
-      <span className={styles.sectionNo}>{n}</span>
-      <h2 id={id}>{title}</h2>
-      <p>{lead}</p>
-    </header>
-  );
-}
-
 const Loading = () => <div className={styles.loading}><Skeleton active paragraph={{ rows: 6 }} /></div>;
 
-/* ---------- 1. Danh mục hồ sơ ---------- */
-
-const STAGE_COLOR: Record<string, string> = {
-  // Đang xử lý: một màu chàm; kết thúc: duyệt lục, từ chối san hô, rút xám (nhãn và số luôn hiện dưới/trên cột).
-  intake: 'var(--v3)', appraisal: 'var(--v3)', risk: 'var(--v3)', approval: 'var(--v3)',
-  approved: 'var(--v7)', rejected: 'var(--v2)', withdrawn: MUTED, other: MUTED,
-};
-const DECISION_COLOR: Record<string, string> = {
-  APPROVED: 'var(--v1)', REJECTED: 'var(--v2)', APPROVED_WITH_CONDITIONS: 'var(--v3)', RETURN_FOR_SUPPLEMENT: 'var(--v4)',
-};
-const DECISION_ORDER = ['APPROVED', 'REJECTED', 'APPROVED_WITH_CONDITIONS', 'RETURN_FOR_SUPPLEMENT'];
-
-function PortfolioSection() {
-  const q = useQuery({ queryKey: ['analytics', 'portfolio'], queryFn: getPortfolioAnalytics, staleTime: 60_000 });
+function Section({ id, icon, title, desc, control, children }: { id: string; icon: ReactNode; title: string; desc: string; control?: ReactNode; children: ReactNode }) {
   return (
-    <section className={styles.section} aria-labelledby="danh-muc">
-      <SectionHead id="danh-muc" n="01" title="Danh mục hồ sơ" lead="Hồ sơ vay trong phạm vi phòng: đang ở giai đoạn nào, xin bao nhiêu tiền, thuộc ngành gì, cấp nào phê duyệt và kết quả ra sao." />
-      {q.isLoading ? <Loading /> : q.isError || !q.data ? (
-        <StateBlock kind="error" title="Không tải được số liệu danh mục" description="Thử tải lại trang." />
-      ) : (() => {
-        const d = q.data;
-        const ar = approvalRate(d.decisions);
-        const highFlags = d.open_flags.find((f) => f.key === 'HIGH')?.n ?? 0;
-        const decisionTotal = d.decisions.reduce((a, x) => a + x.n, 0);
-        const decisions: Datum[] = DECISION_ORDER.map((k) => {
-          const p = DECISION_PARTS.find((x) => x.key === k)!;
-          return { key: k, label: p.label, value: d.decisions.find((x) => x.key === k)?.n ?? 0, color: DECISION_COLOR[k] };
-        });
-        const tiers = tierRows(d.by_tier).map((r, i) => ({ ...r, color: r.key === 'none' ? MUTED : V[i] }));
-        return (
-          <>
-            <dl className={styles.kpis}>
-              <Kpi label="Tổng hồ sơ" value={fmtInt(d.total)} color="var(--v1)" />
-              <Kpi label="Tổng số tiền đề nghị" value={<>{fmtDec(d.total_amount_vnd / 1e9, 1)}<small> tỷ đồng</small></>} color="var(--v3)" />
-              <Kpi label="Trung vị mỗi hồ sơ" value={d.median_amount_vnd == null ? '–' : <>{fmtDec(d.median_amount_vnd / 1e9, 1)}<small> tỷ đồng</small></>} color="var(--v6)" />
-              <Kpi label="Bước đang mở quá hạn" value={<>{d.open_steps.overdue}<small>/{d.open_steps.open}</small></>} note={d.open_steps.paused ? `${d.open_steps.paused} bước tạm dừng chờ bổ sung` : 'theo hạn ngày làm việc'} color="var(--v2)" />
-              <Kpi label="Cờ mức cao đang mở" value={fmtInt(highFlags)} note="không tính ngoại lệ danh mục hồ sơ" color="var(--v5)" />
-            </dl>
-            <div className={styles.grid}>
-              <Block title="Hồ sơ theo giai đoạn" note="theo thứ tự quy trình" span={2}>
-                <Columns data={stageRows(d.by_status).map((r) => ({ ...r, color: STAGE_COLOR[r.key] ?? MUTED }))} unit="hồ sơ" ariaLabel="Số hồ sơ theo giai đoạn xử lý" />
-              </Block>
-              <Block title="Tỷ lệ phê duyệt" note="trên quyết định cuối">
-                <Gauge value={ar.rate} label={`${ar.approved}/${ar.final} hồ sơ được duyệt`} sub="Duyệt và duyệt có điều kiện, so với cộng thêm từ chối. Trả lại bổ sung chưa tính." color="var(--v7)" />
-              </Block>
-              <Block title="Kết quả quyết định">
-                <Donut data={decisions} unit="quyết định" center={{ value: fmtInt(decisionTotal), label: 'quyết định' }} ariaLabel="Tỷ lệ các loại quyết định tín dụng" />
-              </Block>
-              <Block title="Phân bố số tiền đề nghị" note="tỷ đồng mỗi hồ sơ" span={2}>
-                <Columns data={d.amount_buckets.map((b) => ({ key: b.key, label: b.key, value: b.n, color: 'var(--v6)' }))} unit="hồ sơ" ariaLabel="Số hồ sơ theo khoảng số tiền đề nghị" axisNote="tỷ đồng" />
-              </Block>
-              <Block title="Ngành của khách hàng" note="mã VSIC 2018, mỗi ô ≈ 1%">
-                <Waffle data={paint(industryRows(d.by_industry), [V[0], V[1], V[2], MUTED])} unit="hồ sơ" ariaLabel="Tỷ trọng hồ sơ theo ngành của khách hàng" />
-              </Block>
-              <Block title="Cấp phê duyệt" note="theo tổng cấp tín dụng">
-                <StackBar data={tiers} unit="hồ sơ" ariaLabel="Tỷ trọng hồ sơ theo cấp phê duyệt" />
-              </Block>
-              <Block title="Kỳ hạn đề nghị">
-                <StackBar data={paint(termRows(d.by_term), [V[5], V[0], V[3]])} unit="hồ sơ" ariaLabel="Tỷ trọng hồ sơ theo kỳ hạn đề nghị" />
-              </Block>
-            </div>
-            <p className={styles.footnote}>
-              Đây là dữ liệu mẫu nên phân bố lệch rõ: phần lớn hồ sơ có kỳ hạn 24 tháng và thuộc ngành 1702. Biểu đồ phản ánh đúng dữ liệu đang có,
-              không phải danh mục thật của một ngân hàng.
-            </p>
-          </>
-        );
-      })()}
+    <section id={id} className={styles.sec} aria-labelledby={`${id}-h`}>
+      <header className={styles.secHead}>
+        <div>
+          <h2 id={`${id}-h`}><span aria-hidden>{icon}</span>{title}</h2>
+          <p>{desc}</p>
+        </div>
+        {control}
+      </header>
+      {children}
     </section>
   );
 }
 
-/* ---------- 2. Benchmark ---------- */
+/* ---------- Danh mục hồ sơ ---------- */
+
+function Portfolio({ d }: { d: PortfolioAnalytics }) {
+  const [createdMode, setCreatedMode] = useState<'abs' | 'pct'>('abs');
+  const [decisionMode, setDecisionMode] = useState<'abs' | 'pct'>('abs');
+  const [scale, setScale] = useState<'lin' | 'log'>('lin');
+  const ar = approvalRate(d.decisions);
+  const highFlags = d.open_flags.find((f) => f.key === 'HIGH')?.n ?? 0;
+  const created = dailyMatrix(d.daily_created, stageOf);
+  const decided = dailyMatrix(d.daily_decisions);
+  const stageTotals = STAGES.map((s) => ({ ...s, n: d.by_status.filter((c) => s.statuses.includes(c.key)).reduce((a, c) => a + c.n, 0) }));
+  const decTotal = d.decisions.reduce((a, x) => a + x.n, 0);
+  const amountMax = Math.max(1, ...d.amount_buckets.map((b) => b.n));
+  const industries = [...d.by_industry].sort((a, b) => b.n - a.n);
+  const indTop = industries.slice(0, 5);
+  const indRest = industries.slice(5);
+  const restN = indRest.reduce((a, c) => a + c.n, 0);
+
+  return (
+    <>
+      <Section id="tong-quan" icon={<DashboardOutlined />} title="Tổng quan danh mục" desc="Hồ sơ vay trong phạm vi phòng tại thời điểm mở trang.">
+        <dl className={styles.kpis}>
+          <Kpi label="Tổng hồ sơ" value={fmtInt(d.total)} color="#00869C" />
+          <Kpi label="Tổng số tiền đề nghị" value={<>{fmtDec(d.total_amount_vnd / 1e9, 1)}<small> tỷ đồng</small></>} color="#5B5BD6" />
+          <Kpi label="Trung vị mỗi hồ sơ" value={d.median_amount_vnd == null ? '–' : <>{fmtDec(d.median_amount_vnd / 1e9, 1)}<small> tỷ đồng</small></>} color="#3F7FD9" />
+          <Kpi label="Tỷ lệ phê duyệt" value={ar.rate == null ? '–' : fmtPct(ar.rate)} note={`${ar.approved}/${ar.final} quyết định cuối`} color="#2E9B5E" />
+          <Kpi label="Bước đang mở quá hạn" value={<>{d.open_steps.overdue}<small>/{d.open_steps.open}</small></>} note={d.open_steps.paused ? `${d.open_steps.paused} bước tạm dừng chờ bổ sung` : 'theo hạn ngày làm việc'} color="#E0663A" />
+          <Kpi label="Cờ mức cao đang mở" value={fmtInt(highFlags)} note="không tính ngoại lệ danh mục" color="#D6588C" />
+        </dl>
+      </Section>
+
+      <Section id="ho-so-moi" icon={<BarChartOutlined />} title="Hồ sơ mới theo ngày" desc="Số hồ sơ tạo mỗi ngày, tô màu theo giai đoạn hiện tại của hồ sơ."
+        control={<Segmented label="Chế độ hiển thị" value={createdMode} onChange={setCreatedMode} options={[{ value: 'abs', label: 'Số lượng' }, { value: 'pct', label: 'Tỷ lệ' }]} />}>
+        <StackedColumns days={created} series={STAGE_SERIES} mode={createdMode} unit="hồ sơ" ariaLabel="Số hồ sơ mới theo ngày, xếp chồng theo giai đoạn" />
+        <Leaderboard ariaLabel="Số hồ sơ theo giai đoạn" items={stageTotals.filter((s) => s.n).map((s) => ({
+          key: s.key, name: s.label, color: STAGE_COLOR[s.key], value: `${fmtInt(s.n)} hồ sơ`, note: fmtPct(s.n / Math.max(1, d.total)),
+        }))} />
+      </Section>
+
+      <Section id="trang-thai" icon={<AppstoreOutlined />} title="Trạng thái hồ sơ" desc="Mỗi khối là một trạng thái; khối cùng màu thuộc cùng một giai đoạn, diện tích theo số hồ sơ.">
+        <Treemap groups={statusTree(d.by_status).map((g) => ({ ...g, color: STAGE_COLOR[g.key] }))} unit="hồ sơ" ariaLabel="Treemap số hồ sơ theo trạng thái" />
+      </Section>
+
+      <Section id="quyet-dinh" icon={<CheckCircleOutlined />} title="Quyết định theo ngày" desc={`${fmtInt(decTotal)} quyết định đã ghi. Tỷ lệ phê duyệt ${ar.rate == null ? '–' : fmtPct(ar.rate)} trên quyết định cuối (không tính trả lại bổ sung).`}
+        control={<Segmented label="Chế độ hiển thị" value={decisionMode} onChange={setDecisionMode} options={[{ value: 'abs', label: 'Số lượng' }, { value: 'pct', label: 'Tỷ lệ' }]} />}>
+        <StackedColumns days={decided} series={DECISION_SERIES} mode={decisionMode} unit="quyết định" ariaLabel="Số quyết định theo ngày, xếp chồng theo loại" height={260} />
+        <Leaderboard ariaLabel="Số quyết định theo loại" items={DECISION_SERIES.map((s) => {
+          const n = d.decisions.find((x) => x.key === s.key)?.n ?? 0;
+          return { key: s.key, name: s.label, color: s.color, value: `${fmtInt(n)} quyết định`, note: fmtPct(n / Math.max(1, decTotal)) };
+        })} />
+      </Section>
+
+      <Section id="so-tien" icon={<DollarOutlined />} title="Số tiền đề nghị" desc="Số hồ sơ theo khoảng số tiền (tỷ đồng). Thang log giúp thấy các khoảng ít hồ sơ."
+        control={<Segmented label="Thang" value={scale} onChange={setScale} options={[{ value: 'lin', label: 'Tuyến tính' }, { value: 'log', label: 'Log' }]} />}>
+        <Columns
+          data={d.amount_buckets.map((b) => ({
+            key: b.key, label: b.key, color: '#3F7FD9',
+            value: scale === 'lin' ? b.n : b.n ? (Math.log10(b.n + 1) / Math.log10(amountMax + 1)) * amountMax : 0,
+            detail: `${fmtInt(b.n)} hồ sơ · ${fmtPct(b.n / Math.max(1, d.total))}`,
+          }))}
+          valueLabels={d.amount_buckets.map((b) => fmtInt(b.n))}
+          unit="hồ sơ" ariaLabel="Số hồ sơ theo khoảng số tiền đề nghị" axisNote="tỷ đồng" height={240}
+        />
+      </Section>
+
+      <Section id="nganh" icon={<ShopOutlined />} title="Ngành, cấp phê duyệt, kỳ hạn" desc="Ngành theo mã VSIC 2018 của khách hàng; cấp phê duyệt theo tổng cấp tín dụng.">
+        <Leaderboard ariaLabel="Số hồ sơ theo ngành" items={[
+          ...indTop.map((c, i) => ({ key: c.key || 'none', name: c.key ? VSIC[c.key] ?? 'Ngành khác' : 'Chưa ghi ngành', sub: c.key ? `Mã ${c.key}` : undefined, color: V[i], value: `${fmtInt(c.n)} hồ sơ`, note: fmtPct(c.n / Math.max(1, d.total)) })),
+          ...(restN ? [{ key: 'rest', name: `${indRest.length} ngành khác`, sub: 'mỗi ngành 1–2 hồ sơ', color: MUTED, value: `${fmtInt(restN)} hồ sơ`, note: fmtPct(restN / Math.max(1, d.total)) }] : []),
+        ]} />
+        <div className={styles.pair}>
+          <div>
+            <h3 className={styles.miniTitle}>Cấp phê duyệt</h3>
+            <StackBar data={tierRows(d.by_tier).map((r, i): Datum => ({ ...r, color: r.key === 'none' ? MUTED : V[i] }))} unit="hồ sơ" ariaLabel="Tỷ trọng hồ sơ theo cấp phê duyệt" />
+          </div>
+          <div>
+            <h3 className={styles.miniTitle}>Kỳ hạn đề nghị</h3>
+            <StackBar data={termRows(d.by_term).map((r, i): Datum => ({ ...r, color: [V[5], V[0], V[3]][i % 3] }))} unit="hồ sơ" ariaLabel="Tỷ trọng hồ sơ theo kỳ hạn đề nghị" />
+          </div>
+        </div>
+        <p className={styles.footnote}>Dữ liệu mẫu nên phân bố lệch rõ (phần lớn kỳ hạn 24 tháng, ngành 1702); biểu đồ phản ánh đúng dữ liệu đang có, không phải danh mục thật của một ngân hàng.</p>
+      </Section>
+    </>
+  );
+}
+
+/* ---------- Benchmark ---------- */
 
 const RUN_IDS = Object.keys(BLIND_RUNS);
 
-function fmtMetric(p: MetricPair, v: number | null): string {
-  if (v == null) return '–';
-  if (p.format === 'pct') return fmtPct(v);
-  if (p.format === 'sec') return fmtSec(v);
-  if (p.format === 'usd') return `${fmtDec(v, 5)} USD`;
-  return p.key === 'gate' ? fmtInt(v) : fmtDec(v, 3);
-}
-
-function BenchmarkSection() {
-  const qs = useQueries({
-    queries: RUN_IDS.map((id) => ({ queryKey: ['benchmark-run', id], queryFn: () => getBenchmarkRun(id), staleTime: 300_000 })),
-  });
-  const loading = qs.some((q) => q.isLoading);
+function Benchmark() {
+  const [order, setOrder] = useState<'id' | 'delta'>('id');
+  const qs = useQueries({ queries: RUN_IDS.map((id) => ({ queryKey: ['benchmark-run', id], queryFn: () => getBenchmarkRun(id), staleTime: 300_000 })) });
+  if (qs.some((q) => q.isLoading)) return <Loading />;
   const runs = qs.map((q) => q.data?.run).filter((r): r is BenchmarkRun => !!r);
-  const points = runPoints(runs);
   const l4 = runs.length ? [...runs].sort((a, b) => a.created_at.localeCompare(b.created_at))[runs.length - 1] : null;
-  const l4b = l4 ? BLIND_RUNS[l4.run_id]?.b : undefined;
+  if (!l4) return <StateBlock kind="empty" title="Chưa có lượt benchmark đã lưu" description="Kết quả sẽ hiện khi có lượt đo được nạp vào hệ thống." />;
+  const points = runPoints(runs);
   const last = points[points.length - 1]?.label ?? '';
-  const pairs = l4 ? metricPairs(l4) : [];
+  const pairs = metricPairs(l4);
   const get = (k: string) => pairs.find((p) => p.key === k);
-  const runsN = l4?.summary.multi?.runs ?? 30;
+  const runsN = l4.summary.multi?.runs ?? 30;
+  const l4b = BLIND_RUNS[l4.run_id]?.b;
+  const cases = caseRows(l4);
+  const sorted = order === 'id' ? cases : [...cases].sort((a, b) => ((b.multi ?? 0) - (b.single ?? 0)) - ((a.multi ?? 0) - (a.single ?? 0)));
+  const fmtP = (k: 'false' | 'latency' | 'cost', v: number | null) => (v == null ? '–' : k === 'latency' ? fmtSec(v) : k === 'cost' ? `${fmtDec(v, 5)} USD` : fmtDec(v, 3));
 
   return (
-    <section className={styles.section} aria-labelledby="benchmark">
-      <SectionHead id="benchmark" n="02" title="Benchmark: đội agent và mô hình đơn lẻ" lead="Cùng mô hình chuyên gia, cùng công cụ, cùng 10 hồ sơ mẫu J1–J10, mỗi ca 3 lần cho mỗi chế độ. Bộ chấm dùng quy tắc, không dùng LLM." />
-      {loading ? <Loading /> : !l4 ? (
-        <StateBlock kind="empty" title="Chưa có lượt benchmark đã lưu" description="Kết quả sẽ hiện khi có lượt đo được nạp vào hệ thống." />
-      ) : (
-        <>
-          <PairLegend />
-          <div className={styles.grid}>
-            <Block title="Độ phủ phát hiện qua 4 lượt đo" note={`${last} là số chính`} span={2}>
-              <GroupedColumns groups={points.map((p) => ({ key: p.key, label: p.label, sub: fmtDay(p.date), single: p.single, multi: p.multi }))} ariaLabel="Độ phủ phát hiện của đội agent và mô hình đơn lẻ qua bốn lượt đo" />
-            </Block>
-            <Block title={`Lượt ${last}: ba chỉ số chất lượng`} note="vòng ngoài: đội agent">
-              <RingPairs items={[
-                { key: 'recall', label: 'Độ phủ phát hiện', multi: get('recall')?.multi ?? null, single: get('recall')?.single ?? null, format: (v) => fmtPct(v) },
-                { key: 'gate', label: 'Chọn đúng hướng', multi: get('gate')?.multi ?? null, single: get('gate')?.single ?? null, max: runsN, format: (v) => `${fmtInt(v)}/${runsN}` },
-                { key: 'citation', label: 'Trích nguồn', multi: get('citation')?.multi ?? null, single: get('citation')?.single ?? null, format: (v) => fmtPct(v) },
-              ]} />
-            </Block>
-            <Block title="Độ phủ phát hiện theo từng hồ sơ" note={`lượt ${last}, trung bình 3 lần mỗi ca`} span={2}>
-              <Dumbbell rows={caseRows(l4).map((c) => ({ key: c.key, label: c.label, single: c.single, multi: c.multi }))} ariaLabel="Độ phủ phát hiện theo từng hồ sơ mẫu" highlightWorse />
-            </Block>
-            <Block title="Chi phí, tốc độ, phát hiện sai" note="số nhỏ hơn là tốt hơn">
-              <dl className={styles.duel}>
-                {['false', 'latency', 'cost'].map((k) => {
-                  const p = get(k);
-                  if (!p) return null;
-                  const max = Math.max(p.multi ?? 0, p.single ?? 0) || 1;
-                  return (
-                    <div key={k} className={styles.duelItem}>
-                      <dt>{p.label}</dt>
-                      <dd>
-                        <span className={styles.duelRow}><i className={styles.fillMulti} style={{ width: `${((p.multi ?? 0) / max) * 100}%` }} /><b>{fmtMetric(p, p.multi)}</b></span>
-                        <span className={styles.duelRow}><i className={styles.fillSingle} style={{ width: `${((p.single ?? 0) / max) * 100}%` }} /><b>{fmtMetric(p, p.single)}</b></span>
-                      </dd>
-                    </div>
-                  );
-                })}
-              </dl>
-              {l4b && (
-                <p className={styles.blockNote}>
-                  Không tính 2 loại đáp án viết theo cách tính cũ: đội agent <b>{fmtPct(l4b.multi.mean)}</b>, mô hình đơn lẻ <b>{fmtPct(l4b.single.mean)}</b>.
-                </p>
-              )}
-            </Block>
-          </div>
-          <p className={styles.footnote}>
-            J7 là ca duy nhất đội agent thấp hơn, vẫn được báo cáo. Tỷ lệ chọn đúng hướng của đội agent phần lớn đến từ cổng quyết định tất định;
-            mô hình đơn lẻ không có cổng này. Cách đo và tệp gốc: <code>docs/agent/benchmark-v3-research.md</code>; chi tiết từng lượt ở tab So sánh của trang Đội agent.
-          </p>
-        </>
-      )}
-    </section>
+    <>
+      <Section id="bm-luot" icon={<TrophyOutlined />} title="Benchmark: bốn lượt đo" desc="Đội agent và mô hình đơn lẻ: cùng mô hình chuyên gia, cùng công cụ, cùng 10 hồ sơ mẫu, mỗi ca 3 lần. Bộ chấm quy tắc, không dùng LLM."
+        control={<PairLegend />}>
+        <GroupedColumns groups={points.map((p) => ({ key: p.key, label: p.label, sub: fmtDay(p.date), single: p.single, multi: p.multi }))} ariaLabel="Độ phủ phát hiện qua bốn lượt đo" height={240} />
+        <RingPairs items={[
+          { key: 'recall', label: `Độ phủ phát hiện (${last})`, multi: get('recall')?.multi ?? null, single: get('recall')?.single ?? null, format: (v) => fmtPct(v) },
+          { key: 'gate', label: 'Chọn đúng hướng xử lý', multi: get('gate')?.multi ?? null, single: get('gate')?.single ?? null, max: runsN, format: (v) => `${fmtInt(v)}/${runsN}` },
+          { key: 'citation', label: 'Độ phủ trích nguồn', multi: get('citation')?.multi ?? null, single: get('citation')?.single ?? null, format: (v) => fmtPct(v) },
+          ...(l4b ? [{ key: 'b', label: 'Độ phủ, bỏ 2 loại đáp án cũ', multi: l4b.multi.mean, single: l4b.single.mean, format: (v: number) => fmtPct(v) }] : []),
+        ]} />
+      </Section>
+
+      <Section id="bm-ca" icon={<ExperimentOutlined />} title="Độ phủ theo từng hồ sơ mẫu" desc={`Lượt ${last}, trung bình 3 lần mỗi ca. Cột phải là chênh lệch điểm phần trăm của đội agent so với mô hình đơn lẻ.`}
+        control={<Segmented label="Sắp xếp" value={order} onChange={setOrder} options={[{ value: 'id', label: 'Theo mã ca' }, { value: 'delta', label: 'Theo chênh lệch' }]} />}>
+        <DotRows rows={sorted} ariaLabel="Độ phủ phát hiện theo từng hồ sơ mẫu" />
+        <p className={styles.footnote}>J7 là ca duy nhất đội agent thấp hơn và vẫn được báo cáo. Tỷ lệ chọn đúng hướng của đội agent phần lớn đến từ cổng quyết định tất định, mô hình đơn lẻ không có cổng này.</p>
+      </Section>
+
+      <Section id="bm-chi-phi" icon={<FieldTimeOutlined />} title="Chi phí, tốc độ, phát hiện sai" desc={`Lượt ${last}, trung bình mỗi lượt chạy. Số nhỏ hơn là tốt hơn.`}>
+        <Leaderboard ariaLabel="So sánh chi phí, độ trễ, phát hiện sai" items={(['cost', 'latency', 'false'] as const).flatMap((k) => {
+          const p = get(k);
+          if (!p) return [];
+          const dir: 'up' | 'down' | 'flat' = p.multi == null || p.single == null || p.multi === p.single ? 'flat' : p.multi < p.single ? 'up' : 'down';
+          const rel = p.multi != null && p.single ? ((p.multi - p.single) / p.single) * 100 : null;
+          return [
+            { key: `${k}-m`, name: p.label, sub: 'Đội agent', color: '#00869C', value: fmtP(k, p.multi),
+              change: rel == null || !Number.isFinite(rel) ? { text: dir === 'up' ? 'tốt hơn đơn lẻ' : 'bằng đơn lẻ', dir } : { text: `${rel > 0 ? 'cao' : 'thấp'} hơn ${fmtDec(Math.abs(rel), 1)}%`, dir } },
+            { key: `${k}-s`, name: p.label, sub: 'Mô hình đơn lẻ', color: '#B5741A', value: fmtP(k, p.single) },
+          ];
+        })} />
+        <p className={styles.footnote}>Mũi tên xanh: đội agent tốt hơn; mũi tên đỏ: đội agent kém hơn (ví dụ chi phí cao hơn). Cách đo, tệp gốc: <code>docs/agent/benchmark-v3-research.md</code>.</p>
+      </Section>
+    </>
   );
 }
 
-/* ---------- 3. Vận hành đội agent ---------- */
+/* ---------- Vận hành đội agent ---------- */
 
 const AGENT_ORDER = ['credit', 'compliance', 'operations', 'validation', 'document', 'planner'];
 
-function OpsSection() {
-  const q = useQuery({ queryKey: ['agent-case-stats'], queryFn: getAgentCaseStats, staleTime: 60_000 });
+function Ops({ s }: { s: AgentCaseStats }) {
+  const failedTools = s.tools.reduce((a, t) => a + t.failed, 0);
+  const states = Object.entries(s.by_state).sort((a, b) => b[1] - a[1]);
   return (
-    <section className={styles.section} aria-labelledby="van-hanh">
-      <SectionHead id="van-hanh" n="03" title="Vận hành đội agent" lead="Các lượt phân tích đội agent đã chạy trên hồ sơ trong phạm vi bạn được xem: trạng thái, khối lượng việc của từng chuyên gia và công cụ được gọi." />
-      {q.isLoading ? <Loading /> : q.isError || !q.data ? (
-        <StateBlock kind="error" title="Không tải được số liệu đội agent" description="Dịch vụ đội agent có thể đang khởi động; thử tải lại sau." />
-      ) : (() => {
-        const s = q.data;
-        const failedTools = s.tools.reduce((a, t) => a + t.failed, 0);
-        const states = topN(Object.entries(s.by_state).sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ key: k, label: stateLabel(k), value: v })), 4);
-        const agents = [...s.agents]
-          .filter((a) => a.tasks > 0)
+    <>
+      <Section id="vh-tong-quan" icon={<ApartmentOutlined />} title="Vận hành đội agent" desc="Các lượt phân tích đội agent đã chạy trên hồ sơ trong phạm vi bạn được xem.">
+        <dl className={styles.kpis}>
+          <Kpi label="Lượt phân tích" value={fmtInt(s.cases)} color="#00869C" />
+          <Kpi label="Thời gian trung bình" value={s.avg_seconds == null ? '–' : fmtSec(s.avg_seconds)} note="tới khi có kết luận" color="#3F7FD9" />
+          <Kpi label="Lần gọi mô hình" value={fmtInt(s.llm_calls)} color="#5B5BD6" />
+          <Kpi label="Chi phí mô hình" value={s.cost_usd == null ? '–' : <>{fmtDec(s.cost_usd, 2)}<small> USD</small></>} note="cộng dồn mọi lượt" color="#D99A1E" />
+          <Kpi label="Lần gọi công cụ MCP" value={fmtInt(s.tool_calls)} note={`${fmtInt(failedTools)} lần lỗi (${fmtPct(failedTools / Math.max(1, s.tool_calls), 2)})`} color="#E0663A" />
+          <Kpi label="Lần Validation phản biện" value={fmtInt(s.challenges)} color="#D6588C" />
+        </dl>
+        <h3 className={styles.miniTitle}>Lượt chạy theo trạng thái</h3>
+        <StackBar data={states.map(([k, v], i) => ({ key: k, label: stateLabel(k), value: v, color: i < 4 ? V[i] : MUTED }))} unit="lượt" ariaLabel="Tỷ trọng lượt chạy theo trạng thái" />
+      </Section>
+
+      <Section id="vh-cong-cu" icon={<ToolOutlined />} title="Chuyên gia và công cụ" desc="Việc mỗi chuyên gia đã làm, và các công cụ MCP được gọi nhiều nhất kèm số lần lỗi.">
+        <Leaderboard ariaLabel="Việc theo chuyên gia" items={[...s.agents].filter((a) => a.tasks > 0)
           .sort((a, b) => AGENT_ORDER.indexOf(a.agent) - AGENT_ORDER.indexOf(b.agent))
-          .map((a, i) => ({ key: a.agent, label: agentName(a.agent), value: a.tasks, color: V[i], detail: `${fmtInt(a.tool_calls)} lần gọi công cụ · ${a.errors} lỗi` }));
-        return (
-          <>
-            <dl className={styles.kpis}>
-              <Kpi label="Lượt phân tích" value={fmtInt(s.cases)} color="var(--v1)" />
-              <Kpi label="Thời gian trung bình" value={s.avg_seconds == null ? '–' : fmtSec(s.avg_seconds)} note="từ lúc chạy tới khi có kết luận" color="var(--v6)" />
-              <Kpi label="Lần gọi mô hình" value={fmtInt(s.llm_calls)} color="var(--v3)" />
-              <Kpi label="Chi phí mô hình" value={s.cost_usd == null ? '–' : <>{fmtDec(s.cost_usd, 2)}<small> USD</small></>} note="cộng dồn mọi lượt" color="var(--v4)" />
-              <Kpi label="Lần gọi công cụ MCP" value={fmtInt(s.tool_calls)} note={failedTools ? `${fmtInt(failedTools)} lần lỗi (${fmtPct(failedTools / Math.max(1, s.tool_calls), 2)})` : 'không có lần lỗi'} color="var(--v2)" />
-              <Kpi label="Lần Validation phản biện" value={fmtInt(s.challenges)} color="var(--v5)" />
-            </dl>
-            <div className={styles.grid}>
-              <Block title="Lượt chạy theo trạng thái">
-                <Donut data={paint(states, [V[0], V[1], V[2], MUTED])} unit="lượt" center={{ value: fmtInt(s.cases), label: 'lượt chạy' }} ariaLabel="Tỷ lệ lượt chạy theo trạng thái" />
-              </Block>
-              <Block title="Việc đã làm theo chuyên gia" note="rê chuột để xem số lỗi" span={2}>
-                <Columns data={agents} unit="việc" ariaLabel="Số việc đã hoàn thành theo chuyên gia" height={180} />
-              </Block>
-              <Block title="Công cụ MCP được gọi nhiều nhất" note="8 công cụ đầu" span={3}>
-                <Lollipop data={s.tools.slice(0, 8).map((t) => ({ key: t.tool, label: toolLabel(t.tool), value: t.n, color: t.failed ? 'var(--v2)' : 'var(--v1)', detail: t.failed ? `${t.failed} lần lỗi` : 'không lỗi' }))} unit="lần" ariaLabel="Số lần gọi theo công cụ" />
-                <p className={`${styles.blockNote} ${styles.keyNote}`}><i className={styles.dotInline} style={{ background: 'var(--v2)' }} aria-hidden /> công cụ có lần gọi lỗi · <i className={styles.dotInline} style={{ background: 'var(--v1)' }} aria-hidden /> không lỗi</p>
-              </Block>
-            </div>
-          </>
-        );
-      })()}
-    </section>
+          .map((a, i) => ({ key: a.agent, name: agentName(a.agent), sub: `${fmtInt(a.tool_calls)} lần gọi công cụ`, color: V[i], value: `${fmtInt(a.tasks)} việc`, change: { text: a.errors ? `${a.errors} lỗi` : 'không lỗi', dir: a.errors ? 'down' as const : 'flat' as const } }))} />
+        <h3 className={styles.miniTitle}>Công cụ MCP được gọi nhiều nhất</h3>
+        <Leaderboard ariaLabel="Số lần gọi theo công cụ" items={s.tools.slice(0, 10).map((t) => ({
+          key: t.tool, name: toolLabel(t.tool), sub: t.tool, value: `${fmtInt(t.n)} lần`,
+          change: { text: t.failed ? `${t.failed} lỗi (${fmtPct(t.failed / t.n, 1)})` : 'không lỗi', dir: t.failed ? 'down' as const : 'flat' as const },
+        }))} />
+      </Section>
+    </>
   );
 }

@@ -152,16 +152,16 @@ export function RingPairs({ items }: { items: RingPair[] }) {
 }
 
 /** Cột đứng: số ngay trên đầu cột, nhãn dưới chân. Mỗi cột có màu riêng (theo ý nghĩa) hoặc cùng một màu. */
-export function Columns({ data, unit, ariaLabel, height = 200, axisNote }: { data: Datum[]; unit: string; ariaLabel: string; height?: number; axisNote?: string }) {
+export function Columns({ data, unit, ariaLabel, height = 200, axisNote, valueLabels }: { data: Datum[]; unit: string; ariaLabel: string; height?: number; axisNote?: string; valueLabels?: string[] }) {
   const { bind, node } = useTip();
   const max = Math.max(1, ...data.map((d) => d.value));
   const total = data.reduce((a, d) => a + d.value, 0);
   return (
     <div className={styles.chartBox} data-chart>
       <ol className={styles.cols} style={{ height }} aria-label={ariaLabel}>
-        {data.map((d) => (
-          <li key={d.key} className={styles.col} {...bind(<TipBody title={d.label} lines={[`${int(d.value)} ${unit} · ${pctOf(d.value, total)}`, d.detail]} />)}>
-            <span className={styles.colValue}>{d.value ? int(d.value) : ''}</span>
+        {data.map((d, i) => (
+          <li key={d.key} className={styles.col} {...bind(<TipBody title={d.label} lines={valueLabels ? [d.detail ?? ''] : [`${int(d.value)} ${unit} · ${pctOf(d.value, total)}`, d.detail]} />)}>
+            <span className={styles.colValue}>{valueLabels ? (d.value ? valueLabels[i] : '') : d.value ? int(d.value) : ''}</span>
             <span className={styles.colBar} style={{ height: `${d.value ? Math.max(1.5, (d.value / max) * 100) : 0}%`, background: d.color }} aria-hidden />
           </li>
         ))}
@@ -335,6 +335,172 @@ export function Kpi({ label, value, note, color }: { label: string; value: React
       <dt><i style={{ background: color ?? 'var(--rule-strong)' }} aria-hidden />{label}</dt>
       <dd>{value}</dd>
       {note && <dd className={styles.kpiNote}>{note}</dd>}
+    </div>
+  );
+}
+
+/* ---------- Kiểu OpenRouter: cột xếp chồng theo thời gian, treemap, bảng xếp hạng 2 cột, chấm theo hàng ---------- */
+
+export interface Series { key: string; label: string; color: string }
+
+/** Nút chuyển chế độ dạng viên (Số lượng / Tỷ lệ, Tuyến tính / Log). */
+export function Segmented<T extends string>({ value, options, onChange, label }: { value: T; options: { value: T; label: string }[]; onChange: (v: T) => void; label: string }) {
+  return (
+    <div className={styles.seg} role="radiogroup" aria-label={label}>
+      {options.map((o) => (
+        <button key={o.value} type="button" role="radio" aria-checked={value === o.value} className={value === o.value ? styles.segOn : undefined} onClick={() => onChange(o.value)}>
+          {o.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+const niceMax = (v: number) => {
+  if (v <= 0) return 1;
+  const p = 10 ** Math.floor(Math.log10(v));
+  const m = [1, 2, 2.5, 5, 10].find((x) => x * p >= v) ?? 10;
+  return m * p;
+};
+const dm = (day: string) => `${day.slice(8, 10)}/${day.slice(5, 7)}`;
+
+/** Cột xếp chồng theo ngày: mỗi ngày một cột hẹp, khe 1px giữa các phần, chế độ tuyệt đối hoặc 100%. */
+export function StackedColumns({ days, series, mode, unit, ariaLabel, height = 300 }: {
+  days: { day: string; values: Record<string, number>; total: number }[];
+  series: Series[]; mode: 'abs' | 'pct'; unit: string; ariaLabel: string; height?: number;
+}) {
+  const { bind, node } = useTip();
+  const top = mode === 'pct' ? 1 : niceMax(Math.max(1, ...days.map((d) => d.total)));
+  const ticks = mode === 'pct' ? [0.25, 0.5, 0.75, 1] : [top / 4, top / 2, (3 * top) / 4, top];
+  const every = Math.max(1, Math.ceil(days.length / 8));
+  return (
+    <div className={styles.chartBox} data-chart>
+      <div className={styles.scPlot} style={{ height }}>
+        {ticks.map((t) => (
+          <i key={t} className={styles.scTick} style={{ bottom: `${(t / top) * 100}%` }}>
+            <em>{mode === 'pct' ? `${Math.round(t * 100)}%` : int(Math.round(t))}</em>
+          </i>
+        ))}
+        <ol className={styles.sc} aria-label={ariaLabel}>
+          {days.map((d) => {
+            const h = mode === 'pct' ? (d.total ? 100 : 0) : (d.total / top) * 100;
+            return (
+              <li key={d.day} className={styles.scCol}
+                {...bind(
+                  <>
+                    <b>{dm(d.day)} · {int(d.total)} {unit}</b>
+                    {d.total ? series.filter((s) => d.values[s.key]).map((s) => (
+                      <span key={s.key} className={styles.tipRow}><i style={{ background: s.color }} />{s.label}<em>{int(d.values[s.key])} · {pctOf(d.values[s.key], d.total, 0)}</em></span>
+                    )) : <span className={styles.tipSub}>Không có {unit}</span>}
+                  </>,
+                )}>
+                <span className={styles.scStack} style={{ height: `${h}%` }}>
+                  {[...series].reverse().map((s) => {
+                    const v = d.values[s.key] ?? 0;
+                    return v ? <span key={s.key} style={{ flexGrow: v, background: s.color }} /> : null;
+                  })}
+                </span>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+      <ol className={styles.scAxis} aria-hidden>
+        {days.map((d, i) => <li key={d.day}>{i % every === 0 ? dm(d.day) : ''}</li>)}
+      </ol>
+      <ul className={styles.keyRow}>
+        {series.map((s) => <li key={s.key}><i style={{ background: s.color }} aria-hidden />{s.label}</li>)}
+      </ul>
+      {node}
+    </div>
+  );
+}
+
+export interface TreeGroup { key: string; label: string; value: number; color: string; children: { key: string; label: string; value: number }[] }
+
+/** Treemap cắt lát: mỗi nhóm một cột rộng theo tỷ lệ, trong nhóm chia dọc theo phần tử; nhãn trắng in đậm. */
+export function Treemap({ groups, unit, ariaLabel, height = 340 }: { groups: TreeGroup[]; unit: string; ariaLabel: string; height?: number }) {
+  const { bind, node } = useTip();
+  const total = groups.reduce((a, g) => a + g.value, 0);
+  return (
+    <div className={styles.chartBox} data-chart>
+      <div className={styles.tree} style={{ height }} role="img" aria-label={ariaLabel}>
+        {groups.map((g) => (
+          <div key={g.key} className={styles.treeGroup} style={{ flexGrow: g.value }}>
+            {g.children.map((c, i) => {
+              const share = c.value / total;
+              return (
+                <div key={c.key} className={styles.treeCell}
+                  style={{ flexGrow: c.value, background: `color-mix(in srgb, ${g.color} ${100 - i * 18}%, #ffffff)` }}
+                  {...bind(<TipBody title={c.label} lines={[`${int(c.value)} ${unit} · ${pctOf(c.value, total)}`, `Giai đoạn: ${g.label}`]} />)}>
+                  {share > 0.022 && <><b>{c.label}</b><span>{int(c.value)}</span></>}
+                </div>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+      <ul className={styles.keyRow}>
+        {groups.map((g) => <li key={g.key}><i style={{ background: g.color }} aria-hidden />{g.label}<b>{pctOf(g.value, total)}</b></li>)}
+      </ul>
+      {node}
+    </div>
+  );
+}
+
+export interface RankItem { key: string; name: string; sub?: string; value: string; note?: string; change?: { text: string; dir: 'up' | 'down' | 'flat' }; color?: string }
+
+/** Bảng xếp hạng 2 cột: số thứ tự, tên + dòng phụ, giá trị bên phải, chip tăng/giảm bên dưới. */
+export function Leaderboard({ items, ariaLabel }: { items: RankItem[]; ariaLabel: string }) {
+  return (
+    <ol className={styles.lb} aria-label={ariaLabel} style={{ '--rows': Math.ceil(items.length / 2) } as React.CSSProperties}>
+      {items.map((it, i) => (
+        <li key={it.key} className={styles.lbRow}>
+          <span className={styles.lbRank}>{i + 1}.</span>
+          {it.color && <i className={styles.lbDot} style={{ background: it.color }} aria-hidden />}
+          <span className={styles.lbName}><b title={it.name}>{it.name}</b>{it.sub && <small>{it.sub}</small>}</span>
+          <span className={styles.lbVal}>
+            <b>{it.value}</b>
+            {it.change ? <small className={styles[it.change.dir === 'up' ? 'up' : it.change.dir === 'down' ? 'down' : 'flat']}>{it.change.dir === 'up' ? '↑' : it.change.dir === 'down' ? '↓' : ''}{it.change.text}</small>
+              : it.note && <small>{it.note}</small>}
+          </span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** Chấm theo hàng (kiểu "chi phí mỗi phiên"): mỗi hàng một ca, hai chấm có nhãn số phía trên, lưới dọc mảnh. */
+export function DotRows({ rows, ariaLabel }: { rows: { key: string; label: string; single: number | null; multi: number | null }[]; ariaLabel: string }) {
+  const { bind, node } = useTip();
+  const f = (v: number | null) => (v == null ? '–' : pctOf(v, 1));
+  return (
+    <div className={styles.chartBox} data-chart>
+      <div className={styles.drHead} aria-hidden>
+        <span>Hồ sơ</span>
+        <span className={styles.drTicks}>{[0, 25, 50, 75, 100].map((t) => <i key={t} style={{ left: `${t}%` }}>{t}%</i>)}</span>
+        <span>Chênh lệch</span>
+      </div>
+      <ol className={styles.dr} aria-label={ariaLabel}>
+        {rows.map((r, i) => {
+          const d = r.single != null && r.multi != null ? (r.multi - r.single) * 100 : null;
+          return (
+            <li key={r.key} className={styles.drRow} {...bind(<TipBody title={r.label} lines={[`Đội agent ${f(r.multi)}`, `Mô hình đơn lẻ ${f(r.single)}`]} />)}>
+              <span className={styles.drLabel}><em>{i + 1}</em>{r.label}</span>
+              <span className={styles.drTrack} aria-hidden>
+                {[25, 50, 75].map((t) => <i key={t} className={styles.drGrid} style={{ left: `${t}%` }} />)}
+                <span className={styles.drLink} style={{ left: `${Math.min(r.single ?? 0, r.multi ?? 0) * 100}%`, width: `${Math.abs((r.multi ?? 0) - (r.single ?? 0)) * 100}%` }} />
+                {r.single != null && <span className={styles.drDot} style={{ left: `${r.single * 100}%` }}><b className={styles.inkSingle}>{f(r.single)}</b><i className={styles.fillSingle} /></span>}
+                {r.multi != null && <span className={styles.drDot} style={{ left: `${r.multi * 100}%` }}><b className={styles.inkMultiStrong}>{f(r.multi)}</b><i className={styles.fillMulti} /></span>}
+              </span>
+              <span className={`${styles.drDelta} ${d == null ? '' : d > 0 ? styles.up : d < 0 ? styles.down : styles.flat}`}>
+                {d == null ? '–' : `${d > 0 ? '↑' : d < 0 ? '↓' : ''}${Math.abs(d).toLocaleString('vi-VN', { maximumFractionDigits: 1 })}`}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+      {node}
     </div>
   );
 }

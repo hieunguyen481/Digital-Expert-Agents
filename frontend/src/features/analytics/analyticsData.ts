@@ -146,3 +146,41 @@ export function metricPairs(run: BenchmarkRun): MetricPair[] {
     { key: 'cost', label: 'Chi phí mô hình mỗi lượt', single: m('single', 'cost_usd'), multi: m('multi', 'cost_usd'), higherIsBetter: false, format: 'usd' },
   ];
 }
+
+/* ---------- Chuỗi theo ngày ---------- */
+
+export const stageOf = (status: string): string => STAGES.find((s) => s.statuses.includes(status))?.key ?? 'other';
+
+export interface DayRow { day: string; values: Record<string, number>; total: number }
+
+/** Ma trận ngày × nhóm, điền đủ các ngày trống ở giữa (cột rỗng) để trục thời gian đúng tỷ lệ. */
+export function dailyMatrix(rows: { day: string; key: string; n: number }[], group: (key: string) => string = (k) => k): DayRow[] {
+  if (!rows.length) return [];
+  const byDay = new Map<string, Record<string, number>>();
+  for (const r of rows) {
+    const v = byDay.get(r.day) ?? {};
+    const g = group(r.key);
+    v[g] = (v[g] ?? 0) + r.n;
+    byDay.set(r.day, v);
+  }
+  const days = [...byDay.keys()].sort();
+  const out: DayRow[] = [];
+  const end = new Date(`${days[days.length - 1]}T00:00:00Z`);
+  for (let d = new Date(`${days[0]}T00:00:00Z`); d <= end; d.setUTCDate(d.getUTCDate() + 1)) {
+    const key = d.toISOString().slice(0, 10);
+    const values = byDay.get(key) ?? {};
+    out.push({ day: key, values, total: Object.values(values).reduce((a, b) => a + b, 0) });
+  }
+  return out;
+}
+
+/** Trạng thái hiện tại gom theo giai đoạn, dùng cho treemap (giai đoạn → trạng thái). */
+export function statusTree(byStatus: Count[]): { key: string; label: string; value: number; children: Row[] }[] {
+  return STAGES.map((st) => {
+    const children = st.statuses
+      .map((s) => ({ key: s, label: statusName(s), value: byStatus.find((c) => c.key === s)?.n ?? 0 }))
+      .filter((c) => c.value > 0)
+      .sort((a, b) => b.value - a.value);
+    return { key: st.key, label: st.label, value: children.reduce((a, c) => a + c.value, 0), children };
+  }).filter((g) => g.value > 0);
+}
