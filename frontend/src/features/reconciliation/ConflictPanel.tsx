@@ -73,6 +73,11 @@ function ConflictCard({ loanId, conflict, canResolve, onOpenField }: Omit<Props,
           Đã chốt bởi {conflict.resolved_by_name ?? '—'}: {conflict.resolution_reason}
         </span>
       )}
+      {!canResolve && !done && (
+        <span className={styles.note} data-testid="conflict-locked">
+          Chưa chốt: chỉ Thẩm định đang được giao hồ sơ mới chốt được nguồn. Bạn vẫn xem được từng nguồn và vùng tô.
+        </span>
+      )}
       {canResolve && (
         <>
           <Input.TextArea aria-label="Lý do chốt nguồn" rows={2} placeholder="Lý do chốt nguồn (tối thiểu 5 ký tự)"

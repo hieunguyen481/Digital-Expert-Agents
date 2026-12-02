@@ -233,6 +233,11 @@ function FieldCard({
       {needsHuman(field) && canConfirm && (
         <Button size="small" onClick={onConfirm} loading={busy}>Tôi đã đối chiếu, xác nhận giá trị</Button>
       )}
+      {needsHuman(field) && !canConfirm && (
+        <span className={styles.note} data-testid="field-confirm-locked">
+          Chờ xác nhận: chỉ Hỗ trợ tín dụng hoặc Thẩm định đang được giao hồ sơ mới xác nhận được giá trị này.
+        </span>
+      )}
       {error && <Alert type="error" showIcon message={error} />}
     </div>
   );
