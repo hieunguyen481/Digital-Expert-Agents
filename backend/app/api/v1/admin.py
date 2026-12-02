@@ -138,7 +138,7 @@ async def ai_config(
     ]
     return AdminAiConfig(
         flags=flags,
-        note="Chỉ đọc. Cấu hình ở biến môi trường của dịch vụ backend (infra/.env.local); sửa rồi khởi động lại dịch vụ.",
+        note="Mô hình và cờ đang dùng. Không hiển thị khóa API.",
     )
 
 

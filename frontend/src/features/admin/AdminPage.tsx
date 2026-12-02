@@ -155,7 +155,7 @@ function Thresholds() {
 function AiConfig() {
   const q = useQuery({ queryKey: ['admin', 'ai-config'], queryFn: () => get<AdminAiConfig>('ai-config') });
   return (
-    <Section title="Cấu hình AI" hint={q.data?.note ?? 'Mô hình và cờ đang dùng. Không hiển thị khóa API.'}>
+    <Section title="Cấu hình AI" hint="Mô hình và cờ đang dùng. Không hiển thị khóa API.">
       {q.isLoading && <Skeleton active />}
       {q.isError && <StateBlock kind="error" title="Không tải được cấu hình AI" description="Thử lại sau ít phút." />}
       {q.data && (

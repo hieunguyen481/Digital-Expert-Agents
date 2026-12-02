@@ -23,6 +23,7 @@ import { ReassignControl } from './ReassignControl';
 import { PreDisbursementPanel } from './PreDisbursementPanel';
 import { EmptyBlocksNote, emptyBlocks, type EmptyKey } from './EmptyBlocksNote';
 import styles from './loan-detail.module.css';
+import { StepGuide, stepGuide } from './StepGuide';
 
 export default function LoanDetailPage() {
   const { loanId = '' } = useParams();
@@ -50,6 +51,7 @@ export default function LoanDetailPage() {
     <>
       <LoanHeader overview={q.data} todoCount={todos.length} />
       <div className={styles.page}>
+        {(() => { const g = stepGuide(uiRoleFromRoles(me?.roles ?? []), loan.status, !!actions.data?.can_write, loan.assignee_name); return g ? <StepGuide guide={g} /> : null; })()}
         {supplement_request && (
           <Alert type="warning" showIcon data-testid="supplement-request" message={supplement_request.kind === 'RETURNED' ? 'Hồ sơ bị trả lại, cần chỉnh sửa' : supplement_request.kind === 'RETURNED_TO_APPRAISAL' ? 'Hồ sơ bị trả lại để bổ sung' : supplement_request.kind === 'EXPLANATION' ? 'Hồ sơ đang chờ giải trình' : 'Hồ sơ đang chờ bổ sung'}
             description={<>

@@ -1,5 +1,5 @@
 import { Form, Input, Select } from 'antd';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { ActionButton } from '@/components/ui';
@@ -23,7 +23,12 @@ function Content() {
   const customers = useQuery({ queryKey: ['proposal-customers', q], queryFn: () => searchCustomers(q) });
   const products = useQuery({ queryKey: ['loan-products'], queryFn: fetchProducts });
 
-  const product = products.data?.find((p) => p.id === productId);
+  // Trang này lập đề xuất cho khách doanh nghiệp: chỉ hiện sản phẩm dành cho doanh nghiệp; có đúng một thì chọn sẵn.
+  const smeProducts = (products.data ?? []).filter((p) => !p.customer_type || p.customer_type === 'ORGANIZATION');
+  useEffect(() => {
+    if (!productId && smeProducts.length === 1) setProductId(smeProducts[0].id);
+  }, [productId, smeProducts]);
+  const product = smeProducts.find((p) => p.id === productId);
   const vnd = billionToVnd(amount);
   const months = /^\d+$/.test(term.trim()) ? Number(term) : 0;
   const amountErr = validateAmount(amount);
@@ -93,13 +98,14 @@ function Content() {
                 notFoundContent="Không có khách hàng phù hợp trong phạm vi của bạn. Khách hàng mới cần mở CIF trên hệ thống ngân hàng lõi trước."
               />
             </Form.Item>
-            <Form.Item label="Sản phẩm (bắt buộc)" htmlFor="new-product">
+            <Form.Item label="Sản phẩm (bắt buộc)" htmlFor="new-product"
+              extra={product ? `Sản phẩm quyết định hạn mức, kỳ hạn và chính sách áp dụng: ${productRange(product)}.` : 'Sản phẩm quyết định hạn mức, kỳ hạn và chính sách tín dụng áp dụng cho hồ sơ.'}>
               <Select
                 id="new-product"
                 value={productId}
                 onChange={setProductId}
                 placeholder="Chọn sản phẩm vay"
-                options={(products.data ?? []).map((p) => ({ value: p.id, label: p.product_name }))}
+                options={smeProducts.map((p) => ({ value: p.id, label: p.product_name }))}
               />
             </Form.Item>
             <Form.Item label="Số tiền đề nghị, tỷ đồng (bắt buộc)" htmlFor="new-amount" validateStatus={amountErr ? 'error' : undefined} help={amountErr ?? 'Ví dụ 15 hoặc 12,5.'}>
@@ -122,4 +128,13 @@ export default function NewProposalPage() {
       <Content />
     </RequireRole>
   );
+}
+
+/** "1–500 tỷ đồng, 3–60 tháng" từ giới hạn của sản phẩm. */
+function productRange(p: { min_amount: string | null; max_amount: string | null; min_term_months: number | null; max_term_months: number | null }): string {
+  const ty = (v: string | null) => (v == null ? null : (Number(v) / 1e9).toLocaleString('vi-VN', { maximumFractionDigits: 1 }));
+  const parts: string[] = [];
+  if (p.min_amount || p.max_amount) parts.push(`${ty(p.min_amount) ?? '…'}–${ty(p.max_amount) ?? '…'} tỷ đồng`);
+  if (p.min_term_months || p.max_term_months) parts.push(`${p.min_term_months ?? '…'}–${p.max_term_months ?? '…'} tháng`);
+  return parts.join(', ') || 'theo chính sách sản phẩm';
 }

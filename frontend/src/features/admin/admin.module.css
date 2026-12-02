@@ -16,3 +16,7 @@
 /* Thẻ đã có lề trong 20px: cột đầu/cuối của bảng sát lề thẻ để thẳng với tiêu đề */
 .card :global(.ant-table-wrapper .ant-table-thead > tr > th:first-child), .card :global(.ant-table-wrapper .ant-table-tbody > tr > td:first-child) { padding-left: 0 !important; }
 .card :global(.ant-table-wrapper .ant-table-thead > tr > th:last-child), .card :global(.ant-table-wrapper .ant-table-tbody > tr > td:last-child) { padding-right: 0 !important; }
+/* Cột "Quyền" dính bên trái: nền đặc và nằm trên các cột vai khi kéo ngang (cả ô tiêu đề lẫn ô dữ liệu). */
+.matrix :global(.ant-table-thead > tr > th.ant-table-cell-fix-start) { background: var(--surface) !important; z-index: 4 !important; }
+.matrix :global(.ant-table-tbody > tr > td.ant-table-cell-fix-start) { background: var(--surface) !important; z-index: 3 !important; }
+.matrix :global(.ant-table-tbody > tr:hover > td.ant-table-cell-fix-start) { background: var(--surface-2) !important; }

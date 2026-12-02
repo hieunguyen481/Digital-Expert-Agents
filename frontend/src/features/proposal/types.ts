@@ -2,6 +2,8 @@ export interface LoanProduct {
   id: string;
   product_code: string;
   product_name: string;
+  /** ORGANIZATION (doanh nghiệp) hoặc PERSON (cá nhân). */
+  customer_type?: string;
   loan_purpose: string | null;
   min_amount: string | null;
   max_amount: string | null;
