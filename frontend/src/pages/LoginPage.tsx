@@ -1,8 +1,8 @@
-import { LoginOutlined } from '@ant-design/icons';
+import { LoginOutlined, GoogleOutlined } from '@ant-design/icons';
 import { Alert, Button } from 'antd';
 import { useState } from 'react';
 import { Navigate, useSearchParams } from 'react-router-dom';
-import { isAuthenticated, login } from '@/auth/keycloak';
+import { googleLoginEnabled, isAuthenticated, login } from '@/auth/keycloak';
 import { SHBLogo } from '@/components/common/SHBLogo';
 import styles from './LoginPage.module.css';
 
@@ -24,11 +24,11 @@ export default function LoginPage() {
     return <Navigate to={returnTo} replace />;
   }
 
-  async function handleLogin() {
+  async function handleLogin(idpHint?: string) {
     setRedirecting(true);
     setFailed(false);
     try {
-      await login(returnTo);
+      await login(returnTo, idpHint);
     } catch {
       setFailed(true);
       setRedirecting(false);
@@ -83,7 +83,15 @@ export default function LoginPage() {
               title="Bạn sẽ được chuyển sang trang xác thực của ngân hàng, rồi quay lại đây sau khi đăng nhập."
             />
           )}
-          <Button type="primary" size="large" block icon={<LoginOutlined />} loading={redirecting} onClick={() => void handleLogin()}>
+          {googleLoginEnabled && (
+            <>
+              <Button type="primary" size="large" block icon={<GoogleOutlined />} loading={redirecting} onClick={() => void handleLogin('google')} data-testid="login-google">
+                Quản trị: đăng nhập bằng Google
+              </Button>
+              <p className={styles.or}><span>hoặc</span></p>
+            </>
+          )}
+          <Button type={googleLoginEnabled ? 'default' : 'primary'} size="large" block icon={<LoginOutlined />} loading={redirecting} onClick={() => void handleLogin()}>
             Đăng nhập bằng tài khoản nội bộ
           </Button>
           <p className={styles.help}>

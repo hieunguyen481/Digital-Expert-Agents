@@ -24,3 +24,5 @@
   .login { grid-template-columns: 1fr; }
   .left { padding: var(--s8); }
 }
+.or { display: flex; align-items: center; gap: var(--s3); margin: var(--s4) 0; color: var(--ink-3); font-size: var(--fs-12); }
+.or::before, .or::after { content: ''; flex: 1; height: 1px; background: var(--rule); }

@@ -182,4 +182,43 @@ for specification in "${user_specs[@]}"; do
     --rolename "$role" >/dev/null
 done
 
+# Đăng nhập Google cho Quản trị (giai đoạn demo, rules.md Q-J-demo-google). Tài khoản Google được LIÊN KẾT vào chính
+# người dùng admin@example.local (token vẫn mang sub của admin nên quyền, đổi vai demo và nhật ký kiểm toán giữ nguyên).
+# Luồng đăng nhập lần đầu chỉ liên kết với người dùng đã có trùng email, không tạo người dùng mới: tài khoản Google khác bị từ chối.
+# Email riêng và khóa Google chỉ nằm trong infra/.env.local, không nằm trong mã nguồn hay CSDL nghiệp vụ.
+if [[ -n "${GOOGLE_CLIENT_ID:-}" && -n "${GOOGLE_CLIENT_SECRET:-}" && -n "${DEMO_ADMIN_GOOGLE_EMAIL:-}" ]]; then
+  flow_alias='google-link-existing-only'
+  if ! kcadm get "authentication/flows" -r "$KEYCLOAK_REALM" --fields alias | grep -q "\"$flow_alias\""; then
+    log "creating first-broker-login flow $flow_alias"
+    kcadm create authentication/flows -r "$KEYCLOAK_REALM" \
+      -s "alias=$flow_alias" -s providerId=basic-flow -s topLevel=true -s builtIn=false \
+      -s 'description=Chỉ liên kết với người dùng đã có trùng email; không tạo người dùng mới' >/dev/null
+    for provider in idp-detect-existing-broker-user idp-auto-link; do
+      kcadm create "authentication/flows/$flow_alias/executions/execution" -r "$KEYCLOAK_REALM" -s "provider=$provider" >/dev/null
+    done
+    executions="$(kcadm get "authentication/flows/$flow_alias/executions" -r "$KEYCLOAK_REALM")"
+    for execution_id in $(printf '%s\n' "$executions" | sed -n 's/.*"id"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p'); do
+      printf '{"id":"%s","requirement":"REQUIRED"}' "$execution_id" | \
+        kcadm update "authentication/flows/$flow_alias/executions" -r "$KEYCLOAK_REALM" -f - >/dev/null
+    done
+  fi
+  idp_settings=(
+    -s alias=google -s providerId=google -s enabled=true -s trustEmail=true -s storeToken=false -s hideOnLogin=true
+    -s "firstBrokerLoginFlowAlias=$flow_alias"  -s 'displayName=Google'
+    -s "config.clientId=$GOOGLE_CLIENT_ID" -s "config.clientSecret=$GOOGLE_CLIENT_SECRET"
+    -s 'config.defaultScope=openid email profile' -s 'config.syncMode=IMPORT'
+  )
+  if kcadm get "identity-provider/instances/google" -r "$KEYCLOAK_REALM" >/dev/null 2>&1; then
+    kcadm update "identity-provider/instances/google" -r "$KEYCLOAK_REALM" "${idp_settings[@]}" >/dev/null
+  else
+    log 'creating identity provider google'
+    kcadm create identity-provider/instances -r "$KEYCLOAK_REALM" "${idp_settings[@]}" >/dev/null
+  fi
+  admin_response="$(kcadm get users -r "$KEYCLOAK_REALM" -q username=admin@example.local -q exact=true --fields id,username)"
+  admin_uid="$(printf '%s\n' "$admin_response" | extract_first_id)"
+  [[ -n "$admin_uid" ]] || fail 'admin@example.local is missing'
+  kcadm update "users/$admin_uid" -r "$KEYCLOAK_REALM" -s "email=$DEMO_ADMIN_GOOGLE_EMAIL" -s emailVerified=true >/dev/null
+  log 'google login linked to the admin identity (email from .env.local)'
+fi
+
 log 'client secrets and twelve demo identities were reconciled without storing passwords in realm JSON'

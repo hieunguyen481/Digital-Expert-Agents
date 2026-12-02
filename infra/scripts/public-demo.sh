@@ -100,7 +100,8 @@ recreate_services() {
 case "${1:-url}" in
   on)
     echo "1/4 dung giao dien ban cung nguon"
-    (cd "$repo_dir/frontend" && VITE_USE_MOCK_API=false VITE_API_BASE_URL=/api/v1 VITE_KEYCLOAK_URL=same-origin \
+    google_login=false; [ -n "$(env_get GOOGLE_CLIENT_ID)" ] && google_login=true
+    (cd "$repo_dir/frontend" && VITE_USE_MOCK_API=false VITE_API_BASE_URL=/api/v1 VITE_KEYCLOAK_URL=same-origin VITE_GOOGLE_LOGIN=$google_login \
       npx vite build --outDir "$infra_dir/public/site" --emptyOutDir >/dev/null)
     echo "2/4 bat proxy + tunnel"
     dc --profile public up -d --build edge tunnel >/dev/null

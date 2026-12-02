@@ -39,10 +39,13 @@ export function isAuthenticated(): boolean {
 }
 
 /** Chuyển hướng sang Keycloak; sau khi đăng nhập quay lại đúng trang yêu cầu. */
-export async function login(returnTo = '/'): Promise<void> {
+export async function login(returnTo = '/', idpHint?: string): Promise<void> {
   const client = getKeycloak();
-  await client.login({ redirectUri: `${window.location.origin}${returnTo}` });
+  await client.login({ redirectUri: `${window.location.origin}${returnTo}`, ...(idpHint ? { idpHint } : {}) });
 }
+
+/** Bật nút đăng nhập Google cho Quản trị (giai đoạn demo, rules.md Q-J-demo-google); chỉ bản dựng có cờ này mới hiện. */
+export const googleLoginEnabled = import.meta.env.VITE_GOOGLE_LOGIN === 'true';
 
 /** Đưa người dùng về /login kèm đường quay lại (dùng khi phiên không làm mới được). */
 export function redirectToLogin(): void {
