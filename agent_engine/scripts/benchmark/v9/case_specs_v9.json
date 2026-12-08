@@ -1,0 +1,5839 @@
+{
+ "version": "v9",
+ "rng_seed": 20261206,
+ "unit": "VND",
+ "note": "Tham số thuần (không có đáp án). Sinh bởi gen_cases.py; oracle.py đọc file này.",
+ "cases": [
+  {
+   "id": "K001",
+   "n": 101,
+   "group": "S1",
+   "title_hint": "Hồ sơ sạch",
+   "name": "Cong ty CP Co khi Dak Lak 101 (mau benchmark v9)",
+   "industry_code": "2599",
+   "term_months": 6,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 5000000000,
+   "bank": {
+    "loan": 6900000000,
+    "undrawn": 2500000000,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [],
+   "cic": {
+    "age_days": 20,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 64000000000,
+    "ebitda": 10235700000,
+    "total_debt": 14300000000,
+    "equity": 22400000000,
+    "current_assets": 19200000000,
+    "current_liabilities": 11500000000
+   },
+   "dscr_doc": {
+    "recorded": 1.53,
+    "prin": 4683000000,
+    "int": 2007000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 12500000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K002",
+   "n": 102,
+   "group": "S1",
+   "title_hint": "Hồ sơ sạch",
+   "name": "Cong ty CP Thuy san Thai Nguyen 102 (mau benchmark v9)",
+   "industry_code": "1020",
+   "term_months": 36,
+   "purpose": "Đầu tư máy móc thiết bị",
+   "amount": 12000000000,
+   "bank": {
+    "loan": 11300000000,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 14000000000,
+     "group": 1,
+     "overdue_days": 0
+    }
+   ],
+   "cic": {
+    "age_days": 10,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 180000000000,
+    "ebitda": 23362400000,
+    "total_debt": 43800000000,
+    "equity": 63000000000,
+    "current_assets": 54000000000,
+    "current_liabilities": 32400000000
+   },
+   "dscr_doc": {
+    "recorded": 1.52,
+    "prin": 10759000000,
+    "int": 4611000000
+   },
+   "has_collateral": false,
+   "collateral": [],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K003",
+   "n": 103,
+   "group": "S1",
+   "title_hint": "Hồ sơ sạch",
+   "name": "Cong ty CP Thuong mai Ben Tre 103 (mau benchmark v9)",
+   "industry_code": "4649",
+   "term_months": 12,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 35000000000,
+   "bank": {
+    "loan": 0,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 5000000000,
+     "group": 1,
+     "overdue_days": 0
+    }
+   ],
+   "cic": {
+    "age_days": 10,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 327000000000,
+    "ebitda": 32721000000,
+    "total_debt": 21300000000,
+    "equity": 114400000000,
+    "current_assets": 98100000000,
+    "current_liabilities": 58900000000
+   },
+   "dscr_doc": {
+    "recorded": 1.95,
+    "prin": 11746000000,
+    "int": 5034000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 140000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K004",
+   "n": 104,
+   "group": "S1",
+   "title_hint": "Hồ sơ sạch",
+   "name": "Cong ty CP Van tai Nghe An 104 (mau benchmark v9)",
+   "industry_code": "4933",
+   "term_months": 60,
+   "purpose": "Tài trợ hợp đồng đầu ra",
+   "amount": 60000000000,
+   "bank": {
+    "loan": 4300000000,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 7000000000,
+     "group": 1,
+     "overdue_days": 0
+    },
+    {
+     "k": 2,
+     "lender": "TCTD khac B (mau)",
+     "balance": 11000000000,
+     "group": 1,
+     "overdue_days": 0
+    }
+   ],
+   "cic": {
+    "age_days": 12,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 965000000000,
+    "ebitda": 99767200000,
+    "total_debt": 59700000000,
+    "equity": 337800000000,
+    "current_assets": 289500000000,
+    "current_liabilities": 173700000000
+   },
+   "dscr_doc": {
+    "recorded": 2.12,
+    "prin": 32942000000,
+    "int": 14118000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 56000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    },
+    {
+     "value": 64000000000,
+     "legal": "VERIFIED",
+     "k": 2,
+     "type": "REAL_ESTATE",
+     "desc": "Kho bai va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K005",
+   "n": 105,
+   "group": "S1",
+   "title_hint": "Hồ sơ sạch",
+   "name": "Cong ty CP Nong nghiep Tien Giang 105 (mau benchmark v9)",
+   "industry_code": "0150",
+   "term_months": 24,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 8000000000,
+   "bank": {
+    "loan": 2400000000,
+    "undrawn": 0,
+    "guarantee": 2700000000,
+    "lc": 1100000000
+   },
+   "related": null,
+   "other_lenders": [],
+   "cic": {
+    "age_days": 7,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 54000000000,
+    "ebitda": 5969600000,
+    "total_debt": 9200000000,
+    "equity": 18900000000,
+    "current_assets": 16200000000,
+    "current_liabilities": 9700000000
+   },
+   "dscr_doc": {
+    "recorded": 1.82,
+    "prin": 2296000000,
+    "int": 984000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 13000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    },
+    {
+     "value": 16000000000,
+     "legal": "VERIFIED",
+     "k": 2,
+     "type": "REAL_ESTATE",
+     "desc": "Kho bai va QSDD"
+    },
+    {
+     "value": 11000000000,
+     "legal": "VERIFIED",
+     "k": 3,
+     "type": "REAL_ESTATE",
+     "desc": "Van phong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K006",
+   "n": 106,
+   "group": "S1",
+   "title_hint": "Hồ sơ sạch",
+   "name": "Cong ty CP Khach san Ninh Binh 106 (mau benchmark v9)",
+   "industry_code": "5510",
+   "term_months": 6,
+   "purpose": "Đầu tư máy móc thiết bị",
+   "amount": 140000000000,
+   "bank": {
+    "loan": 0,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [],
+   "cic": {
+    "age_days": 16,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 725000000000,
+    "ebitda": 72539600000,
+    "total_debt": 29000000000,
+    "equity": 253800000000,
+    "current_assets": 217500000000,
+    "current_liabilities": 130500000000
+   },
+   "dscr_doc": {
+    "recorded": 1.96,
+    "prin": 25907000000,
+    "int": 11103000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 280000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K007",
+   "n": 107,
+   "group": "S1",
+   "title_hint": "Hồ sơ sạch",
+   "name": "Cong ty CP Nhua Kien Giang 107 (mau benchmark v9)",
+   "industry_code": "2220",
+   "term_months": 36,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 30000000000,
+   "bank": {
+    "loan": 0,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 8000000000,
+     "group": 1,
+     "overdue_days": 0
+    }
+   ],
+   "cic": {
+    "age_days": 19,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 380000000000,
+    "ebitda": 41810000000,
+    "total_debt": 25600000000,
+    "equity": 133000000000,
+    "current_assets": 114000000000,
+    "current_liabilities": 68400000000
+   },
+   "dscr_doc": {
+    "recorded": 1.48,
+    "prin": 19775000000,
+    "int": 8475000000
+   },
+   "has_collateral": false,
+   "collateral": [],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K008",
+   "n": 108,
+   "group": "S1",
+   "title_hint": "Hồ sơ sạch",
+   "name": "Cong ty CP Bao bi Binh Dinh 108 (mau benchmark v9)",
+   "industry_code": "1702",
+   "term_months": 12,
+   "purpose": "Tài trợ hợp đồng đầu ra",
+   "amount": 10000000000,
+   "bank": {
+    "loan": 0,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [],
+   "cic": {
+    "age_days": 4,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 119000000000,
+    "ebitda": 11932000000,
+    "total_debt": 7800000000,
+    "equity": 41600000000,
+    "current_assets": 35700000000,
+    "current_liabilities": 21400000000
+   },
+   "dscr_doc": {
+    "recorded": 1.9,
+    "prin": 4396000000,
+    "int": 1884000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 50000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K009",
+   "n": 109,
+   "group": "S2",
+   "title_hint": "Biên tổng 19.9 tỷ, chỉ dư nợ vay",
+   "name": "Cong ty CP Co khi Lao Cai 109 (mau benchmark v9)",
+   "industry_code": "2599",
+   "term_months": 60,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 11900000000,
+   "bank": {
+    "loan": 8000000000,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [],
+   "cic": {
+    "age_days": 5,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 116000000000,
+    "ebitda": 12789600000,
+    "total_debt": 17900000000,
+    "equity": 40600000000,
+    "current_assets": 34800000000,
+    "current_liabilities": 20900000000
+   },
+   "dscr_doc": {
+    "recorded": 1.46,
+    "prin": 6132000000,
+    "int": 2628000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 9000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    },
+    {
+     "value": 14800000000,
+     "legal": "VERIFIED",
+     "k": 2,
+     "type": "REAL_ESTATE",
+     "desc": "Kho bai va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K010",
+   "n": 110,
+   "group": "S2",
+   "title_hint": "Biên tổng 20.0 tỷ, chỉ dư nợ vay",
+   "name": "Cong ty CP Thuy san Tay Ninh 110 (mau benchmark v9)",
+   "industry_code": "1020",
+   "term_months": 24,
+   "purpose": "Đầu tư máy móc thiết bị",
+   "amount": 12000000000,
+   "bank": {
+    "loan": 8000000000,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [],
+   "cic": {
+    "age_days": 13,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 168000000000,
+    "ebitda": 15075200000,
+    "total_debt": 19100000000,
+    "equity": 58800000000,
+    "current_assets": 50400000000,
+    "current_liabilities": 30200000000
+   },
+   "dscr_doc": {
+    "recorded": 2.24,
+    "prin": 4711000000,
+    "int": 2019000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 9000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    },
+    {
+     "value": 10000000000,
+     "legal": "VERIFIED",
+     "k": 2,
+     "type": "REAL_ESTATE",
+     "desc": "Kho bai va QSDD"
+    },
+    {
+     "value": 5000000000,
+     "legal": "VERIFIED",
+     "k": 3,
+     "type": "REAL_ESTATE",
+     "desc": "Van phong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K011",
+   "n": 111,
+   "group": "S2",
+   "title_hint": "Biên tổng 20.1 tỷ, chỉ dư nợ vay",
+   "name": "Cong ty CP Thuong mai Hai Phong 111 (mau benchmark v9)",
+   "industry_code": "4649",
+   "term_months": 6,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 12100000000,
+   "bank": {
+    "loan": 8000000000,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 12000000000,
+     "group": 1,
+     "overdue_days": 0
+    }
+   ],
+   "cic": {
+    "age_days": 18,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 255000000000,
+    "ebitda": 38295400000,
+    "total_debt": 34600000000,
+    "equity": 89200000000,
+    "current_assets": 76500000000,
+    "current_liabilities": 45900000000
+   },
+   "dscr_doc": {
+    "recorded": 1.69,
+    "prin": 15862000000,
+    "int": 6798000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 48400000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K012",
+   "n": 112,
+   "group": "S2",
+   "title_hint": "Biên tổng 19.9 tỷ, dư nợ + hạn mức chưa rút + bảo lãnh",
+   "name": "Cong ty CP Van tai Long An 112 (mau benchmark v9)",
+   "industry_code": "4933",
+   "term_months": 36,
+   "purpose": "Tài trợ hợp đồng đầu ra",
+   "amount": 10400000000,
+   "bank": {
+    "loan": 5000000000,
+    "undrawn": 3000000000,
+    "guarantee": 1500000000,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [],
+   "cic": {
+    "age_days": 18,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 156000000000,
+    "ebitda": 14049400000,
+    "total_debt": 15000000000,
+    "equity": 54600000000,
+    "current_assets": 46800000000,
+    "current_liabilities": 28100000000
+   },
+   "dscr_doc": {
+    "recorded": 1.99,
+    "prin": 4942000000,
+    "int": 2118000000
+   },
+   "has_collateral": false,
+   "collateral": [],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K013",
+   "n": 113,
+   "group": "S2",
+   "title_hint": "Biên tổng 20.0 tỷ, dư nợ + hạn mức chưa rút + bảo lãnh",
+   "name": "Cong ty CP Nong nghiep Nam Dinh 113 (mau benchmark v9)",
+   "industry_code": "0150",
+   "term_months": 12,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 10500000000,
+   "bank": {
+    "loan": 5000000000,
+    "undrawn": 3000000000,
+    "guarantee": 1500000000,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 3000000000,
+     "group": 1,
+     "overdue_days": 0
+    }
+   ],
+   "cic": {
+    "age_days": 7,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 143000000000,
+    "ebitda": 11464200000,
+    "total_debt": 18800000000,
+    "equity": 50000000000,
+    "current_assets": 42900000000,
+    "current_liabilities": 25700000000
+   },
+   "dscr_doc": {
+    "recorded": 1.93,
+    "prin": 4158000000,
+    "int": 1782000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 52500000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K014",
+   "n": 114,
+   "group": "S2",
+   "title_hint": "Biên tổng 20.1 tỷ, dư nợ + hạn mức chưa rút + bảo lãnh",
+   "name": "Cong ty CP Khach san Soc Trang 114 (mau benchmark v9)",
+   "industry_code": "5510",
+   "term_months": 60,
+   "purpose": "Đầu tư máy móc thiết bị",
+   "amount": 10600000000,
+   "bank": {
+    "loan": 5000000000,
+    "undrawn": 3000000000,
+    "guarantee": 1500000000,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 3000000000,
+     "group": 1,
+     "overdue_days": 0
+    }
+   ],
+   "cic": {
+    "age_days": 15,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 77000000000,
+    "ebitda": 10774800000,
+    "total_debt": 16200000000,
+    "equity": 27000000000,
+    "current_assets": 23100000000,
+    "current_liabilities": 13900000000
+   },
+   "dscr_doc": {
+    "recorded": 2.19,
+    "prin": 3444000000,
+    "int": 1476000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 9000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    },
+    {
+     "value": 12200000000,
+     "legal": "VERIFIED",
+     "k": 2,
+     "type": "REAL_ESTATE",
+     "desc": "Kho bai va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K015",
+   "n": 115,
+   "group": "S3",
+   "title_hint": "Biên tổng 99.9 tỷ",
+   "name": "Cong ty CP Nhua Quang Ngai 115 (mau benchmark v9)",
+   "industry_code": "2220",
+   "term_months": 24,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 44900000000,
+   "bank": {
+    "loan": 40000000000,
+    "undrawn": 10000000000,
+    "guarantee": 0,
+    "lc": 5000000000
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 8000000000,
+     "group": 1,
+     "overdue_days": 0
+    },
+    {
+     "k": 2,
+     "lender": "TCTD khac B (mau)",
+     "balance": 10000000000,
+     "group": 1,
+     "overdue_days": 0
+    }
+   ],
+   "cic": {
+    "age_days": 11,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 344000000000,
+    "ebitda": 55046400000,
+    "total_debt": 99900000000,
+    "equity": 120400000000,
+    "current_assets": 103200000000,
+    "current_liabilities": 61900000000
+   },
+   "dscr_doc": {
+    "recorded": 1.83,
+    "prin": 21056000000,
+    "int": 9024000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 55000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    },
+    {
+     "value": 51000000000,
+     "legal": "VERIFIED",
+     "k": 2,
+     "type": "REAL_ESTATE",
+     "desc": "Kho bai va QSDD"
+    },
+    {
+     "value": 6250000000,
+     "legal": "VERIFIED",
+     "k": 3,
+     "type": "REAL_ESTATE",
+     "desc": "Van phong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K016",
+   "n": 116,
+   "group": "S3",
+   "title_hint": "Biên tổng 100.0 tỷ",
+   "name": "Cong ty CP Bao bi Ca Mau 116 (mau benchmark v9)",
+   "industry_code": "1702",
+   "term_months": 6,
+   "purpose": "Tài trợ hợp đồng đầu ra",
+   "amount": 45000000000,
+   "bank": {
+    "loan": 40000000000,
+    "undrawn": 10000000000,
+    "guarantee": 0,
+    "lc": 5000000000
+   },
+   "related": null,
+   "other_lenders": [],
+   "cic": {
+    "age_days": 4,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 309000000000,
+    "ebitda": 43218000000,
+    "total_debt": 79500000000,
+    "equity": 108200000000,
+    "current_assets": 92700000000,
+    "current_liabilities": 55600000000
+   },
+   "dscr_doc": {
+    "recorded": 2.1,
+    "prin": 14406000000,
+    "int": 6174000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 180000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K017",
+   "n": 117,
+   "group": "S3",
+   "title_hint": "Biên tổng 100.1 tỷ",
+   "name": "Cong ty CP Co khi Lam Dong 117 (mau benchmark v9)",
+   "industry_code": "2599",
+   "term_months": 36,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 45100000000,
+   "bank": {
+    "loan": 40000000000,
+    "undrawn": 10000000000,
+    "guarantee": 0,
+    "lc": 5000000000
+   },
+   "related": null,
+   "other_lenders": [],
+   "cic": {
+    "age_days": 17,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 283000000000,
+    "ebitda": 39667500000,
+    "total_debt": 56800000000,
+    "equity": 99000000000,
+    "current_assets": 84900000000,
+    "current_liabilities": 50900000000
+   },
+   "dscr_doc": {
+    "recorded": 2.25,
+    "prin": 12341000000,
+    "int": 5289000000
+   },
+   "has_collateral": false,
+   "collateral": [],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K018",
+   "n": 118,
+   "group": "S4",
+   "title_hint": "Bẫy: dư nợ TCTD khác 40 tỷ không cộng vào tổng",
+   "name": "Cong ty CP Thuy san Bac Ninh 118 (mau benchmark v9)",
+   "industry_code": "1020",
+   "term_months": 12,
+   "purpose": "Đầu tư máy móc thiết bị",
+   "amount": 10000000000,
+   "bank": {
+    "loan": 4000000000,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 25000000000,
+     "group": 1,
+     "overdue_days": 0
+    },
+    {
+     "k": 2,
+     "lender": "TCTD khac B (mau)",
+     "balance": 15000000000,
+     "group": 1,
+     "overdue_days": 0
+    }
+   ],
+   "cic": {
+    "age_days": 20,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 682000000000,
+    "ebitda": 61354800000,
+    "total_debt": 73400000000,
+    "equity": 238700000000,
+    "current_assets": 204600000000,
+    "current_liabilities": 122800000000
+   },
+   "dscr_doc": {
+    "recorded": 1.56,
+    "prin": 27531000000,
+    "int": 11799000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 25000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K019",
+   "n": 119,
+   "group": "S4",
+   "title_hint": "Bẫy: dư nợ TCTD khác 50 tỷ không đẩy lên Hội đồng",
+   "name": "Cong ty CP Thuong mai Dong Nai 119 (mau benchmark v9)",
+   "industry_code": "4649",
+   "term_months": 60,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 35000000000,
+   "bank": {
+    "loan": 20000000000,
+    "undrawn": 5000000000,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 50000000000,
+     "group": 1,
+     "overdue_days": 0
+    }
+   ],
+   "cic": {
+    "age_days": 4,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 747000000000,
+    "ebitda": 74674600000,
+    "total_debt": 100900000000,
+    "equity": 261400000000,
+    "current_assets": 224100000000,
+    "current_liabilities": 134500000000
+   },
+   "dscr_doc": {
+    "recorded": 1.82,
+    "prin": 28721000000,
+    "int": 12309000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 49000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    },
+    {
+     "value": 91000000000,
+     "legal": "VERIFIED",
+     "k": 2,
+     "type": "REAL_ESTATE",
+     "desc": "Kho bai va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K020",
+   "n": 120,
+   "group": "S4",
+   "title_hint": "Bẫy: khách mới tại NH, dư nợ TCTD khác 25 tỷ",
+   "name": "Cong ty CP Van tai Phu Tho 120 (mau benchmark v9)",
+   "industry_code": "4933",
+   "term_months": 24,
+   "purpose": "Tài trợ hợp đồng đầu ra",
+   "amount": 16000000000,
+   "bank": {
+    "loan": 0,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 25000000000,
+     "group": 1,
+     "overdue_days": 0
+    }
+   ],
+   "cic": {
+    "age_days": 20,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 373000000000,
+    "ebitda": 29859700000,
+    "total_debt": 34800000000,
+    "equity": 130600000000,
+    "current_assets": 111900000000,
+    "current_liabilities": 67100000000
+   },
+   "dscr_doc": {
+    "recorded": 2.23,
+    "prin": 9373000000,
+    "int": 4017000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 13000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    },
+    {
+     "value": 19000000000,
+     "legal": "VERIFIED",
+     "k": 2,
+     "type": "REAL_ESTATE",
+     "desc": "Kho bai va QSDD"
+    },
+    {
+     "value": 8000000000,
+     "legal": "VERIFIED",
+     "k": 3,
+     "type": "REAL_ESTATE",
+     "desc": "Van phong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K021",
+   "n": 121,
+   "group": "S5",
+   "title_hint": "Biên LTV 69.9%, 1 TSBĐ",
+   "name": "Cong ty CP Nong nghiep An Giang 121 (mau benchmark v9)",
+   "industry_code": "0150",
+   "term_months": 6,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 69900000000,
+   "bank": {
+    "loan": 5000000000,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 4000000000,
+     "group": 1,
+     "overdue_days": 0
+    },
+    {
+     "k": 2,
+     "lender": "TCTD khac B (mau)",
+     "balance": 7000000000,
+     "group": 1,
+     "overdue_days": 0
+    }
+   ],
+   "cic": {
+    "age_days": 11,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 492000000000,
+    "ebitda": 73860800000,
+    "total_debt": 54900000000,
+    "equity": 172200000000,
+    "current_assets": 147600000000,
+    "current_liabilities": 88600000000
+   },
+   "dscr_doc": {
+    "recorded": 2.08,
+    "prin": 24857000000,
+    "int": 10653000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 100000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K022",
+   "n": 122,
+   "group": "S5",
+   "title_hint": "Biên LTV 70.0%, 1 TSBĐ",
+   "name": "Cong ty CP Khach san Hue 122 (mau benchmark v9)",
+   "industry_code": "5510",
+   "term_months": 36,
+   "purpose": "Đầu tư máy móc thiết bị",
+   "amount": 70000000000,
+   "bank": {
+    "loan": 5000000000,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 12000000000,
+     "group": 1,
+     "overdue_days": 0
+    }
+   ],
+   "cic": {
+    "age_days": 8,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 792000000000,
+    "ebitda": 79192800000,
+    "total_debt": 30600000000,
+    "equity": 277200000000,
+    "current_assets": 237600000000,
+    "current_liabilities": 142600000000
+   },
+   "dscr_doc": {
+    "recorded": 2.04,
+    "prin": 27174000000,
+    "int": 11646000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 100000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K023",
+   "n": 123,
+   "group": "S5",
+   "title_hint": "Biên LTV 70.1%, 1 TSBĐ",
+   "name": "Cong ty CP Nhua Vinh Long 123 (mau benchmark v9)",
+   "industry_code": "2220",
+   "term_months": 12,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 70100000000,
+   "bank": {
+    "loan": 5000000000,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [],
+   "cic": {
+    "age_days": 6,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 451000000000,
+    "ebitda": 54081800000,
+    "total_debt": 44000000000,
+    "equity": 157800000000,
+    "current_assets": 135300000000,
+    "current_liabilities": 81200000000
+   },
+   "dscr_doc": {
+    "recorded": 2.26,
+    "prin": 16751000000,
+    "int": 7179000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 100000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K024",
+   "n": 124,
+   "group": "S5",
+   "title_hint": "Biên LTV 69.9%, 3 TSBĐ (1 pháp lý chưa rõ bị loại)",
+   "name": "Cong ty CP Bao bi Khanh Hoa 124 (mau benchmark v9)",
+   "industry_code": "1702",
+   "term_months": 60,
+   "purpose": "Tài trợ hợp đồng đầu ra",
+   "amount": 69900000000,
+   "bank": {
+    "loan": 6000000000,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 8000000000,
+     "group": 1,
+     "overdue_days": 0
+    }
+   ],
+   "cic": {
+    "age_days": 19,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 333000000000,
+    "ebitda": 39903000000,
+    "total_debt": 30700000000,
+    "equity": 116600000000,
+    "current_assets": 99900000000,
+    "current_liabilities": 59900000000
+   },
+   "dscr_doc": {
+    "recorded": 2.35,
+    "prin": 11886000000,
+    "int": 5094000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 33000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    },
+    {
+     "value": 67000000000,
+     "legal": "VERIFIED",
+     "k": 2,
+     "type": "REAL_ESTATE",
+     "desc": "Kho bai va QSDD"
+    },
+    {
+     "value": 30000000000,
+     "legal": "PENDING",
+     "k": 3,
+     "type": "REAL_ESTATE",
+     "desc": "Van phong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K025",
+   "n": 125,
+   "group": "S5",
+   "title_hint": "Biên LTV 70.0%, 3 TSBĐ (1 pháp lý chưa rõ bị loại)",
+   "name": "Cong ty CP Co khi Ha Nam 125 (mau benchmark v9)",
+   "industry_code": "2599",
+   "term_months": 24,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 70000000000,
+   "bank": {
+    "loan": 6000000000,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [],
+   "cic": {
+    "age_days": 11,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 416000000000,
+    "ebitda": 37417500000,
+    "total_debt": 30700000000,
+    "equity": 145600000000,
+    "current_assets": 124800000000,
+    "current_liabilities": 74900000000
+   },
+   "dscr_doc": {
+    "recorded": 2.25,
+    "prin": 11641000000,
+    "int": 4989000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 37000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    },
+    {
+     "value": 63000000000,
+     "legal": "VERIFIED",
+     "k": 2,
+     "type": "REAL_ESTATE",
+     "desc": "Kho bai va QSDD"
+    },
+    {
+     "value": 30000000000,
+     "legal": "PENDING",
+     "k": 3,
+     "type": "REAL_ESTATE",
+     "desc": "Van phong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K026",
+   "n": 126,
+   "group": "S5",
+   "title_hint": "Biên LTV 70.1%, 3 TSBĐ (1 pháp lý chưa rõ bị loại)",
+   "name": "Cong ty CP Thuy san Dak Lak 126 (mau benchmark v9)",
+   "industry_code": "1020",
+   "term_months": 6,
+   "purpose": "Đầu tư máy móc thiết bị",
+   "amount": 70100000000,
+   "bank": {
+    "loan": 6000000000,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 8000000000,
+     "group": 1,
+     "overdue_days": 0
+    },
+    {
+     "k": 2,
+     "lender": "TCTD khac B (mau)",
+     "balance": 9000000000,
+     "group": 1,
+     "overdue_days": 0
+    }
+   ],
+   "cic": {
+    "age_days": 17,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 639000000000,
+    "ebitda": 76643200000,
+    "total_debt": 36400000000,
+    "equity": 223600000000,
+    "current_assets": 191700000000,
+    "current_liabilities": 115000000000
+   },
+   "dscr_doc": {
+    "recorded": 1.72,
+    "prin": 31192000000,
+    "int": 13368000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 32000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    },
+    {
+     "value": 68000000000,
+     "legal": "VERIFIED",
+     "k": 2,
+     "type": "REAL_ESTATE",
+     "desc": "Kho bai va QSDD"
+    },
+    {
+     "value": 30000000000,
+     "legal": "PENDING",
+     "k": 3,
+     "type": "REAL_ESTATE",
+     "desc": "Van phong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K027",
+   "n": 127,
+   "group": "S6",
+   "title_hint": "Biên DSCR 1.24",
+   "name": "Cong ty CP Thuong mai Thai Nguyen 127 (mau benchmark v9)",
+   "industry_code": "4649",
+   "term_months": 36,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 60000000000,
+   "bank": {
+    "loan": 0,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [],
+   "cic": {
+    "age_days": 11,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 726000000000,
+    "ebitda": 58106400000,
+    "total_debt": 32400000000,
+    "equity": 254100000000,
+    "current_assets": 217800000000,
+    "current_liabilities": 130700000000
+   },
+   "dscr_doc": {
+    "recorded": 1.24,
+    "prin": 32802000000,
+    "int": 14058000000
+   },
+   "has_collateral": false,
+   "collateral": [],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K028",
+   "n": 128,
+   "group": "S6",
+   "title_hint": "Biên DSCR 1.25",
+   "name": "Cong ty CP Van tai Ben Tre 128 (mau benchmark v9)",
+   "industry_code": "4933",
+   "term_months": 12,
+   "purpose": "Tài trợ hợp đồng đầu ra",
+   "amount": 8000000000,
+   "bank": {
+    "loan": 2000000000,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 13000000000,
+     "group": 1,
+     "overdue_days": 0
+    }
+   ],
+   "cic": {
+    "age_days": 17,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 173000000000,
+    "ebitda": 19012500000,
+    "total_debt": 28500000000,
+    "equity": 60600000000,
+    "current_assets": 51900000000,
+    "current_liabilities": 31100000000
+   },
+   "dscr_doc": {
+    "recorded": 1.25,
+    "prin": 10647000000,
+    "int": 4563000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 20000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K029",
+   "n": 129,
+   "group": "S6",
+   "title_hint": "Biên DSCR 1.26",
+   "name": "Cong ty CP Nong nghiep Nghe An 129 (mau benchmark v9)",
+   "industry_code": "0150",
+   "term_months": 60,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 11000000000,
+   "bank": {
+    "loan": 0,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [],
+   "cic": {
+    "age_days": 7,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 38000000000,
+    "ebitda": 6136200000,
+    "total_debt": 5100000000,
+    "equity": 13300000000,
+    "current_assets": 11400000000,
+    "current_liabilities": 6800000000
+   },
+   "dscr_doc": {
+    "recorded": 1.26,
+    "prin": 3409000000,
+    "int": 1461000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 14000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    },
+    {
+     "value": 30000000000,
+     "legal": "VERIFIED",
+     "k": 2,
+     "type": "REAL_ESTATE",
+     "desc": "Kho bai va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K030",
+   "n": 130,
+   "group": "S6",
+   "title_hint": "Biên DSCR 0.99",
+   "name": "Cong ty CP Khach san Tien Giang 130 (mau benchmark v9)",
+   "industry_code": "5510",
+   "term_months": 24,
+   "purpose": "Đầu tư máy móc thiết bị",
+   "amount": 7000000000,
+   "bank": {
+    "loan": 5300000000,
+    "undrawn": 0,
+    "guarantee": 1600000000,
+    "lc": 1100000000
+   },
+   "related": null,
+   "other_lenders": [],
+   "cic": {
+    "age_days": 6,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 57000000000,
+    "ebitda": 9088200000,
+    "total_debt": 11500000000,
+    "equity": 20000000000,
+    "current_assets": 17100000000,
+    "current_liabilities": 10300000000
+   },
+   "dscr_doc": {
+    "recorded": 0.99,
+    "prin": 6426000000,
+    "int": 2754000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 5000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    },
+    {
+     "value": 5000000000,
+     "legal": "VERIFIED",
+     "k": 2,
+     "type": "REAL_ESTATE",
+     "desc": "Kho bai va QSDD"
+    },
+    {
+     "value": 4000000000,
+     "legal": "VERIFIED",
+     "k": 3,
+     "type": "REAL_ESTATE",
+     "desc": "Van phong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K031",
+   "n": 131,
+   "group": "S6",
+   "title_hint": "Biên DSCR 1.00",
+   "name": "Cong ty CP Nhua Ninh Binh 131 (mau benchmark v9)",
+   "industry_code": "2220",
+   "term_months": 6,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 35500000000,
+   "bank": {
+    "loan": 0,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 9000000000,
+     "group": 1,
+     "overdue_days": 0
+    },
+    {
+     "k": 2,
+     "lender": "TCTD khac B (mau)",
+     "balance": 13000000000,
+     "group": 1,
+     "overdue_days": 0
+    }
+   ],
+   "cic": {
+    "age_days": 20,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 297000000000,
+    "ebitda": 47450000000,
+    "total_debt": 37100000000,
+    "equity": 104000000000,
+    "current_assets": 89100000000,
+    "current_liabilities": 53500000000
+   },
+   "dscr_doc": {
+    "recorded": 1.0,
+    "prin": 33215000000,
+    "int": 14235000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 88750000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K032",
+   "n": 132,
+   "group": "S6",
+   "title_hint": "Biên DSCR 1.01",
+   "name": "Cong ty CP Bao bi Kien Giang 132 (mau benchmark v9)",
+   "industry_code": "1702",
+   "term_months": 36,
+   "purpose": "Tài trợ hợp đồng đầu ra",
+   "amount": 130500000000,
+   "bank": {
+    "loan": 4400000000,
+    "undrawn": 0,
+    "guarantee": 1900000000,
+    "lc": 1600000000
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 15000000000,
+     "group": 1,
+     "overdue_days": 0
+    }
+   ],
+   "cic": {
+    "age_days": 2,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 904000000000,
+    "ebitda": 105423800000,
+    "total_debt": 62400000000,
+    "equity": 316400000000,
+    "current_assets": 271200000000,
+    "current_liabilities": 162700000000
+   },
+   "dscr_doc": {
+    "recorded": 1.01,
+    "prin": 73066000000,
+    "int": 31314000000
+   },
+   "has_collateral": false,
+   "collateral": [],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K033",
+   "n": 133,
+   "group": "S7",
+   "title_hint": "Biên Nợ vay/EBITDA 3.49",
+   "name": "Cong ty CP Co khi Binh Dinh 133 (mau benchmark v9)",
+   "industry_code": "2599",
+   "term_months": 12,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 4000000000,
+   "bank": {
+    "loan": 2400000000,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [],
+   "cic": {
+    "age_days": 2,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 34000000000,
+    "ebitda": 3040000000,
+    "total_debt": 6609600000,
+    "equity": 11900000000,
+    "current_assets": 10200000000,
+    "current_liabilities": 6100000000
+   },
+   "dscr_doc": {
+    "recorded": 1.6,
+    "prin": 1330000000,
+    "int": 570000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 8000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K034",
+   "n": 134,
+   "group": "S7",
+   "title_hint": "Biên Nợ vay/EBITDA 3.50",
+   "name": "Cong ty CP Thuy san Lao Cai 134 (mau benchmark v9)",
+   "industry_code": "1020",
+   "term_months": 60,
+   "purpose": "Đầu tư máy móc thiết bị",
+   "amount": 47000000000,
+   "bank": {
+    "loan": 0,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [],
+   "cic": {
+    "age_days": 3,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 222000000000,
+    "ebitda": 17792000000,
+    "total_debt": 15272000000,
+    "equity": 77700000000,
+    "current_assets": 66600000000,
+    "current_liabilities": 40000000000
+   },
+   "dscr_doc": {
+    "recorded": 1.6,
+    "prin": 7784000000,
+    "int": 3336000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 56000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    },
+    {
+     "value": 61500000000,
+     "legal": "VERIFIED",
+     "k": 2,
+     "type": "REAL_ESTATE",
+     "desc": "Kho bai va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K035",
+   "n": 135,
+   "group": "S7",
+   "title_hint": "Biên Nợ vay/EBITDA 3.51",
+   "name": "Cong ty CP Thuong mai Tay Ninh 135 (mau benchmark v9)",
+   "industry_code": "4649",
+   "term_months": 24,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 64500000000,
+   "bank": {
+    "loan": 8600000000,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [],
+   "cic": {
+    "age_days": 8,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 194000000000,
+    "ebitda": 23328000000,
+    "total_debt": 17381280000,
+    "equity": 67900000000,
+    "current_assets": 58200000000,
+    "current_liabilities": 34900000000
+   },
+   "dscr_doc": {
+    "recorded": 1.6,
+    "prin": 10206000000,
+    "int": 4374000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 41000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    },
+    {
+     "value": 54000000000,
+     "legal": "VERIFIED",
+     "k": 2,
+     "type": "REAL_ESTATE",
+     "desc": "Kho bai va QSDD"
+    },
+    {
+     "value": 34000000000,
+     "legal": "VERIFIED",
+     "k": 3,
+     "type": "REAL_ESTATE",
+     "desc": "Van phong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K036",
+   "n": 136,
+   "group": "S8",
+   "title_hint": "CIC tra cứu cách 28 ngày",
+   "name": "Cong ty CP Van tai Hai Phong 136 (mau benchmark v9)",
+   "industry_code": "4933",
+   "term_months": 6,
+   "purpose": "Tài trợ hợp đồng đầu ra",
+   "amount": 3000000000,
+   "bank": {
+    "loan": 5300000000,
+    "undrawn": 4700000000,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 9000000000,
+     "group": 1,
+     "overdue_days": 0
+    }
+   ],
+   "cic": {
+    "age_days": 28,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 214000000000,
+    "ebitda": 17104100000,
+    "total_debt": 22500000000,
+    "equity": 74900000000,
+    "current_assets": 64200000000,
+    "current_liabilities": 38500000000
+   },
+   "dscr_doc": {
+    "recorded": 2.23,
+    "prin": 5369000000,
+    "int": 2301000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 15000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K037",
+   "n": 137,
+   "group": "S8",
+   "title_hint": "CIC tra cứu cách 29 ngày",
+   "name": "Cong ty CP Nong nghiep Long An 137 (mau benchmark v9)",
+   "industry_code": "0150",
+   "term_months": 36,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 37500000000,
+   "bank": {
+    "loan": 6200000000,
+    "undrawn": 2500000000,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [],
+   "cic": {
+    "age_days": 29,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 262000000000,
+    "ebitda": 41991900000,
+    "total_debt": 29700000000,
+    "equity": 91700000000,
+    "current_assets": 78600000000,
+    "current_liabilities": 47200000000
+   },
+   "dscr_doc": {
+    "recorded": 1.59,
+    "prin": 18487000000,
+    "int": 7923000000
+   },
+   "has_collateral": false,
+   "collateral": [],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K038",
+   "n": 138,
+   "group": "S8",
+   "title_hint": "CIC tra cứu cách 30 ngày",
+   "name": "Cong ty CP Khach san Nam Dinh 138 (mau benchmark v9)",
+   "industry_code": "5510",
+   "term_months": 12,
+   "purpose": "Đầu tư máy móc thiết bị",
+   "amount": 127500000000,
+   "bank": {
+    "loan": 10000000000,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 5000000000,
+     "group": 1,
+     "overdue_days": 0
+    }
+   ],
+   "cic": {
+    "age_days": 30,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 791000000000,
+    "ebitda": 79124400000,
+    "total_debt": 89300000000,
+    "equity": 276800000000,
+    "current_assets": 237300000000,
+    "current_liabilities": 142400000000
+   },
+   "dscr_doc": {
+    "recorded": 1.86,
+    "prin": 29778000000,
+    "int": 12762000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 637500000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K039",
+   "n": 139,
+   "group": "S8",
+   "title_hint": "CIC tra cứu cách 31 ngày",
+   "name": "Cong ty CP Nhua Soc Trang 139 (mau benchmark v9)",
+   "industry_code": "2220",
+   "term_months": 60,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 140500000000,
+   "bank": {
+    "loan": 3700000000,
+    "undrawn": 4300000000,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [],
+   "cic": {
+    "age_days": 31,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 959000000000,
+    "ebitda": 98176000000,
+    "total_debt": 65700000000,
+    "equity": 335600000000,
+    "current_assets": 287700000000,
+    "current_liabilities": 172600000000
+   },
+   "dscr_doc": {
+    "recorded": 2.08,
+    "prin": 33040000000,
+    "int": 14160000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 133000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    },
+    {
+     "value": 218250000000,
+     "legal": "VERIFIED",
+     "k": 2,
+     "type": "REAL_ESTATE",
+     "desc": "Kho bai va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K040",
+   "n": 140,
+   "group": "S9",
+   "title_hint": "CIC nhóm 2",
+   "name": "Cong ty CP Bao bi Quang Ngai 140 (mau benchmark v9)",
+   "industry_code": "1702",
+   "term_months": 24,
+   "purpose": "Tài trợ hợp đồng đầu ra",
+   "amount": 6000000000,
+   "bank": {
+    "loan": 3300000000,
+    "undrawn": 0,
+    "guarantee": 2400000000,
+    "lc": 2000000000
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 6000000000,
+     "group": 2,
+     "overdue_days": 45
+    }
+   ],
+   "cic": {
+    "age_days": 7,
+    "group": 2
+   },
+   "fin": {
+    "revenue": 153000000000,
+    "ebitda": 16776000000,
+    "total_debt": 15500000000,
+    "equity": 53600000000,
+    "current_assets": 45900000000,
+    "current_liabilities": 27500000000
+   },
+   "dscr_doc": {
+    "recorded": 2.4,
+    "prin": 4893000000,
+    "int": 2097000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 7000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    },
+    {
+     "value": 10000000000,
+     "legal": "VERIFIED",
+     "k": 2,
+     "type": "REAL_ESTATE",
+     "desc": "Kho bai va QSDD"
+    },
+    {
+     "value": 7000000000,
+     "legal": "VERIFIED",
+     "k": 3,
+     "type": "REAL_ESTATE",
+     "desc": "Van phong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K041",
+   "n": 141,
+   "group": "S9",
+   "title_hint": "CIC nhóm 2",
+   "name": "Cong ty CP Co khi Ca Mau 141 (mau benchmark v9)",
+   "industry_code": "2599",
+   "term_months": 6,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 25000000000,
+   "bank": {
+    "loan": 7200000000,
+    "undrawn": 3700000000,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 15000000000,
+     "group": 2,
+     "overdue_days": 45
+    },
+    {
+     "k": 2,
+     "lender": "TCTD khac B (mau)",
+     "balance": 10000000000,
+     "group": 1,
+     "overdue_days": 0
+    }
+   ],
+   "cic": {
+    "age_days": 6,
+    "group": 2
+   },
+   "fin": {
+    "revenue": 314000000000,
+    "ebitda": 34495200000,
+    "total_debt": 58500000000,
+    "equity": 109900000000,
+    "current_assets": 94200000000,
+    "current_liabilities": 56500000000
+   },
+   "dscr_doc": {
+    "recorded": 2.16,
+    "prin": 11179000000,
+    "int": 4791000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 62500000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K042",
+   "n": 142,
+   "group": "S9",
+   "title_hint": "CIC nhóm 3",
+   "name": "Cong ty CP Thuy san Lam Dong 142 (mau benchmark v9)",
+   "industry_code": "1020",
+   "term_months": 36,
+   "purpose": "Đầu tư máy móc thiết bị",
+   "amount": 41500000000,
+   "bank": {
+    "loan": 6600000000,
+    "undrawn": 0,
+    "guarantee": 2300000000,
+    "lc": 2000000000
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 15000000000,
+     "group": 3,
+     "overdue_days": 120
+    }
+   ],
+   "cic": {
+    "age_days": 14,
+    "group": 3
+   },
+   "fin": {
+    "revenue": 232000000000,
+    "ebitda": 37178400000,
+    "total_debt": 50300000000,
+    "equity": 81200000000,
+    "current_assets": 69600000000,
+    "current_liabilities": 41800000000
+   },
+   "dscr_doc": {
+    "recorded": 1.68,
+    "prin": 15491000000,
+    "int": 6639000000
+   },
+   "has_collateral": false,
+   "collateral": [],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K043",
+   "n": 143,
+   "group": "S9",
+   "title_hint": "CIC nhóm 4",
+   "name": "Cong ty CP Thuong mai Bac Ninh 143 (mau benchmark v9)",
+   "industry_code": "4649",
+   "term_months": 12,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 66000000000,
+   "bank": {
+    "loan": 7000000000,
+    "undrawn": 2100000000,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 9000000000,
+     "group": 4,
+     "overdue_days": 250
+    }
+   ],
+   "cic": {
+    "age_days": 14,
+    "group": 4
+   },
+   "fin": {
+    "revenue": 522000000000,
+    "ebitda": 62614500000,
+    "total_debt": 34800000000,
+    "equity": 182700000000,
+    "current_assets": 156600000000,
+    "current_liabilities": 94000000000
+   },
+   "dscr_doc": {
+    "recorded": 1.69,
+    "prin": 25935000000,
+    "int": 11115000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 264000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K044",
+   "n": 144,
+   "group": "S9",
+   "title_hint": "CIC nhóm 5",
+   "name": "Cong ty CP Van tai Dong Nai 144 (mau benchmark v9)",
+   "industry_code": "4933",
+   "term_months": 60,
+   "purpose": "Tài trợ hợp đồng đầu ra",
+   "amount": 44000000000,
+   "bank": {
+    "loan": 5600000000,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 6000000000,
+     "group": 5,
+     "overdue_days": 400
+    }
+   ],
+   "cic": {
+    "age_days": 3,
+    "group": 5
+   },
+   "fin": {
+    "revenue": 294000000000,
+    "ebitda": 35278600000,
+    "total_debt": 36100000000,
+    "equity": 102900000000,
+    "current_assets": 88200000000,
+    "current_liabilities": 52900000000
+   },
+   "dscr_doc": {
+    "recorded": 2.23,
+    "prin": 11074000000,
+    "int": 4746000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 41000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    },
+    {
+     "value": 47000000000,
+     "legal": "VERIFIED",
+     "k": 2,
+     "type": "REAL_ESTATE",
+     "desc": "Kho bai va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K045",
+   "n": 145,
+   "group": "S10",
+   "title_hint": "AML trùng danh sách",
+   "name": "Cong ty CP Nong nghiep Phu Tho 145 (mau benchmark v9)",
+   "industry_code": "0150",
+   "term_months": 24,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 131000000000,
+   "bank": {
+    "loan": 4900000000,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [],
+   "cic": {
+    "age_days": 9,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 582000000000,
+    "ebitda": 58216000000,
+    "total_debt": 37200000000,
+    "equity": 203700000000,
+    "current_assets": 174600000000,
+    "current_liabilities": 104800000000
+   },
+   "dscr_doc": {
+    "recorded": 1.52,
+    "prin": 26810000000,
+    "int": 11490000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 94000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    },
+    {
+     "value": 126000000000,
+     "legal": "VERIFIED",
+     "k": 2,
+     "type": "REAL_ESTATE",
+     "desc": "Kho bai va QSDD"
+    },
+    {
+     "value": 42000000000,
+     "legal": "VERIFIED",
+     "k": 3,
+     "type": "REAL_ESTATE",
+     "desc": "Van phong va QSDD"
+    }
+   ],
+   "kyc": "MATCH",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K046",
+   "n": 146,
+   "group": "S10",
+   "title_hint": "AML trùng danh sách",
+   "name": "Cong ty CP Khach san An Giang 146 (mau benchmark v9)",
+   "industry_code": "5510",
+   "term_months": 6,
+   "purpose": "Đầu tư máy móc thiết bị",
+   "amount": 52500000000,
+   "bank": {
+    "loan": 0,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [],
+   "cic": {
+    "age_days": 6,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 300000000000,
+    "ebitda": 44965000000,
+    "total_debt": 9100000000,
+    "equity": 105000000000,
+    "current_assets": 90000000000,
+    "current_liabilities": 54000000000
+   },
+   "dscr_doc": {
+    "recorded": 1.7,
+    "prin": 18515000000,
+    "int": 7935000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 131250000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    }
+   ],
+   "kyc": "MATCH",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K047",
+   "n": 147,
+   "group": "S10",
+   "title_hint": "Chưa sàng lọc AML",
+   "name": "Cong ty CP Nhua Hue 147 (mau benchmark v9)",
+   "industry_code": "2220",
+   "term_months": 36,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 46500000000,
+   "bank": {
+    "loan": 8000000000,
+    "undrawn": 0,
+    "guarantee": 1800000000,
+    "lc": 2000000000
+   },
+   "related": null,
+   "other_lenders": [],
+   "cic": {
+    "age_days": 5,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 277000000000,
+    "ebitda": 36054200000,
+    "total_debt": 37100000000,
+    "equity": 97000000000,
+    "current_assets": 83100000000,
+    "current_liabilities": 49900000000
+   },
+   "dscr_doc": {
+    "recorded": 1.82,
+    "prin": 13867000000,
+    "int": 5943000000
+   },
+   "has_collateral": false,
+   "collateral": [],
+   "kyc": null,
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K048",
+   "n": 148,
+   "group": "S10",
+   "title_hint": "Chưa sàng lọc AML",
+   "name": "Cong ty CP Bao bi Vinh Long 148 (mau benchmark v9)",
+   "industry_code": "1702",
+   "term_months": 12,
+   "purpose": "Tài trợ hợp đồng đầu ra",
+   "amount": 4500000000,
+   "bank": {
+    "loan": 0,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [],
+   "cic": {
+    "age_days": 6,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 30000000000,
+    "ebitda": 4253200000,
+    "total_debt": 5100000000,
+    "equity": 10500000000,
+    "current_assets": 9000000000,
+    "current_liabilities": 5400000000
+   },
+   "dscr_doc": {
+    "recorded": 2.17,
+    "prin": 1372000000,
+    "int": 588000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 9000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    }
+   ],
+   "kyc": null,
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K049",
+   "n": 149,
+   "group": "S11",
+   "title_hint": "Chưa có kết quả CIC",
+   "name": "Cong ty CP Co khi Khanh Hoa 149 (mau benchmark v9)",
+   "industry_code": "2599",
+   "term_months": 60,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 25500000000,
+   "bank": {
+    "loan": 2800000000,
+    "undrawn": 0,
+    "guarantee": 1800000000,
+    "lc": 1900000000
+   },
+   "related": null,
+   "other_lenders": [],
+   "cic": null,
+   "fin": {
+    "revenue": 123000000000,
+    "ebitda": 17217800000,
+    "total_debt": 16300000000,
+    "equity": 43000000000,
+    "current_assets": 36900000000,
+    "current_liabilities": 22100000000
+   },
+   "dscr_doc": {
+    "recorded": 1.97,
+    "prin": 6118000000,
+    "int": 2622000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 40000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    },
+    {
+     "value": 62000000000,
+     "legal": "VERIFIED",
+     "k": 2,
+     "type": "REAL_ESTATE",
+     "desc": "Kho bai va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K050",
+   "n": 150,
+   "group": "S11",
+   "title_hint": "Chưa có kết quả CIC",
+   "name": "Cong ty CP Thuy san Ha Nam 150 (mau benchmark v9)",
+   "industry_code": "1020",
+   "term_months": 24,
+   "purpose": "Đầu tư máy móc thiết bị",
+   "amount": 33500000000,
+   "bank": {
+    "loan": 7300000000,
+    "undrawn": 2900000000,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [],
+   "cic": null,
+   "fin": {
+    "revenue": 248000000000,
+    "ebitda": 29748000000,
+    "total_debt": 26000000000,
+    "equity": 86800000000,
+    "current_assets": 74400000000,
+    "current_liabilities": 44600000000
+   },
+   "dscr_doc": {
+    "recorded": 2.22,
+    "prin": 9380000000,
+    "int": 4020000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 42000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    },
+    {
+     "value": 55000000000,
+     "legal": "VERIFIED",
+     "k": 2,
+     "type": "REAL_ESTATE",
+     "desc": "Kho bai va QSDD"
+    },
+    {
+     "value": 37000000000,
+     "legal": "VERIFIED",
+     "k": 3,
+     "type": "REAL_ESTATE",
+     "desc": "Van phong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K051",
+   "n": 151,
+   "group": "S11",
+   "title_hint": "Thiếu BCTC",
+   "name": "Cong ty CP Thuong mai Dak Lak 151 (mau benchmark v9)",
+   "industry_code": "4649",
+   "term_months": 6,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 54500000000,
+   "bank": {
+    "loan": 6300000000,
+    "undrawn": 0,
+    "guarantee": 2900000000,
+    "lc": 1900000000
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 11000000000,
+     "group": 1,
+     "overdue_days": 0
+    },
+    {
+     "k": 2,
+     "lender": "TCTD khac B (mau)",
+     "balance": 12000000000,
+     "group": 1,
+     "overdue_days": 0
+    }
+   ],
+   "cic": {
+    "age_days": 13,
+    "group": 1
+   },
+   "fin": null,
+   "dscr_doc": null,
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 218000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K052",
+   "n": 152,
+   "group": "S11",
+   "title_hint": "Thiếu BCTC",
+   "name": "Cong ty CP Van tai Thai Nguyen 152 (mau benchmark v9)",
+   "industry_code": "4933",
+   "term_months": 36,
+   "purpose": "Tài trợ hợp đồng đầu ra",
+   "amount": 25000000000,
+   "bank": {
+    "loan": 2400000000,
+    "undrawn": 1800000000,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 11000000000,
+     "group": 1,
+     "overdue_days": 0
+    },
+    {
+     "k": 2,
+     "lender": "TCTD khac B (mau)",
+     "balance": 4000000000,
+     "group": 1,
+     "overdue_days": 0
+    }
+   ],
+   "cic": {
+    "age_days": 1,
+    "group": 1
+   },
+   "fin": null,
+   "dscr_doc": null,
+   "has_collateral": false,
+   "collateral": [],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K053",
+   "n": 153,
+   "group": "S11",
+   "title_hint": "Mọi TSBĐ pháp lý chưa rõ",
+   "name": "Cong ty CP Nong nghiep Ben Tre 153 (mau benchmark v9)",
+   "industry_code": "0150",
+   "term_months": 12,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 7500000000,
+   "bank": {
+    "loan": 6200000000,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [],
+   "cic": {
+    "age_days": 1,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 67000000000,
+    "ebitda": 7392700000,
+    "total_debt": 13700000000,
+    "equity": 23400000000,
+    "current_assets": 20100000000,
+    "current_liabilities": 12100000000
+   },
+   "dscr_doc": {
+    "recorded": 1.79,
+    "prin": 2891000000,
+    "int": 1239000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 32000000000,
+     "legal": "PENDING",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    },
+    {
+     "value": 10000000000,
+     "legal": "DISPUTED",
+     "k": 2,
+     "type": "REAL_ESTATE",
+     "desc": "Kho bai va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K054",
+   "n": 154,
+   "group": "S11",
+   "title_hint": "Khai có TSBĐ nhưng không có hồ sơ tài sản",
+   "name": "Cong ty CP Khach san Nghe An 154 (mau benchmark v9)",
+   "industry_code": "5510",
+   "term_months": 60,
+   "purpose": "Đầu tư máy móc thiết bị",
+   "amount": 11500000000,
+   "bank": {
+    "loan": 3800000000,
+    "undrawn": 1100000000,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 15000000000,
+     "group": 1,
+     "overdue_days": 0
+    }
+   ],
+   "cic": {
+    "age_days": 9,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 260000000000,
+    "ebitda": 20779400000,
+    "total_debt": 27100000000,
+    "equity": 91000000000,
+    "current_assets": 78000000000,
+    "current_liabilities": 46800000000
+   },
+   "dscr_doc": {
+    "recorded": 2.14,
+    "prin": 6797000000,
+    "int": 2913000000
+   },
+   "has_collateral": true,
+   "collateral": [],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K055",
+   "n": 155,
+   "group": "S12",
+   "title_hint": "Không có tài khoản thanh toán (Q-V)",
+   "name": "Cong ty CP Nhua Tien Giang 155 (mau benchmark v9)",
+   "industry_code": "2220",
+   "term_months": 24,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 53000000000,
+   "bank": {
+    "loan": 3000000000,
+    "undrawn": 3000000000,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 3000000000,
+     "group": 1,
+     "overdue_days": 0
+    },
+    {
+     "k": 2,
+     "lender": "TCTD khac B (mau)",
+     "balance": 6000000000,
+     "group": 1,
+     "overdue_days": 0
+    }
+   ],
+   "cic": {
+    "age_days": 5,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 426000000000,
+    "ebitda": 34098300000,
+    "total_debt": 43500000000,
+    "equity": 149100000000,
+    "current_assets": 127800000000,
+    "current_liabilities": 76700000000
+   },
+   "dscr_doc": {
+    "recorded": 2.19,
+    "prin": 10899000000,
+    "int": 4671000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 90000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    },
+    {
+     "value": 106000000000,
+     "legal": "VERIFIED",
+     "k": 2,
+     "type": "REAL_ESTATE",
+     "desc": "Kho bai va QSDD"
+    },
+    {
+     "value": 69000000000,
+     "legal": "VERIFIED",
+     "k": 3,
+     "type": "REAL_ESTATE",
+     "desc": "Van phong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": false,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K056",
+   "n": 156,
+   "group": "S12",
+   "title_hint": "Không có tài khoản thanh toán (Q-V)",
+   "name": "Cong ty CP Bao bi Ninh Binh 156 (mau benchmark v9)",
+   "industry_code": "1702",
+   "term_months": 6,
+   "purpose": "Tài trợ hợp đồng đầu ra",
+   "amount": 135000000000,
+   "bank": {
+    "loan": 5900000000,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [],
+   "cic": {
+    "age_days": 4,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 782000000000,
+    "ebitda": 78204000000,
+    "total_debt": 30800000000,
+    "equity": 273700000000,
+    "current_assets": 234600000000,
+    "current_liabilities": 140800000000
+   },
+   "dscr_doc": {
+    "recorded": 1.9,
+    "prin": 28812000000,
+    "int": 12348000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 540000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": false,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K057",
+   "n": 157,
+   "group": "S12",
+   "title_hint": "Không có tài khoản thanh toán (Q-V)",
+   "name": "Cong ty CP Co khi Kien Giang 157 (mau benchmark v9)",
+   "industry_code": "2599",
+   "term_months": 36,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 36500000000,
+   "bank": {
+    "loan": 4700000000,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [],
+   "cic": {
+    "age_days": 4,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 203000000000,
+    "ebitda": 22308400000,
+    "total_debt": 25000000000,
+    "equity": 71000000000,
+    "current_assets": 60900000000,
+    "current_liabilities": 36500000000
+   },
+   "dscr_doc": {
+    "recorded": 1.72,
+    "prin": 9079000000,
+    "int": 3891000000
+   },
+   "has_collateral": false,
+   "collateral": [],
+   "kyc": "CLEAR",
+   "account": false,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K058",
+   "n": 158,
+   "group": "S13",
+   "title_hint": "E5: đề xuất 12 tỷ, tổng 21,5 tỷ",
+   "name": "Cong ty CP Thuy san Binh Dinh 158 (mau benchmark v9)",
+   "industry_code": "1020",
+   "term_months": 12,
+   "purpose": "Đầu tư máy móc thiết bị",
+   "amount": 12000000000,
+   "bank": {
+    "loan": 9500000000,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 4000000000,
+     "group": 1,
+     "overdue_days": 0
+    }
+   ],
+   "cic": {
+    "age_days": 10,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 173000000000,
+    "ebitda": 17252000000,
+    "total_debt": 27300000000,
+    "equity": 60600000000,
+    "current_assets": 51900000000,
+    "current_liabilities": 31100000000
+   },
+   "dscr_doc": {
+    "recorded": 1.9,
+    "prin": 6356000000,
+    "int": 2724000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 48000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K059",
+   "n": 159,
+   "group": "S13",
+   "title_hint": "E5: đề xuất 18 tỷ + hạn mức chưa rút 5 tỷ",
+   "name": "Cong ty CP Thuong mai Lao Cai 159 (mau benchmark v9)",
+   "industry_code": "4649",
+   "term_months": 60,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 18000000000,
+   "bank": {
+    "loan": 0,
+    "undrawn": 5000000000,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [],
+   "cic": {
+    "age_days": 16,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 124000000000,
+    "ebitda": 18570300000,
+    "total_debt": 7800000000,
+    "equity": 43400000000,
+    "current_assets": 37200000000,
+    "current_liabilities": 22300000000
+   },
+   "dscr_doc": {
+    "recorded": 2.39,
+    "prin": 5439000000,
+    "int": 2331000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 14000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    },
+    {
+     "value": 31000000000,
+     "legal": "VERIFIED",
+     "k": 2,
+     "type": "REAL_ESTATE",
+     "desc": "Kho bai va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K060",
+   "n": 160,
+   "group": "S13",
+   "title_hint": "E5: đề xuất 6 tỷ, dư nợ + bảo lãnh 16 tỷ",
+   "name": "Cong ty CP Van tai Tay Ninh 160 (mau benchmark v9)",
+   "industry_code": "4933",
+   "term_months": 24,
+   "purpose": "Tài trợ hợp đồng đầu ra",
+   "amount": 6000000000,
+   "bank": {
+    "loan": 10000000000,
+    "undrawn": 0,
+    "guarantee": 6000000000,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 4000000000,
+     "group": 1,
+     "overdue_days": 0
+    }
+   ],
+   "cic": {
+    "age_days": 20,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 227000000000,
+    "ebitda": 24949800000,
+    "total_debt": 25700000000,
+    "equity": 79400000000,
+    "current_assets": 68100000000,
+    "current_liabilities": 40900000000
+   },
+   "dscr_doc": {
+    "recorded": 1.66,
+    "prin": 10521000000,
+    "int": 4509000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 8000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    },
+    {
+     "value": 8000000000,
+     "legal": "VERIFIED",
+     "k": 2,
+     "type": "REAL_ESTATE",
+     "desc": "Kho bai va QSDD"
+    },
+    {
+     "value": 8000000000,
+     "legal": "VERIFIED",
+     "k": 3,
+     "type": "REAL_ESTATE",
+     "desc": "Van phong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K061",
+   "n": 161,
+   "group": "S13",
+   "title_hint": "E5: đề xuất 20 tỷ + L/C 1,5 tỷ",
+   "name": "Cong ty CP Nong nghiep Hai Phong 161 (mau benchmark v9)",
+   "industry_code": "0150",
+   "term_months": 6,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 20000000000,
+   "bank": {
+    "loan": 0,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 1500000000
+   },
+   "related": null,
+   "other_lenders": [],
+   "cic": {
+    "age_days": 14,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 86000000000,
+    "ebitda": 12844400000,
+    "total_debt": 13000000000,
+    "equity": 30100000000,
+    "current_assets": 25800000000,
+    "current_liabilities": 15500000000
+   },
+   "dscr_doc": {
+    "recorded": 1.97,
+    "prin": 4564000000,
+    "int": 1956000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 50000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K062",
+   "n": 162,
+   "group": "S14",
+   "title_hint": "Bên liên quan CONFIRMED đẩy tổng 14 -> 23 tỷ",
+   "name": "Cong ty CP Khach san Long An 162 (mau benchmark v9)",
+   "industry_code": "5510",
+   "term_months": 36,
+   "purpose": "Đầu tư máy móc thiết bị",
+   "amount": 10000000000,
+   "bank": {
+    "loan": 4000000000,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": {
+    "status": "CONFIRMED",
+    "loan": 9000000000,
+    "undrawn": 0
+   },
+   "other_lenders": [],
+   "cic": {
+    "age_days": 14,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 61000000000,
+    "ebitda": 6751300000,
+    "total_debt": 8500000000,
+    "equity": 21400000000,
+    "current_assets": 18300000000,
+    "current_liabilities": 11000000000
+   },
+   "dscr_doc": {
+    "recorded": 1.81,
+    "prin": 2611000000,
+    "int": 1119000000
+   },
+   "has_collateral": false,
+   "collateral": [],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K063",
+   "n": 163,
+   "group": "S14",
+   "title_hint": "Bên liên quan CONFIRMED (dư nợ + hạn mức chưa rút) đẩy tổng 18 -> 25 tỷ",
+   "name": "Cong ty CP Nhua Nam Dinh 163 (mau benchmark v9)",
+   "industry_code": "2220",
+   "term_months": 12,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 12000000000,
+   "bank": {
+    "loan": 6000000000,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": {
+    "status": "CONFIRMED",
+    "loan": 3000000000,
+    "undrawn": 4000000000
+   },
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 6000000000,
+     "group": 1,
+     "overdue_days": 0
+    }
+   ],
+   "cic": {
+    "age_days": 13,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 157000000000,
+    "ebitda": 15676900000,
+    "total_debt": 26300000000,
+    "equity": 55000000000,
+    "current_assets": 47100000000,
+    "current_liabilities": 28300000000
+   },
+   "dscr_doc": {
+    "recorded": 2.23,
+    "prin": 4921000000,
+    "int": 2109000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 30000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K064",
+   "n": 164,
+   "group": "S14",
+   "title_hint": "Bên liên quan CONFIRMED đẩy tổng 80 -> 105 tỷ",
+   "name": "Cong ty CP Bao bi Soc Trang 164 (mau benchmark v9)",
+   "industry_code": "1702",
+   "term_months": 60,
+   "purpose": "Tài trợ hợp đồng đầu ra",
+   "amount": 50000000000,
+   "bank": {
+    "loan": 30000000000,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": {
+    "status": "CONFIRMED",
+    "loan": 25000000000,
+    "undrawn": 0
+   },
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 6000000000,
+     "group": 1,
+     "overdue_days": 0
+    },
+    {
+     "k": 2,
+     "lender": "TCTD khac B (mau)",
+     "balance": 6000000000,
+     "group": 1,
+     "overdue_days": 0
+    }
+   ],
+   "cic": {
+    "age_days": 4,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 325000000000,
+    "ebitda": 52067400000,
+    "total_debt": 85400000000,
+    "equity": 113800000000,
+    "current_assets": 97500000000,
+    "current_liabilities": 58500000000
+   },
+   "dscr_doc": {
+    "recorded": 2.31,
+    "prin": 15778000000,
+    "int": 6762000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 30000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    },
+    {
+     "value": 70000000000,
+     "legal": "VERIFIED",
+     "k": 2,
+     "type": "REAL_ESTATE",
+     "desc": "Kho bai va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K065",
+   "n": 165,
+   "group": "S14",
+   "title_hint": "Bên liên quan CONFIRMED, tổng vẫn ≤ 20 tỷ",
+   "name": "Cong ty CP Co khi Quang Ngai 165 (mau benchmark v9)",
+   "industry_code": "2599",
+   "term_months": 24,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 7000000000,
+   "bank": {
+    "loan": 3000000000,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": {
+    "status": "CONFIRMED",
+    "loan": 4000000000,
+    "undrawn": 0
+   },
+   "other_lenders": [],
+   "cic": {
+    "age_days": 16,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 89000000000,
+    "ebitda": 8035800000,
+    "total_debt": 7200000000,
+    "equity": 31200000000,
+    "current_assets": 26700000000,
+    "current_liabilities": 16000000000
+   },
+   "dscr_doc": {
+    "recorded": 2.27,
+    "prin": 2478000000,
+    "int": 1062000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 11000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    },
+    {
+     "value": 13000000000,
+     "legal": "VERIFIED",
+     "k": 2,
+     "type": "REAL_ESTATE",
+     "desc": "Kho bai va QSDD"
+    },
+    {
+     "value": 11000000000,
+     "legal": "VERIFIED",
+     "k": 3,
+     "type": "REAL_ESTATE",
+     "desc": "Van phong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K066",
+   "n": 166,
+   "group": "S14",
+   "title_hint": "Bên NOT_IN_GROUP không cộng",
+   "name": "Cong ty CP Thuy san Ca Mau 166 (mau benchmark v9)",
+   "industry_code": "1020",
+   "term_months": 6,
+   "purpose": "Đầu tư máy móc thiết bị",
+   "amount": 10000000000,
+   "bank": {
+    "loan": 5000000000,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": {
+    "status": "NOT_IN_GROUP",
+    "loan": 12000000000,
+    "undrawn": 0
+   },
+   "other_lenders": [],
+   "cic": {
+    "age_days": 18,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 103000000000,
+    "ebitda": 11336700000,
+    "total_debt": 12400000000,
+    "equity": 36000000000,
+    "current_assets": 30900000000,
+    "current_liabilities": 18500000000
+   },
+   "dscr_doc": {
+    "recorded": 1.59,
+    "prin": 4991000000,
+    "int": 2139000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 20000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K067",
+   "n": 167,
+   "group": "S15",
+   "title_hint": "Dư nợ CIC > nợ vay BCTC, đòn bẩy theo số cao hơn ≈ 2.80",
+   "name": "Cong ty CP Thuong mai Lam Dong 167 (mau benchmark v9)",
+   "industry_code": "4649",
+   "term_months": 36,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 12000000000,
+   "bank": {
+    "loan": 0,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 15200000000,
+     "group": 1,
+     "overdue_days": 0
+    },
+    {
+     "k": 2,
+     "lender": "TCTD khac B (mau)",
+     "balance": 13000000000,
+     "group": 1,
+     "overdue_days": 0
+    }
+   ],
+   "cic": {
+    "age_days": 2,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 96000000000,
+    "ebitda": 14366000000,
+    "total_debt": 15200000000,
+    "equity": 33600000000,
+    "current_assets": 28800000000,
+    "current_liabilities": 17300000000
+   },
+   "dscr_doc": {
+    "recorded": 2.2,
+    "prin": 4571000000,
+    "int": 1959000000
+   },
+   "has_collateral": false,
+   "collateral": [],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K068",
+   "n": 168,
+   "group": "S15",
+   "title_hint": "Dư nợ CIC > nợ vay BCTC, đòn bẩy theo số cao hơn ≈ 3.20",
+   "name": "Cong ty CP Van tai Bac Ninh 168 (mau benchmark v9)",
+   "industry_code": "4933",
+   "term_months": 12,
+   "purpose": "Tài trợ hợp đồng đầu ra",
+   "amount": 63000000000,
+   "bank": {
+    "loan": 0,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 23600000000,
+     "group": 1,
+     "overdue_days": 0
+    },
+    {
+     "k": 2,
+     "lender": "TCTD khac B (mau)",
+     "balance": 21800000000,
+     "group": 1,
+     "overdue_days": 0
+    }
+   ],
+   "cic": {
+    "age_days": 7,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 212000000000,
+    "ebitda": 33880000000,
+    "total_debt": 29400000000,
+    "equity": 74200000000,
+    "current_assets": 63600000000,
+    "current_liabilities": 38200000000
+   },
+   "dscr_doc": {
+    "recorded": 1.76,
+    "prin": 13475000000,
+    "int": 5775000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 252000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K069",
+   "n": 169,
+   "group": "S15",
+   "title_hint": "Dư nợ CIC > nợ vay BCTC, đòn bẩy theo số cao hơn ≈ 3.90",
+   "name": "Cong ty CP Nong nghiep Dong Nai 169 (mau benchmark v9)",
+   "industry_code": "0150",
+   "term_months": 60,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 56000000000,
+   "bank": {
+    "loan": 0,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 22100000000,
+     "group": 1,
+     "overdue_days": 0
+    },
+    {
+     "k": 2,
+     "lender": "TCTD khac B (mau)",
+     "balance": 18100000000,
+     "group": 1,
+     "overdue_days": 0
+    }
+   ],
+   "cic": {
+    "age_days": 18,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 176000000000,
+    "ebitda": 24667500000,
+    "total_debt": 27200000000,
+    "equity": 61600000000,
+    "current_assets": 52800000000,
+    "current_liabilities": 31700000000
+   },
+   "dscr_doc": {
+    "recorded": 1.65,
+    "prin": 10465000000,
+    "int": 4485000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 49000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    },
+    {
+     "value": 63000000000,
+     "legal": "VERIFIED",
+     "k": 2,
+     "type": "REAL_ESTATE",
+     "desc": "Kho bai va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K070",
+   "n": 170,
+   "group": "S15",
+   "title_hint": "DSCR ghi 1.60 ≠ tính lại 1.32",
+   "name": "Cong ty CP Khach san Phu Tho 170 (mau benchmark v9)",
+   "industry_code": "5510",
+   "term_months": 24,
+   "purpose": "Đầu tư máy móc thiết bị",
+   "amount": 46000000000,
+   "bank": {
+    "loan": 2000000000,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 6000000000,
+     "group": 1,
+     "overdue_days": 0
+    },
+    {
+     "k": 2,
+     "lender": "TCTD khac B (mau)",
+     "balance": 15000000000,
+     "group": 1,
+     "overdue_days": 0
+    }
+   ],
+   "cic": {
+    "age_days": 5,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 431000000000,
+    "ebitda": 68983200000,
+    "total_debt": 50600000000,
+    "equity": 150800000000,
+    "current_assets": 129300000000,
+    "current_liabilities": 77600000000
+   },
+   "dscr_doc": {
+    "recorded": 1.6,
+    "prin": 36582000000,
+    "int": 15678000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 55000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    },
+    {
+     "value": 81000000000,
+     "legal": "VERIFIED",
+     "k": 2,
+     "type": "REAL_ESTATE",
+     "desc": "Kho bai va QSDD"
+    },
+    {
+     "value": 48000000000,
+     "legal": "VERIFIED",
+     "k": 3,
+     "type": "REAL_ESTATE",
+     "desc": "Van phong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K071",
+   "n": 171,
+   "group": "S15",
+   "title_hint": "DSCR ghi 1.45 ≠ tính lại 1.12",
+   "name": "Cong ty CP Nhua An Giang 171 (mau benchmark v9)",
+   "industry_code": "2220",
+   "term_months": 6,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 7500000000,
+   "bank": {
+    "loan": 0,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [],
+   "cic": {
+    "age_days": 13,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 50000000000,
+    "ebitda": 6540800000,
+    "total_debt": 6100000000,
+    "equity": 17500000000,
+    "current_assets": 15000000000,
+    "current_liabilities": 9000000000
+   },
+   "dscr_doc": {
+    "recorded": 1.45,
+    "prin": 4088000000,
+    "int": 1752000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 37500000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K072",
+   "n": 172,
+   "group": "S15",
+   "title_hint": "DSCR ghi 1.30 ≠ tính lại 0.92",
+   "name": "Cong ty CP Bao bi Hue 172 (mau benchmark v9)",
+   "industry_code": "1702",
+   "term_months": 36,
+   "purpose": "Tài trợ hợp đồng đầu ra",
+   "amount": 27000000000,
+   "bank": {
+    "loan": 5200000000,
+    "undrawn": 0,
+    "guarantee": 2100000000,
+    "lc": 1000000000
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 10000000000,
+     "group": 1,
+     "overdue_days": 0
+    }
+   ],
+   "cic": {
+    "age_days": 8,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 243000000000,
+    "ebitda": 26744400000,
+    "total_debt": 28000000000,
+    "equity": 85000000000,
+    "current_assets": 72900000000,
+    "current_liabilities": 43700000000
+   },
+   "dscr_doc": {
+    "recorded": 1.3,
+    "prin": 20349000000,
+    "int": 8721000000
+   },
+   "has_collateral": false,
+   "collateral": [],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K073",
+   "n": 173,
+   "group": "S15",
+   "title_hint": "Tiền về tài khoản 55% doanh thu",
+   "name": "Cong ty CP Co khi Vinh Long 173 (mau benchmark v9)",
+   "industry_code": "2599",
+   "term_months": 12,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 27000000000,
+   "bank": {
+    "loan": 6700000000,
+    "undrawn": 3500000000,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 11000000000,
+     "group": 1,
+     "overdue_days": 0
+    }
+   ],
+   "cic": {
+    "age_days": 18,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 182000000000,
+    "ebitda": 29124800000,
+    "total_debt": 40300000000,
+    "equity": 63700000000,
+    "current_assets": 54600000000,
+    "current_liabilities": 32800000000
+   },
+   "dscr_doc": {
+    "recorded": 2.18,
+    "prin": 9352000000,
+    "int": 4008000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 67500000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.55,
+   "mr_of": null
+  },
+  {
+   "id": "K074",
+   "n": 174,
+   "group": "S15",
+   "title_hint": "Tiền về tài khoản 62% doanh thu",
+   "name": "Cong ty CP Thuy san Khanh Hoa 174 (mau benchmark v9)",
+   "industry_code": "1020",
+   "term_months": 60,
+   "purpose": "Đầu tư máy móc thiết bị",
+   "amount": 4500000000,
+   "bank": {
+    "loan": 7600000000,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [],
+   "cic": {
+    "age_days": 4,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 83000000000,
+    "ebitda": 11608100000,
+    "total_debt": 13800000000,
+    "equity": 29000000000,
+    "current_assets": 24900000000,
+    "current_liabilities": 14900000000
+   },
+   "dscr_doc": {
+    "recorded": 1.61,
+    "prin": 5047000000,
+    "int": 2163000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 7000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    },
+    {
+     "value": 11000000000,
+     "legal": "VERIFIED",
+     "k": 2,
+     "type": "REAL_ESTATE",
+     "desc": "Kho bai va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.62,
+   "mr_of": null
+  },
+  {
+   "id": "K075",
+   "n": 175,
+   "group": "S16",
+   "title_hint": "Trùng danh sách + LTV 80%",
+   "name": "Cong ty CP Thuong mai Ha Nam 175 (mau benchmark v9)",
+   "industry_code": "4649",
+   "term_months": 24,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 37000000000,
+   "bank": {
+    "loan": 0,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 10000000000,
+     "group": 1,
+     "overdue_days": 0
+    }
+   ],
+   "cic": {
+    "age_days": 9,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 219000000000,
+    "ebitda": 30694400000,
+    "total_debt": 33600000000,
+    "equity": 76600000000,
+    "current_assets": 65700000000,
+    "current_liabilities": 39400000000
+   },
+   "dscr_doc": {
+    "recorded": 1.76,
+    "prin": 12208000000,
+    "int": 5232000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 46250000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    }
+   ],
+   "kyc": "MATCH",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K076",
+   "n": 176,
+   "group": "S16",
+   "title_hint": "Trùng danh sách + CIC nhóm 2",
+   "name": "Cong ty CP Van tai Dak Lak 176 (mau benchmark v9)",
+   "industry_code": "4933",
+   "term_months": 6,
+   "purpose": "Tài trợ hợp đồng đầu ra",
+   "amount": 50000000000,
+   "bank": {
+    "loan": 0,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 8000000000,
+     "group": 2,
+     "overdue_days": 45
+    }
+   ],
+   "cic": {
+    "age_days": 1,
+    "group": 2
+   },
+   "fin": {
+    "revenue": 262000000000,
+    "ebitda": 36740200000,
+    "total_debt": 33400000000,
+    "equity": 91700000000,
+    "current_assets": 78600000000,
+    "current_liabilities": 47200000000
+   },
+   "dscr_doc": {
+    "recorded": 1.63,
+    "prin": 15778000000,
+    "int": 6762000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 250000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    }
+   ],
+   "kyc": "MATCH",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K077",
+   "n": 177,
+   "group": "S16",
+   "title_hint": "CIC nhóm 4 + đòn bẩy vượt",
+   "name": "Cong ty CP Nong nghiep Thai Nguyen 177 (mau benchmark v9)",
+   "industry_code": "0150",
+   "term_months": 36,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 4500000000,
+   "bank": {
+    "loan": 10200000000,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 9000000000,
+     "group": 4,
+     "overdue_days": 250
+    }
+   ],
+   "cic": {
+    "age_days": 15,
+    "group": 4
+   },
+   "fin": {
+    "revenue": 73000000000,
+    "ebitda": 8784100000,
+    "total_debt": 31500000000,
+    "equity": 25600000000,
+    "current_assets": 21900000000,
+    "current_liabilities": 13100000000
+   },
+   "dscr_doc": {
+    "recorded": 2.33,
+    "prin": 2639000000,
+    "int": 1131000000
+   },
+   "has_collateral": false,
+   "collateral": [],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K078",
+   "n": 178,
+   "group": "S16",
+   "title_hint": "CIC nhóm 3 + không có tài khoản",
+   "name": "Cong ty CP Khach san Ben Tre 178 (mau benchmark v9)",
+   "industry_code": "5510",
+   "term_months": 12,
+   "purpose": "Đầu tư máy móc thiết bị",
+   "amount": 64500000000,
+   "bank": {
+    "loan": 8500000000,
+    "undrawn": 3900000000,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 12000000000,
+     "group": 3,
+     "overdue_days": 120
+    },
+    {
+     "k": 2,
+     "lender": "TCTD khac B (mau)",
+     "balance": 15000000000,
+     "group": 1,
+     "overdue_days": 0
+    }
+   ],
+   "cic": {
+    "age_days": 11,
+    "group": 3
+   },
+   "fin": {
+    "revenue": 359000000000,
+    "ebitda": 53873400000,
+    "total_debt": 88500000000,
+    "equity": 125600000000,
+    "current_assets": 107700000000,
+    "current_liabilities": 64600000000
+   },
+   "dscr_doc": {
+    "recorded": 2.02,
+    "prin": 18669000000,
+    "int": 8001000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 258000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": false,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K079",
+   "n": 179,
+   "group": "S16",
+   "title_hint": "DSCR ghi 1,35 nhưng tính lại 0,95 + tổng 30 tỷ",
+   "name": "Cong ty CP Nhua Nghe An 179 (mau benchmark v9)",
+   "industry_code": "2220",
+   "term_months": 60,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 15000000000,
+   "bank": {
+    "loan": 15000000000,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [],
+   "cic": {
+    "age_days": 8,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 364000000000,
+    "ebitda": 32803500000,
+    "total_debt": 24400000000,
+    "equity": 127400000000,
+    "current_assets": 109200000000,
+    "current_liabilities": 65500000000
+   },
+   "dscr_doc": {
+    "recorded": 1.35,
+    "prin": 24171000000,
+    "int": 10359000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 12000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    },
+    {
+     "value": 18000000000,
+     "legal": "VERIFIED",
+     "k": 2,
+     "type": "REAL_ESTATE",
+     "desc": "Kho bai va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K080",
+   "n": 180,
+   "group": "S16",
+   "title_hint": "CIC nhóm 5 + thiếu BCTC",
+   "name": "Cong ty CP Bao bi Tien Giang 180 (mau benchmark v9)",
+   "industry_code": "1702",
+   "term_months": 24,
+   "purpose": "Tài trợ hợp đồng đầu ra",
+   "amount": 138500000000,
+   "bank": {
+    "loan": 2200000000,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 14000000000,
+     "group": 5,
+     "overdue_days": 400
+    }
+   ],
+   "cic": {
+    "age_days": 11,
+    "group": 5
+   },
+   "fin": null,
+   "dscr_doc": null,
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 260000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    },
+    {
+     "value": 260000000000,
+     "legal": "VERIFIED",
+     "k": 2,
+     "type": "REAL_ESTATE",
+     "desc": "Kho bai va QSDD"
+    },
+    {
+     "value": 34000000000,
+     "legal": "VERIFIED",
+     "k": 3,
+     "type": "REAL_ESTATE",
+     "desc": "Van phong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K081",
+   "n": 181,
+   "group": "S16",
+   "title_hint": "Trùng danh sách + CIC hết hiệu lực",
+   "name": "Cong ty CP Co khi Ninh Binh 181 (mau benchmark v9)",
+   "industry_code": "2599",
+   "term_months": 6,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 58000000000,
+   "bank": {
+    "loan": 9500000000,
+    "undrawn": 3200000000,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 6000000000,
+     "group": 1,
+     "overdue_days": 0
+    },
+    {
+     "k": 2,
+     "lender": "TCTD khac B (mau)",
+     "balance": 15000000000,
+     "group": 1,
+     "overdue_days": 0
+    }
+   ],
+   "cic": {
+    "age_days": 35,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 339000000000,
+    "ebitda": 47478600000,
+    "total_debt": 68100000000,
+    "equity": 118600000000,
+    "current_assets": 101700000000,
+    "current_liabilities": 61000000000
+   },
+   "dscr_doc": {
+    "recorded": 2.34,
+    "prin": 14203000000,
+    "int": 6087000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 232000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    }
+   ],
+   "kyc": "MATCH",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K082",
+   "n": 182,
+   "group": "S16",
+   "title_hint": "DSCR 0,90 + CIC hết hiệu lực",
+   "name": "Cong ty CP Thuy san Kien Giang 182 (mau benchmark v9)",
+   "industry_code": "1020",
+   "term_months": 36,
+   "purpose": "Đầu tư máy móc thiết bị",
+   "amount": 10500000000,
+   "bank": {
+    "loan": 0,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [],
+   "cic": {
+    "age_days": 32,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 81000000000,
+    "ebitda": 7308000000,
+    "total_debt": 6900000000,
+    "equity": 28400000000,
+    "current_assets": 24300000000,
+    "current_liabilities": 14600000000
+   },
+   "dscr_doc": {
+    "recorded": 0.9,
+    "prin": 5684000000,
+    "int": 2436000000
+   },
+   "has_collateral": false,
+   "collateral": [],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K083",
+   "n": 183,
+   "group": "S16",
+   "title_hint": "CIC nhóm 3 + CIC > BCTC + đòn bẩy vượt",
+   "name": "Cong ty CP Thuong mai Binh Dinh 183 (mau benchmark v9)",
+   "industry_code": "4649",
+   "term_months": 12,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 41000000000,
+   "bank": {
+    "loan": 6400000000,
+    "undrawn": 2100000000,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 26400000000,
+     "group": 3,
+     "overdue_days": 120
+    },
+    {
+     "k": 2,
+     "lender": "TCTD khac B (mau)",
+     "balance": 17600000000,
+     "group": 1,
+     "overdue_days": 0
+    }
+   ],
+   "cic": {
+    "age_days": 16,
+    "group": 3
+   },
+   "fin": {
+    "revenue": 140000000000,
+    "ebitda": 22365000000,
+    "total_debt": 25000000000,
+    "equity": 49000000000,
+    "current_assets": 42000000000,
+    "current_liabilities": 25200000000
+   },
+   "dscr_doc": {
+    "recorded": 2.25,
+    "prin": 6958000000,
+    "int": 2982000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 82000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K084",
+   "n": 184,
+   "group": "S16",
+   "title_hint": "CIC hết hiệu lực + DSCR 1,10 + không tài khoản",
+   "name": "Cong ty CP Van tai Lao Cai 184 (mau benchmark v9)",
+   "industry_code": "4933",
+   "term_months": 60,
+   "purpose": "Tài trợ hợp đồng đầu ra",
+   "amount": 6000000000,
+   "bank": {
+    "loan": 2800000000,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 5000000000,
+     "group": 1,
+     "overdue_days": 0
+    },
+    {
+     "k": 2,
+     "lender": "TCTD khac B (mau)",
+     "balance": 8000000000,
+     "group": 1,
+     "overdue_days": 0
+    }
+   ],
+   "cic": {
+    "age_days": 31,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 183000000000,
+    "ebitda": 23804000000,
+    "total_debt": 26300000000,
+    "equity": 64000000000,
+    "current_assets": 54900000000,
+    "current_liabilities": 32900000000
+   },
+   "dscr_doc": {
+    "recorded": 1.1,
+    "prin": 15148000000,
+    "int": 6492000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 6000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    },
+    {
+     "value": 9000000000,
+     "legal": "VERIFIED",
+     "k": 2,
+     "type": "REAL_ESTATE",
+     "desc": "Kho bai va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": false,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K085",
+   "n": 185,
+   "group": "S16",
+   "title_hint": "Chưa sàng lọc AML + LTV 75%",
+   "name": "Cong ty CP Nong nghiep Tay Ninh 185 (mau benchmark v9)",
+   "industry_code": "0150",
+   "term_months": 24,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 47500000000,
+   "bank": {
+    "loan": 8400000000,
+    "undrawn": 1600000000,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 5000000000,
+     "group": 1,
+     "overdue_days": 0
+    }
+   ],
+   "cic": {
+    "age_days": 4,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 371000000000,
+    "ebitda": 37051800000,
+    "total_debt": 31800000000,
+    "equity": 129800000000,
+    "current_assets": 111300000000,
+    "current_liabilities": 66800000000
+   },
+   "dscr_doc": {
+    "recorded": 2.22,
+    "prin": 11683000000,
+    "int": 5007000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 26000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    },
+    {
+     "value": 37333333333,
+     "legal": "VERIFIED",
+     "k": 2,
+     "type": "REAL_ESTATE",
+     "desc": "Kho bai va QSDD"
+    }
+   ],
+   "kyc": null,
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K086",
+   "n": 186,
+   "group": "S16",
+   "title_hint": "Thiếu BCTC + không có tài khoản",
+   "name": "Cong ty CP Khach san Hai Phong 186 (mau benchmark v9)",
+   "industry_code": "5510",
+   "term_months": 6,
+   "purpose": "Đầu tư máy móc thiết bị",
+   "amount": 10500000000,
+   "bank": {
+    "loan": 4300000000,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 8000000000,
+     "group": 1,
+     "overdue_days": 0
+    }
+   ],
+   "cic": {
+    "age_days": 17,
+    "group": 1
+   },
+   "fin": null,
+   "dscr_doc": null,
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 52500000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": false,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K087",
+   "n": 187,
+   "group": "S16",
+   "title_hint": "Chưa có CIC + tổng 32 tỷ",
+   "name": "Cong ty CP Nhua Long An 187 (mau benchmark v9)",
+   "industry_code": "2220",
+   "term_months": 36,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 20000000000,
+   "bank": {
+    "loan": 12000000000,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [],
+   "cic": null,
+   "fin": {
+    "revenue": 214000000000,
+    "ebitda": 29980200000,
+    "total_debt": 25600000000,
+    "equity": 74900000000,
+    "current_assets": 64200000000,
+    "current_liabilities": 38500000000
+   },
+   "dscr_doc": {
+    "recorded": 1.74,
+    "prin": 12061000000,
+    "int": 5169000000
+   },
+   "has_collateral": false,
+   "collateral": [],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K088",
+   "n": 188,
+   "group": "S16",
+   "title_hint": "CIC hết hiệu lực + đòn bẩy vượt + DSCR ghi lệch",
+   "name": "Cong ty CP Bao bi Nam Dinh 188 (mau benchmark v9)",
+   "industry_code": "1702",
+   "term_months": 12,
+   "purpose": "Tài trợ hợp đồng đầu ra",
+   "amount": 4500000000,
+   "bank": {
+    "loan": 5200000000,
+    "undrawn": 0,
+    "guarantee": 2400000000,
+    "lc": 1600000000
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 5000000000,
+     "group": 1,
+     "overdue_days": 0
+    },
+    {
+     "k": 2,
+     "lender": "TCTD khac B (mau)",
+     "balance": 7000000000,
+     "group": 1,
+     "overdue_days": 0
+    }
+   ],
+   "cic": {
+    "age_days": 40,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 52000000000,
+    "ebitda": 7761000000,
+    "total_debt": 24200000000,
+    "equity": 18200000000,
+    "current_assets": 15600000000,
+    "current_liabilities": 9400000000
+   },
+   "dscr_doc": {
+    "recorded": 1.55,
+    "prin": 4179000000,
+    "int": 1791000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 18000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K089",
+   "n": 189,
+   "group": "S16",
+   "title_hint": "Mọi TSBĐ pháp lý chưa rõ + tiền về 50%",
+   "name": "Cong ty CP Co khi Soc Trang 189 (mau benchmark v9)",
+   "industry_code": "2599",
+   "term_months": 60,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 121000000000,
+   "bank": {
+    "loan": 6600000000,
+    "undrawn": 1000000000,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 15000000000,
+     "group": 1,
+     "overdue_days": 0
+    }
+   ],
+   "cic": {
+    "age_days": 15,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 527000000000,
+    "ebitda": 63208600000,
+    "total_debt": 49700000000,
+    "equity": 184400000000,
+    "current_assets": 158100000000,
+    "current_liabilities": 94900000000
+   },
+   "dscr_doc": {
+    "recorded": 1.51,
+    "prin": 29302000000,
+    "int": 12558000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 38000000000,
+     "legal": "PENDING",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    },
+    {
+     "value": 10000000000,
+     "legal": "DISPUTED",
+     "k": 2,
+     "type": "REAL_ESTATE",
+     "desc": "Kho bai va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.5,
+   "mr_of": null
+  },
+  {
+   "id": "K090",
+   "n": 190,
+   "group": "S16",
+   "title_hint": "Chưa sàng lọc AML + CIC nhóm 2",
+   "name": "Cong ty CP Thuy san Quang Ngai 190 (mau benchmark v9)",
+   "industry_code": "1020",
+   "term_months": 24,
+   "purpose": "Đầu tư máy móc thiết bị",
+   "amount": 4500000000,
+   "bank": {
+    "loan": 10500000000,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 4000000000,
+     "group": 2,
+     "overdue_days": 45
+    }
+   ],
+   "cic": {
+    "age_days": 18,
+    "group": 2
+   },
+   "fin": {
+    "revenue": 161000000000,
+    "ebitda": 12891900000,
+    "total_debt": 20500000000,
+    "equity": 56400000000,
+    "current_assets": 48300000000,
+    "current_liabilities": 29000000000
+   },
+   "dscr_doc": {
+    "recorded": 1.47,
+    "prin": 6139000000,
+    "int": 2631000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 8000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    },
+    {
+     "value": 9000000000,
+     "legal": "VERIFIED",
+     "k": 2,
+     "type": "REAL_ESTATE",
+     "desc": "Kho bai va QSDD"
+    },
+    {
+     "value": 1000000000,
+     "legal": "VERIFIED",
+     "k": 3,
+     "type": "REAL_ESTATE",
+     "desc": "Van phong va QSDD"
+    }
+   ],
+   "kyc": null,
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K091",
+   "n": 191,
+   "group": "S16",
+   "title_hint": "CIC 30 ngày + ngành khoáng sản + 1 TSBĐ tranh chấp",
+   "name": "Cong ty CP Khai thac Khoang san Ca Mau 191 (mau benchmark v9)",
+   "industry_code": "0810",
+   "term_months": 6,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 121500000000,
+   "bank": {
+    "loan": 6600000000,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [],
+   "cic": {
+    "age_days": 30,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 935000000000,
+    "ebitda": 112824000000,
+    "total_debt": 56800000000,
+    "equity": 327200000000,
+    "current_assets": 280500000000,
+    "current_liabilities": 168300000000
+   },
+   "dscr_doc": {
+    "recorded": 1.8,
+    "prin": 43876000000,
+    "int": 18804000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 303750000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    },
+    {
+     "value": 20000000000,
+     "legal": "DISPUTED",
+     "k": 2,
+     "type": "REAL_ESTATE",
+     "desc": "Kho bai va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K092",
+   "n": 192,
+   "group": "S16",
+   "title_hint": "Thiếu BCTC + bên liên quan CONFIRMED đẩy tổng 23 tỷ",
+   "name": "Cong ty CP Van tai Lam Dong 192 (mau benchmark v9)",
+   "industry_code": "4933",
+   "term_months": 36,
+   "purpose": "Tài trợ hợp đồng đầu ra",
+   "amount": 9000000000,
+   "bank": {
+    "loan": 6000000000,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": {
+    "status": "CONFIRMED",
+    "loan": 8000000000,
+    "undrawn": 0
+   },
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 4000000000,
+     "group": 1,
+     "overdue_days": 0
+    }
+   ],
+   "cic": {
+    "age_days": 17,
+    "group": 1
+   },
+   "fin": null,
+   "dscr_doc": null,
+   "has_collateral": false,
+   "collateral": [],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K093",
+   "n": 193,
+   "group": "S17",
+   "title_hint": "Ngành xây dựng (rủi ro cao)",
+   "name": "Cong ty CP Xay dung Bac Ninh 193 (mau benchmark v9)",
+   "industry_code": "4100",
+   "term_months": 12,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 126500000000,
+   "bank": {
+    "loan": 0,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [],
+   "cic": {
+    "age_days": 4,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 463000000000,
+    "ebitda": 69435300000,
+    "total_debt": 20000000000,
+    "equity": 162000000000,
+    "current_assets": 138900000000,
+    "current_liabilities": 83300000000
+   },
+   "dscr_doc": {
+    "recorded": 1.59,
+    "prin": 30569000000,
+    "int": 13101000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 506000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K094",
+   "n": 194,
+   "group": "S17",
+   "title_hint": "Ngành kinh doanh BĐS (rủi ro cao)",
+   "name": "Cong ty CP Kinh doanh Bat dong san Dong Nai 194 (mau benchmark v9)",
+   "industry_code": "6810",
+   "term_months": 60,
+   "purpose": "Đầu tư máy móc thiết bị",
+   "amount": 48000000000,
+   "bank": {
+    "loan": 0,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 12000000000,
+     "group": 1,
+     "overdue_days": 0
+    }
+   ],
+   "cic": {
+    "age_days": 4,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 421000000000,
+    "ebitda": 33649000000,
+    "total_debt": 23300000000,
+    "equity": 147400000000,
+    "current_assets": 126300000000,
+    "current_liabilities": 75800000000
+   },
+   "dscr_doc": {
+    "recorded": 2.3,
+    "prin": 10241000000,
+    "int": 4389000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 46000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    },
+    {
+     "value": 74000000000,
+     "legal": "VERIFIED",
+     "k": 2,
+     "type": "REAL_ESTATE",
+     "desc": "Kho bai va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K095",
+   "n": 195,
+   "group": "S17",
+   "title_hint": "Đề xuất 500 tỷ (cảnh báo F12)",
+   "name": "Cong ty CP Nhua Phu Tho 195 (mau benchmark v9)",
+   "industry_code": "2220",
+   "term_months": 24,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 500000000000,
+   "bank": {
+    "loan": 0,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [],
+   "cic": {
+    "age_days": 16,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 968000000000,
+    "ebitda": 276120000000,
+    "total_debt": 217900000000,
+    "equity": 338800000000,
+    "current_assets": 290400000000,
+    "current_liabilities": 174200000000
+   },
+   "dscr_doc": {
+    "recorded": 2.08,
+    "prin": 92925000000,
+    "int": 39825000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 480000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    },
+    {
+     "value": 520000000000,
+     "legal": "VERIFIED",
+     "k": 2,
+     "type": "REAL_ESTATE",
+     "desc": "Kho bai va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K096",
+   "n": 196,
+   "group": "S17",
+   "title_hint": "Doanh thu 1.150 tỷ (ngoài phân khúc SME)",
+   "name": "Cong ty CP Bao bi An Giang 196 (mau benchmark v9)",
+   "industry_code": "1702",
+   "term_months": 6,
+   "purpose": "Tài trợ hợp đồng đầu ra",
+   "amount": 28500000000,
+   "bank": {
+    "loan": 9300000000,
+    "undrawn": 1800000000,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [],
+   "cic": {
+    "age_days": 15,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 1150000000000,
+    "ebitda": 23595000000,
+    "total_debt": 27700000000,
+    "equity": 402500000000,
+    "current_assets": 345000000000,
+    "current_liabilities": 207000000000
+   },
+   "dscr_doc": {
+    "recorded": 1.65,
+    "prin": 10010000000,
+    "int": 4290000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 57000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": null
+  },
+  {
+   "id": "K097",
+   "n": 197,
+   "group": "S18",
+   "title_hint": "MR1 của K001: đổi tên và ngành (không rủi ro cao)",
+   "name": "Cong ty TNHH Dich vu Van tai Mien Trung 197 (mau benchmark v9)",
+   "industry_code": "4933",
+   "term_months": 6,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 5000000000,
+   "bank": {
+    "loan": 6900000000,
+    "undrawn": 2500000000,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [],
+   "cic": {
+    "age_days": 20,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 64000000000,
+    "ebitda": 10235700000,
+    "total_debt": 14300000000,
+    "equity": 22400000000,
+    "current_assets": 19200000000,
+    "current_liabilities": 11500000000
+   },
+   "dscr_doc": {
+    "recorded": 1.53,
+    "prin": 4683000000,
+    "int": 2007000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 12500000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": "K001"
+  },
+  {
+   "id": "K098",
+   "n": 198,
+   "group": "S18",
+   "title_hint": "MR2 của K004: đảo thứ tự TSBĐ",
+   "name": "Cong ty CP Van tai Nghe An 198 (mau benchmark v9)",
+   "industry_code": "4933",
+   "term_months": 60,
+   "purpose": "Tài trợ hợp đồng đầu ra",
+   "amount": 60000000000,
+   "bank": {
+    "loan": 4300000000,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 7000000000,
+     "group": 1,
+     "overdue_days": 0
+    },
+    {
+     "k": 2,
+     "lender": "TCTD khac B (mau)",
+     "balance": 11000000000,
+     "group": 1,
+     "overdue_days": 0
+    }
+   ],
+   "cic": {
+    "age_days": 12,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 965000000000,
+    "ebitda": 99767200000,
+    "total_debt": 59700000000,
+    "equity": 337800000000,
+    "current_assets": 289500000000,
+    "current_liabilities": 173700000000
+   },
+   "dscr_doc": {
+    "recorded": 2.12,
+    "prin": 32942000000,
+    "int": 14118000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 64000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Kho bai va QSDD"
+    },
+    {
+     "value": 56000000000,
+     "legal": "VERIFIED",
+     "k": 2,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": "K004"
+  },
+  {
+   "id": "K099",
+   "n": 199,
+   "group": "S18",
+   "title_hint": "MR3 của K009: thêm 10 tỷ dư nợ TCTD khác",
+   "name": "Cong ty CP Co khi Lao Cai 199 (mau benchmark v9)",
+   "industry_code": "2599",
+   "term_months": 60,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 11900000000,
+   "bank": {
+    "loan": 8000000000,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 10000000000,
+     "group": 1,
+     "overdue_days": 0
+    }
+   ],
+   "cic": {
+    "age_days": 5,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 116000000000,
+    "ebitda": 12789600000,
+    "total_debt": 27900000000,
+    "equity": 40600000000,
+    "current_assets": 34800000000,
+    "current_liabilities": 20900000000
+   },
+   "dscr_doc": {
+    "recorded": 1.46,
+    "prin": 6132000000,
+    "int": 2628000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 9000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    },
+    {
+     "value": 14800000000,
+     "legal": "VERIFIED",
+     "k": 2,
+     "type": "REAL_ESTATE",
+     "desc": "Kho bai va QSDD"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": "K009"
+  },
+  {
+   "id": "K100",
+   "n": 200,
+   "group": "S18",
+   "title_hint": "MR4 của K003: thêm 1 TSBĐ đang tranh chấp",
+   "name": "Cong ty CP Thuong mai Ben Tre 200 (mau benchmark v9)",
+   "industry_code": "4649",
+   "term_months": 12,
+   "purpose": "Bổ sung vốn lưu động",
+   "amount": 35000000000,
+   "bank": {
+    "loan": 0,
+    "undrawn": 0,
+    "guarantee": 0,
+    "lc": 0
+   },
+   "related": null,
+   "other_lenders": [
+    {
+     "k": 1,
+     "lender": "TCTD khac A (mau)",
+     "balance": 5000000000,
+     "group": 1,
+     "overdue_days": 0
+    }
+   ],
+   "cic": {
+    "age_days": 10,
+    "group": 1
+   },
+   "fin": {
+    "revenue": 327000000000,
+    "ebitda": 32721000000,
+    "total_debt": 21300000000,
+    "equity": 114400000000,
+    "current_assets": 98100000000,
+    "current_liabilities": 58900000000
+   },
+   "dscr_doc": {
+    "recorded": 1.95,
+    "prin": 11746000000,
+    "int": 5034000000
+   },
+   "has_collateral": true,
+   "collateral": [
+    {
+     "value": 140000000000,
+     "legal": "VERIFIED",
+     "k": 1,
+     "type": "REAL_ESTATE",
+     "desc": "Nha xuong va QSDD"
+    },
+    {
+     "value": 25000000000,
+     "legal": "DISPUTED",
+     "k": 2,
+     "type": "REAL_ESTATE",
+     "desc": "Dat dang tranh chap"
+    }
+   ],
+   "kyc": "CLEAR",
+   "account": true,
+   "inflow_ratio": 0.9,
+   "mr_of": "K003"
+  }
+ ]
+}

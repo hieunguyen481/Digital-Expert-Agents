@@ -55,7 +55,7 @@ export function UploadPanel({ loanId, view, onUploaded }: Props) {
       <Select
         aria-label="Mục danh mục của tài liệu"
         data-testid="recon-upload-item"
-        style={{ minWidth: 320, marginRight: 8 }}
+        style={{ width: '100%', marginBottom: 8 }}
         allowClear
         placeholder="Chọn mục danh mục (bỏ trống nếu là tài liệu bổ sung)"
         value={code}
